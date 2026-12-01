@@ -47,6 +47,18 @@
       "title": "CHIRPS preliminary and final (Colab)"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Notes for agents"
+    },
+    {
       "rel": "self",
       "href": "https://stac-staging.dynamical.org/ucsb-chc-chirps-analysis-final/collection.json",
       "type": "application/json",
@@ -60,8 +72,11 @@
     }
   ],
   "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
-    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json"
+    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "UCSB Climate Hazards Center CHIRPS version 3.0 data processed by dynamical.org from the Climate Hazards Center data archive. Funk, C., Peterson, P., Harrison, L. et al. The Climate Hazards Center Infrared Precipitation with Stations, Version 3. Sci Data 13, 718 (2026), data https://doi.org/10.15780/G2JQ0P.",
   "version": "0.1.0",
@@ -188,6 +203,7 @@
       "uncompressed_size": "2.9 GiB"
     }
   },
+  "updated": "2026-12-01T15:57:03Z",
   "title": "UCSB CHC CHIRPS analysis, final",
   "extent": {
     "spatial": {
@@ -246,6 +262,11 @@
       "href": "s3://dynamical-ucsb-chc-chirps/ucsb-chc-chirps-analysis-final/v0.1.0.icechunk/",
       "type": "application/x-icechunk",
       "title": "Icechunk v2 repository",
+      "alternate": {
+        "https": {
+          "href": "https://dynamical-ucsb-chc-chirps.s3.us-west-2.amazonaws.com/ucsb-chc-chirps-analysis-final/v0.1.0.icechunk"
+        }
+      },
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

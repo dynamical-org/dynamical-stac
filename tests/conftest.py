@@ -32,7 +32,9 @@ def generated(tmp_path_factory: pytest.TempPathFactory) -> pathlib.Path:
     treat the returned directory and all its contents as read-only.
     """
     parent_dir = tmp_path_factory.mktemp("environments")
-    generate_environments(parent_dir)
+    generate_environments(
+        parent_dir, previous_parent=pathlib.Path(__file__).resolve().parents[1]
+    )
     return parent_dir
 
 

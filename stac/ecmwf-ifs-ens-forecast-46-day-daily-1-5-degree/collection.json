@@ -53,6 +53,18 @@
       "title": "ECMWF IFS ENS 46 day, daily and 6 hourly (Colab)"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Notes for agents"
+    },
+    {
       "rel": "self",
       "href": "https://stac.dynamical.org/ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree/collection.json",
       "type": "application/json",
@@ -66,8 +78,11 @@
     }
   ],
   "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
-    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json"
+    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "ECMWF IFS ENS sub-seasonal-range forecast data processed by dynamical.org from the ECMWF Data Store.",
   "version": "0.2.0",
@@ -1403,6 +1418,7 @@
       "uncompressed_size": "543.3 MiB"
     }
   },
+  "updated": "2026-12-01T15:57:03Z",
   "title": "ECMWF IFS ENS forecast, 46 day, daily, 1.5 degree",
   "extent": {
     "spatial": {
@@ -1467,6 +1483,11 @@
       "href": "s3://dynamical-ecmwf-ifs-ens/ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree/v0.2.0.icechunk/",
       "type": "application/x-icechunk",
       "title": "Icechunk v2 repository",
+      "alternate": {
+        "https": {
+          "href": "https://dynamical-ecmwf-ifs-ens.s3.us-west-2.amazonaws.com/ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree/v0.2.0.icechunk"
+        }
+      },
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

@@ -695,3 +695,19 @@ def test_production_rejects_draft_validation_report() -> None:
                 "draft_validation_report_url": "https://example.com/drafts/report.html",
             },
         )
+
+
+def test_icechunk_asset_offers_the_existing_https_endpoint_as_an_alternate() -> None:
+    dataset = _valid_input()
+    collection = dataset.to_pystac_collection().to_dict()
+    assert (
+        "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json"
+        in collection["stac_extensions"]
+    )
+    assets = collection["assets"]
+    assert assets["icechunk"]["href"] == dataset.icechunk_href
+    assert (
+        assets["icechunk"]["alternate"]["https"]["href"]
+        == assets["icechunk-https"]["href"]
+        == dataset.icechunk_https_href
+    )
