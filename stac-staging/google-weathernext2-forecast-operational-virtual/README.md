@@ -1,14 +1,14 @@
 # Google WeatherNext 2 forecast, operational, virtual
 
+WeatherNext 2 is Google's second-generation, global, medium-range, probabilistic weather forecasting model.
+
 This data product is an archive of past and present Google WeatherNext 2 forecasts from 2025 onward, optimized for spatial (map) access patterns. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run as well as by the `ensemble_member`, and step forward along the `lead_time` dimension. A new forecast is initialized every 6 hours.
 
 Variables on pressure levels live in the `pressure_level` group. The spatial dimensions `y` and `x` hold latitude and 0-360 degree longitude.
 
-WeatherNext 2 is Google's second-generation, global, medium-range, probabilistic weather forecasting model.
-
 ## License
 
-other. Google WeatherNext 2 forecast data processed by dynamical.org from Google's WeatherNext 2 experimental data. Copyright 2024-6 Google LLC. © 2024-6 Google LLC, whose machine learning models were used to create the experimental data made available under the following licence terms https://storage.googleapis.com/weathernext-public/terms-of-use.pdf. This data is intended for experimental modelling only and is not intended, validated, or approved for real world use.
+other.
 
 - [GDM Real-Time Weather Forecasting Experimental Data Terms of Use for Real-Time Data & Forecasts](https://storage.googleapis.com/weathernext-public/terms-of-use.pdf)
 - [CC BY 4.0 for Historical Data](https://creativecommons.org/licenses/by/4.0/)

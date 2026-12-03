@@ -1,14 +1,12 @@
 # UCSB CHC CHIRPS analysis, preliminary
 
-This preliminary product is the lowest latency CHIRPS data. It begins in 2025 and has a handful-of-days latency, updating about two days after each five-day period ends.
-
 The Climate Hazards Center Infrared Precipitation with Stations (CHIRPS) version 3 combines satellite estimates and station observations into a precipitation record over land.
+
+This preliminary product is the lowest latency CHIRPS data. It begins in 2025 and has a handful-of-days latency, updating about two days after each five-day period ends.
 
 ## License
 
-CC-BY-4.0. UCSB Climate Hazards Center CHIRPS version 3.0 data processed by dynamical.org from the Climate Hazards Center data archive. Funk, C., Peterson, P., Harrison, L. et al. The Climate Hazards Center Infrared Precipitation with Stations, Version 3. Sci Data 13, 718 (2026), data https://doi.org/10.15780/G2JQ0P.
-
-- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provenance
 

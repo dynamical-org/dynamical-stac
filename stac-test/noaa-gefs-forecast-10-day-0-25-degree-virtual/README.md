@@ -1,16 +1,14 @@
 # NOAA GEFS forecast, 10 day, 0.25 degree, virtual
 
+The Global Ensemble Forecast System (GEFS) is a National Oceanic and Atmospheric Administration (NOAA) National Centers for Environmental Prediction (NCEP) weather forecast model. GEFS creates 31 separate forecasts (ensemble members) to describe the range of forecast uncertainty.
+
 This dataset is an archive of past and present GEFS forecasts at 0.25 degree resolution, optimized for spatial (map) access patterns. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run as well as by the `ensemble_member`, and step forward 3 hourly along the `lead_time` dimension out to 10 days.
 
 Note: `dynamical-catalog>=0.8.0` (or `zarr>=3.2 icechunk>=2.0 gribberish>=1.5`) is required.
 
-The Global Ensemble Forecast System (GEFS) is a National Oceanic and Atmospheric Administration (NOAA) National Centers for Environmental Prediction (NCEP) weather forecast model. GEFS creates 31 separate forecasts (ensemble members) to describe the range of forecast uncertainty.
-
 ## License
 
-CC-BY-4.0. NOAA NWS NCEP GEFS data processed by dynamical.org from NOAA Open Data Dissemination archives.
-
-- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provenance
 

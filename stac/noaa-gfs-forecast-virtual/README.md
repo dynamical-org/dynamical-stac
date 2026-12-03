@@ -1,18 +1,16 @@
 # NOAA GFS forecast, virtual
 
+The Global Forecast System (GFS) is a National Oceanic and Atmospheric Administration (NOAA) National Centers for Environmental Prediction (NCEP) weather forecast model that generates data for dozens of atmospheric and land-soil variables, including temperatures, winds, precipitation, soil moisture, and atmospheric ozone concentration. The system couples four separate models (atmosphere, ocean model, land/soil model, and sea ice) that work together to depict weather conditions.
+
 This dataset is an archive of past and present GFS forecasts, optimized for spatial (map) access patterns. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run, and step forward along the `lead_time` dimension. A new forecast is initialized every 6 hours.
 
 Variables on pressure levels and fixed heights above mean sea level live in the `pressure_level` and `height_above_mean_sea_level` groups.
 
 Note: `dynamical-catalog>=0.8.0` (or `zarr>=3.2 icechunk>=2.0 gribberish>=1.5`) is required.
 
-The Global Forecast System (GFS) is a National Oceanic and Atmospheric Administration (NOAA) National Centers for Environmental Prediction (NCEP) weather forecast model that generates data for dozens of atmospheric and land-soil variables, including temperatures, winds, precipitation, soil moisture, and atmospheric ozone concentration. The system couples four separate models (atmosphere, ocean model, land/soil model, and sea ice) that work together to depict weather conditions.
-
 ## License
 
-CC-BY-4.0. NOAA NWS NCEP GFS data processed by dynamical.org from NOAA Open Data Dissemination archives.
-
-- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provenance
 

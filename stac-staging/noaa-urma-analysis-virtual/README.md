@@ -1,14 +1,12 @@
 # NOAA URMA analysis, virtual
 
-This analysis dataset provides near-surface weather fields on spatial dimensions `x` and `y`, with new analyses appended along the `time` dimension as they become available. This virtual dataset references NOAA's GRIB files and is optimized for spatial (map) access.
-
 The Unrestricted Mesoscale Analysis (URMA) is NOAA's analysis of near-surface weather conditions incorporating observations that arrive too late for RTMA. NOAA runs URMA about six hours after analysis time, allowing it to provide a more complete historical analysis than the faster RTMA and RTMA-RU products. URMA serves as the National Weather Service's analysis of record for forecast verification.
+
+This analysis dataset provides near-surface weather fields on spatial dimensions `x` and `y`, with new analyses appended along the `time` dimension as they become available. This virtual dataset references NOAA's GRIB files and is optimized for spatial (map) access.
 
 ## License
 
-CC-BY-4.0. NOAA NWS NCEP URMA data processed by dynamical.org from NOAA Open Data Dissemination archives.
-
-- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provenance
 

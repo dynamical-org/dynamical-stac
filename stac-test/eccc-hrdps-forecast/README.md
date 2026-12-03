@@ -1,12 +1,12 @@
 # ECCC HRDPS forecast
 
-This dataset is an archive of past and present HRDPS continental forecasts. Forecasts are identified by four daily initialization times (`init_time`) denoting the start of the model run and step forward in time along the `lead_time` dimension, hourly out to 48 hours.
-
 The High Resolution Deterministic Prediction System (HRDPS) is the 2.5 km limited-area weather forecast model operated by Environment and Climate Change Canada (ECCC), Canada's national meteorological service. Its continental domain covers Canada and the northern United States at a resolution that captures fine-scale weather features.
+
+This dataset is an archive of past and present HRDPS continental forecasts. Forecasts are identified by four daily initialization times (`init_time`) denoting the start of the model run and step forward in time along the `lead_time` dimension, hourly out to 48 hours.
 
 ## License
 
-CC-BY-4.0. ECCC HRDPS data processed by dynamical.org from Environment and Climate Change Canada, used under the ECCC Data Servers End-use Licence version 2.1 (https://eccc-msc.github.io/open-data/licence/readme_en/).
+CC-BY-4.0.
 
 - [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 - [ECCC Data Servers End-use Licence (additional terms)](https://eccc-msc.github.io/open-data/licence/readme_en/)

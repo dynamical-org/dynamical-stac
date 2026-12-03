@@ -1,14 +1,12 @@
 # Test Azure virtual
 
-A synthetic 2x3x4 `temperature_2m` array on Azure Blob Storage whose single chunk is a virtual reference into the same container. Published only to the test catalog so dynamical-catalog can exercise anonymous Azure repository and virtual chunk reads against real generator output.
-
 These are tiny synthetic datasets used to exercise dynamical-catalog's read paths against real generator output; they are not weather data.
+
+A synthetic 2x3x4 `temperature_2m` array on Azure Blob Storage whose single chunk is a virtual reference into the same container. Published only to the test catalog so dynamical-catalog can exercise anonymous Azure repository and virtual chunk reads against real generator output.
 
 ## License
 
-CC-BY-4.0. dynamical.org
-
-- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provenance
 

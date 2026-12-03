@@ -1,14 +1,12 @@
 # NOAA RTMA analysis, virtual
 
-This analysis dataset provides near-surface weather fields on spatial dimensions `x` and `y`, with new analyses appended along the `time` dimension as they become available. This virtual dataset references NOAA's GRIB files and is optimized for spatial (map) access.
-
 The Real-Time Mesoscale Analysis (RTMA) is NOAA's analysis of near-surface weather conditions, combining observations with a model background. NOAA publishes hourly RTMA analyses about an hour after analysis time. Its Rapid Update variant, RTMA-RU, produces analyses every 15 minutes with about 15 minutes of latency. Their sibling, URMA, incorporates later-arriving observations for a more complete historical analysis.
+
+This analysis dataset provides near-surface weather fields on spatial dimensions `x` and `y`, with new analyses appended along the `time` dimension as they become available. This virtual dataset references NOAA's GRIB files and is optimized for spatial (map) access.
 
 ## License
 
-CC-BY-4.0. NOAA NWS NCEP RTMA data processed by dynamical.org from NOAA Open Data Dissemination archives.
-
-- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provenance
 

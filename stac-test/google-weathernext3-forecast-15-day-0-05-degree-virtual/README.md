@@ -1,12 +1,12 @@
 # Google WeatherNext 3 forecast, 15 day, 0.05 degree, virtual
 
-This data product provides 15-day forecasts from the station-trained temperature and dew point head, evaluated on a global grid. These fields are distinct from the gridded fields in the 0.1 degree products. Google's precomputed ensemble mean and percentiles are selected along the `statistic` dimension. The spatial dimensions `y` and `x` hold latitude and 0-360 degree longitude.
-
 WeatherNext 3 is Google's global probabilistic weather forecasting model. It combines atmospheric analyses with satellite observations and produces forecasts trained against gridded fields and weather station observations.
+
+This data product provides 15-day forecasts from the station-trained temperature and dew point head, evaluated on a global grid. These fields are distinct from the gridded fields in the 0.1 degree products. Google's precomputed ensemble mean and percentiles are selected along the `statistic` dimension. The spatial dimensions `y` and `x` hold latitude and 0-360 degree longitude.
 
 ## License
 
-other. Google WeatherNext 3 forecast data processed by dynamical.org from Google's WeatherNext 3 experimental data. Copyright 2024-6 Google LLC. © 2024-6 Google LLC, whose machine learning models were used to create the experimental data made available under the following licence terms https://storage.googleapis.com/weathernext-public/terms-of-use.pdf. This data is intended for experimental modelling only and is not intended, validated, or approved for real world use.
+other.
 
 - [GDM Real-Time Weather Forecasting Experimental Data Terms of Use for Real-Time Data & Forecasts](https://storage.googleapis.com/weathernext-public/terms-of-use.pdf)
 - [CC BY 4.0 for Historical Data](https://creativecommons.org/licenses/by/4.0/)

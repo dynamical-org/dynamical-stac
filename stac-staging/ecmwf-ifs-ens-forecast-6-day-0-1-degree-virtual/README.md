@@ -1,16 +1,16 @@
 # ECMWF IFS ENS forecast, 6 day, 0.1 degree, virtual
 
+The Integrated Forecasting System (IFS) is a global forecast model developed by ECMWF. ENS is an ensemble configuration of IFS: 51 ensemble members in the medium range and 101 in the sub-seasonal (extended) range. IFS consists of a numerical model of the Earth system, which includes an atmospheric model at its heart, coupled with models of other Earth system components such as the ocean. The data assimilation system combines the latest weather observations with a recent forecast to obtain the best possible estimate of the current state of the Earth system.
+
 This dataset is an archive of past and present ECMWF IFS ENS forecasts at 0.1 degree resolution, optimized for spatial (map) access patterns. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run as well as by the `ensemble_member`, and step forward along the `lead_time` dimension out to 6 days. A new forecast is initialized every 6 hours.
 
 Variables on pressure levels live in the `pressure_level` group.
 
 Note: `dynamical-catalog>=1.0.0` (or `zarr>=3.2 icechunk>=2.0 gribberish>=1.7`) is required.
 
-The Integrated Forecasting System (IFS) is a global forecast model developed by ECMWF. ENS is an ensemble configuration of IFS: 51 ensemble members in the medium range and 101 in the sub-seasonal (extended) range. IFS consists of a numerical model of the Earth system, which includes an atmospheric model at its heart, coupled with models of other Earth system components such as the ocean. The data assimilation system combines the latest weather observations with a recent forecast to obtain the best possible estimate of the current state of the Earth system.
-
 ## License
 
-CC-BY-4.0. ECMWF IFS ENS forecast data processed by dynamical.org from ECMWF Open Data.
+CC-BY-4.0.
 
 - [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 - [ECMWF Terms of Use (additional terms)](https://apps.ecmwf.int/datasets/licences/general/)

@@ -1,16 +1,14 @@
 # DWD ICON-EU forecast, 5 day
 
+ICON-EU is a regional weather forecast model operated by Deutscher Wetterdienst (DWD), Germany's national meteorological service. ICON-EU is a nested configuration of DWD's global ICON (Icosahedral Non-hydrostatic) model that provides high-resolution forecasts over Europe.
+
 DWD will stop publishing ICON-EU data on the regular latitude-longitude grid this dataset is built from after 30 November 2026. Use [DWD ICON-EU forecast, 5 day, icosahedral](https://dynamical.org/catalog/dwd-icon-eu-forecast-5-day-icosahedral/) instead, which is built from DWD's native icosahedral grid.
 
 This dataset is an archive of past and present ICON-EU forecasts. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run and step forward in time along the `lead_time` dimension. This dataset contains only the 00, 06, 12, and 18 hour UTC initialization times which produce the full length, 5 day forecast.
 
-ICON-EU is a regional weather forecast model operated by Deutscher Wetterdienst (DWD), Germany's national meteorological service. ICON-EU is a nested configuration of DWD's global ICON (Icosahedral Non-hydrostatic) model that provides high-resolution forecasts over Europe.
-
 ## License
 
-CC-BY-4.0. DWD ICON-EU data processed by dynamical.org.
-
-- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provenance
 

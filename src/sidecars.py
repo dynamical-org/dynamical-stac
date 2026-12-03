@@ -95,18 +95,25 @@ def collection_readme(collection: pystac.Collection) -> str:
         for p in providers
         if pystac.ProviderRole.PRODUCER in (p.roles or []) and p not in hosts
     ]
+    license_links = _links(collection, "license")
+    if len(license_links) == 1 and license_links[0].title == collection.license:
+        license_lines = [f"[{collection.license}]({license_links[0].href})"]
+    else:
+        license_lines = [
+            f"{collection.license}.",
+            "",
+            *(f"- [{link.title}]({link.href})" for link in license_links),
+        ]
     lines = [
         f"# {collection.title}",
         "",
-        fields["description_summary"],
-        "",
         fields["description_model"],
+        "",
+        fields["description_summary"],
         "",
         "## License",
         "",
-        f"{collection.license}. {fields['attribution']}",
-        "",
-        *(f"- [{link.title}]({link.href})" for link in _links(collection, "license")),
+        *license_lines,
         "",
         "## Provenance",
         "",

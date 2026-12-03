@@ -1,12 +1,12 @@
 # ECMWF AIFS ENS forecast
 
-This dataset is an archive of past and present ECMWF AIFS ENS forecasts. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run, as well as by the `ensemble_member`. Each forecast steps forward in time along the `lead_time` dimension.
-
 The Artificial Intelligence Forecasting System (AIFS) is a data driven forecast model developed by the European Centre for Medium-Range Weather Forecasts (ECMWF). AIFS ENS is the ensemble configuration of AIFS, containing 51 ensemble members. AIFS is trained on ECMWF's ERA5 re-analysis and ECMWF's operational numerical weather prediction (NWP) analyses.
+
+This dataset is an archive of past and present ECMWF AIFS ENS forecasts. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run, as well as by the `ensemble_member`. Each forecast steps forward in time along the `lead_time` dimension.
 
 ## License
 
-CC-BY-4.0. ECMWF AIFS ENS forecast data processed by dynamical.org from ECMWF Open Data.
+CC-BY-4.0.
 
 - [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 - [ECMWF Terms of Use (additional terms)](https://apps.ecmwf.int/datasets/licences/general/)

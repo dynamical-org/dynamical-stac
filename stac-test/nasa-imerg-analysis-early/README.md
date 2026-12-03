@@ -1,14 +1,12 @@
 # NASA IMERG analysis, early
 
-This analysis dataset is an archive of global half-hourly precipitation estimates from NASA GPM IMERG, version 07, on a 0.1 degree grid with dimensions time, latitude, and longitude. This is the Early Run, a low-latency product published about 4 hours after observation time, suited to time-sensitive applications.
-
 The Integrated Multi-satellitE Retrievals for GPM (IMERG) is a NASA algorithm that merges precipitation estimates from the constellation of passive microwave satellites in the Global Precipitation Measurement (GPM) mission with microwave-calibrated infrared estimates and monthly gauge analyses to produce a global, gridded, half-hourly precipitation record. IMERG intercalibrates, merges, and interpolates these inputs onto a 0.1 degree grid spanning the TRMM and GPM satellite eras.
+
+This analysis dataset is an archive of global half-hourly precipitation estimates from NASA GPM IMERG, version 07, on a 0.1 degree grid with dimensions time, latitude, and longitude. This is the Early Run, a low-latency product published about 4 hours after observation time, suited to time-sensitive applications.
 
 ## License
 
-CC-BY-4.0. NASA GPM IMERG data processed by dynamical.org from NASA GES DISC and PPS archives.
-
-- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provenance
 

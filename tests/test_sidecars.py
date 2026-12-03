@@ -3,12 +3,18 @@ from __future__ import annotations
 import json
 import pathlib
 
-COLLECTION = (
-    pathlib.Path(__file__).resolve().parents[1]
-    / "stac"
-    / "noaa-gfs-analysis"
-    / "collection.json"
-)
+STAC = pathlib.Path(__file__).resolve().parents[1] / "stac"
+COLLECTION = STAC / "noaa-gfs-analysis" / "collection.json"
+
+
+def _readme(collection_path: pathlib.Path) -> str:
+    collection = json.loads(collection_path.read_text())
+    link = next(link for link in collection["links"] if link["rel"] == "describedby")
+    return (collection_path.parent / link["href"]).read_text()
+
+
+def _license_section(readme: str) -> str:
+    return readme.split("## License\n\n", 1)[1].split("\n\n## ", 1)[0]
 
 
 def test_linked_readme_identifies_the_license_and_source_for_mirrored_data() -> None:
@@ -18,12 +24,39 @@ def test_linked_readme_identifies_the_license_and_source_for_mirrored_data() -> 
     readme = (COLLECTION.parent / readme_link["href"]).read_text()
 
     assert collection["license"] in readme
-    assert collection["attribution"] in readme
     for link in links:
         if link["rel"] == "via":
             assert link["href"] in readme
     for provider in collection["providers"]:
         assert provider["url"] in readme
+
+
+def test_readme_puts_the_model_description_before_the_dataset_summary() -> None:
+    collection = json.loads(COLLECTION.read_text())
+    readme = _readme(COLLECTION)
+    assert readme.index(collection["description_model"]) < readme.index(
+        collection["description_summary"]
+    )
+
+
+def test_readme_license_is_a_bare_link_when_it_is_the_only_license_link() -> None:
+    collection = json.loads(COLLECTION.read_text())
+    (link,) = [link for link in collection["links"] if link["rel"] == "license"]
+    assert _license_section(_readme(COLLECTION)) == f"[{link['title']}]({link['href']})"
+
+
+def test_readme_lists_license_links_when_there_are_additional_terms() -> None:
+    path = STAC / "ecmwf-ifs-ens-forecast-15-day-0-25-degree" / "collection.json"
+    collection = json.loads(path.read_text())
+    links = [link for link in collection["links"] if link["rel"] == "license"]
+    assert len(links) > 1
+    assert _license_section(_readme(path)) == "\n".join(
+        [
+            f"{collection['license']}.",
+            "",
+            *(f"- [{link['title']}]({link['href']})" for link in links),
+        ]
+    )
 
 
 def test_linked_agent_notes_include_repository_urls_and_examples() -> None:
