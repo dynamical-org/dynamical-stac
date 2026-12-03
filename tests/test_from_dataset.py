@@ -110,6 +110,39 @@ def test_from_dataset_coerces_naive_time_to_utc() -> None:
     assert result.temporal_start == dt.datetime(2020, 1, 1, tzinfo=dt.UTC)
 
 
+def test_from_dataset_live_dataset_has_open_temporal_extent() -> None:
+    ds = _synthetic_dataset()
+    ds["time"].attrs["statistics_approximate"] = {
+        "min": "2020-01-01T00:00:00",
+        "max": "Present",
+    }
+    result = CollectionInput.from_dataset(_catalog_item(), ds)
+    assert result.temporal_end is None
+    collection = result.to_pystac_collection()
+    assert collection.extent.temporal.intervals == [
+        [dt.datetime(2020, 1, 1, tzinfo=dt.UTC), None]
+    ]
+
+
+def test_from_dataset_stopped_dataset_closes_temporal_extent_at_declared_end() -> None:
+    ds = _synthetic_dataset()
+    ds["time"].attrs["statistics_approximate"] = {
+        "min": "2020-01-01T00:00:00",
+        "max": "2020-01-03T00:00:00",
+    }
+    result = CollectionInput.from_dataset(_catalog_item(), ds)
+    end = dt.datetime(2020, 1, 3, tzinfo=dt.UTC)
+    assert result.temporal_end == end
+    collection = result.to_pystac_collection()
+    assert collection.extent.temporal.intervals == [
+        [dt.datetime(2020, 1, 1, tzinfo=dt.UTC), end]
+    ]
+    assert collection.extra_fields["cube:dimensions"]["time"]["extent"] == [
+        "2020-01-01T00:00:00Z",
+        "2020-01-03T00:00:00Z",
+    ]
+
+
 def test_from_dataset_uses_cf_standard_names_for_geographic_xy_bbox() -> None:
     ds = _synthetic_dataset().rename({"latitude": "y", "longitude": "x"})
     ds["y"].attrs.update(standard_name="latitude", units="degree_north")

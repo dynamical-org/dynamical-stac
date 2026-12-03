@@ -406,6 +406,18 @@ def test_temporal_start_normalizes_to_utc() -> None:
     assert c.temporal_start.hour == 7
 
 
+def test_temporal_end_rejects_naive_datetime() -> None:
+    with pytest.raises(
+        pydantic.ValidationError, match="temporal_end must be timezone-aware"
+    ):
+        _valid_input(temporal_end=dt.datetime(2021, 1, 1))
+
+
+def test_temporal_end_must_not_precede_start() -> None:
+    with pytest.raises(pydantic.ValidationError, match="must not precede"):
+        _valid_input(temporal_end=dt.datetime(2019, 1, 1, tzinfo=dt.UTC))
+
+
 def test_model_is_frozen() -> None:
     c = _valid_input()
     with pytest.raises(pydantic.ValidationError):
@@ -461,6 +473,28 @@ def test_dim_entry_temporal_extent_is_open_ended() -> None:
     d = _dim_entry("time", coord)
     assert d.type == "temporal"
     assert d.extent == ["2021-05-01T00:00:00Z", None]
+    assert d.size is None
+
+
+def test_dim_entry_temporal_extent_stays_open_while_updating() -> None:
+    times = np.array(["2021-05-01", "2023-06-15"], dtype="datetime64[ns]")
+    coord = xr.DataArray(times, dims="time", name="time")
+    coord.attrs["statistics_approximate"] = {
+        "min": "2021-05-01T00:00:00",
+        "max": "Present",
+    }
+    assert _dim_entry("time", coord).extent == ["2021-05-01T00:00:00Z", None]
+
+
+def test_dim_entry_temporal_extent_closes_at_declared_end() -> None:
+    times = np.array(["2021-05-01", "2023-06-15"], dtype="datetime64[ns]")
+    coord = xr.DataArray(times, dims="time", name="time")
+    coord.attrs["statistics_approximate"] = {
+        "min": "2021-05-01T00:00:00",
+        "max": "2023-06-15T18:00:00",
+    }
+    d = _dim_entry("time", coord)
+    assert d.extent == ["2021-05-01T00:00:00Z", "2023-06-15T18:00:00Z"]
     assert d.size is None
 
 
