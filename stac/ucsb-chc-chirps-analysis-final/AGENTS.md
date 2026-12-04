@@ -69,3 +69,20 @@ STAC collection: https://stac.dynamical.org/ucsb-chc-chirps-analysis-final/colle
 | name | long name | unit | dimensions |
 |---|---|---|---|
 | `precipitation_surface` | Precipitation rate | kg m-2 s-1 | time, latitude, longitude |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| time | 365 (365 days) | 365 (365 days) |
+| latitude | 60 (3°) | 1200 (60°) |
+| longitude | 60 (3°) | 1800 (~90°) |
+| **uncompressed** | 5.0 MiB | 2.9 GiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/ucsb-chc-chirps-analysis-final/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

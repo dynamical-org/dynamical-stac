@@ -78,3 +78,22 @@ STAC collection: https://stac.dynamical.org/google-weathernext3-forecast-48-hour
 |---|---|---|---|
 | `dew_point_temperature_2m` | 2 metre dewpoint temperature | degree_Celsius | init_time, statistic, lead_time, y, x |
 | `temperature_2m` | 2 metre temperature | degree_Celsius | init_time, statistic, lead_time, y, x |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| init_time | 1 (1 hour) |
+| statistic | 1 |
+| lead_time | 1 (1 hour) |
+| y | 3601 (180.05°) |
+| x | 7200 (360°) |
+| **uncompressed** | 98.9 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/google-weathernext3-forecast-48-hour-0-05-degree-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

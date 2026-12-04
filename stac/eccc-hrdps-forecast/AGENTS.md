@@ -86,3 +86,21 @@ STAC collection: https://stac.dynamical.org/eccc-hrdps-forecast/collection.json
 | `wind_gust_10m` | Wind speed (gust) | m s-1 | init_time, lead_time, y, x |
 | `wind_speed_10m` | 10 metre wind speed | m s-1 | init_time, lead_time, y, x |
 | `wind_speed_80m` | 80 metre wind speed | m s-1 | init_time, lead_time, y, x |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| init_time | 1 (6 hours) | 1 (6 hours) |
+| lead_time | 49 (49 hours) | 49 (49 hours) |
+| y | 258 (~5.805°) | 1290 (29.025°) |
+| x | 254 (~5.715°) | 2540 (57.15°) |
+| **uncompressed** | 12.2 MiB | 612.5 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/eccc-hrdps-forecast/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

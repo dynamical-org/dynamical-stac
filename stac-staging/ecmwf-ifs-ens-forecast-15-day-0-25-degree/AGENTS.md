@@ -89,3 +89,22 @@ STAC collection: https://stac.dynamical.org/ecmwf-ifs-ens-forecast-15-day-0-25-d
 | `wind_u_10m` | 10 metre U wind component | m s-1 | init_time, lead_time, ensemble_member, latitude, longitude |
 | `wind_v_100m` | 100 metre V wind component | m s-1 | init_time, lead_time, ensemble_member, latitude, longitude |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | init_time, lead_time, ensemble_member, latitude, longitude |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| init_time | 1 (1 day) | 1 (1 day) |
+| lead_time | 85 (363 hours) | 85 (363 hours) |
+| ensemble_member | 51 | 51 |
+| latitude | 32 (8°) | 320 (80°) |
+| longitude | 32 (8°) | 320 (80°) |
+| **uncompressed** | 16.9 MiB | 1.7 GiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/ecmwf-ifs-ens-forecast-15-day-0-25-degree/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

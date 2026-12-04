@@ -97,3 +97,22 @@ STAC collection: https://stac.dynamical.org/noaa-gefs-forecast-35-day/collection
 | `wind_v_100m` | 100 metre V wind component | m s-1 | init_time, ensemble_member, lead_time, latitude, longitude |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | init_time, ensemble_member, lead_time, latitude, longitude |
 | `wind_v_80m` | 80 metre V wind component | m s-1 | init_time, ensemble_member, lead_time, latitude, longitude |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| init_time | 1 (1 day) | 1 (1 day) |
+| ensemble_member | 31 | 31 |
+| lead_time | 64 (~8 days) | 192 (843 hours) |
+| latitude | 17 (4.25°) | 374 (93.5°) |
+| longitude | 16 (4°) | 368 (92°) |
+| **uncompressed** | 2.1 MiB | 3.1 GiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-gefs-forecast-35-day/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

@@ -367,3 +367,21 @@ STAC collection: https://stac.dynamical.org/noaa-gfs-forecast-virtual/collection
 | `pressure_level/vertical_velocity_geometric` | Vertical velocity (geometric) | m s-1 | init_time, lead_time, latitude, longitude, pressure_level |
 | `pressure_level/wind_u` | U component of wind | m s-1 | init_time, lead_time, latitude, longitude, pressure_level |
 | `pressure_level/wind_v` | V component of wind | m s-1 | init_time, lead_time, latitude, longitude, pressure_level |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| init_time | 1 (6 hours) |
+| lead_time | 1 (~1 hour) |
+| latitude | 721 (180.25°) |
+| longitude | 1440 (360°) |
+| **uncompressed** | 7.9 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-gfs-forecast-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

@@ -87,3 +87,20 @@ STAC collection: https://stac.dynamical.org/dwd-icon-eu-forecast-5-day-icosahedr
 | `wind_gust_10m` | Maximum 10 metre wind gust since previous post-processing | m s-1 | init_time, lead_time, cell |
 | `wind_u_10m` | 10 metre U wind component | m s-1 | init_time, lead_time, cell |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | init_time, lead_time, cell |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| init_time | 1 (6 hours) | 1 (6 hours) |
+| lead_time | 93 (121 hours) | 93 (121 hours) |
+| cell | 24019 | 768608 |
+| **uncompressed** | 8.5 MiB | 272.7 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/dwd-icon-eu-forecast-5-day-icosahedral/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

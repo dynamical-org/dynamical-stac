@@ -74,3 +74,20 @@ STAC collection: https://stac.dynamical.org/noaa-mrms-conus-analysis-hourly/coll
 | `precipitation_pass_2_surface` | Precipitation rate | kg m-2 s-1 | time, latitude, longitude |
 | `precipitation_radar_only_surface` | Precipitation rate from radar | kg m-2 s-1 | time, latitude, longitude |
 | `precipitation_surface` | Precipitation rate | kg m-2 s-1 | time, latitude, longitude |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| time | 648 (27 days) | 648 (27 days) |
+| latitude | 100 (1°) | 700 (7°) |
+| longitude | 100 (1°) | 1400 (14°) |
+| **uncompressed** | 24.7 MiB | 2.4 GiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-mrms-conus-analysis-hourly/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

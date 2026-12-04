@@ -113,3 +113,21 @@ STAC collection: https://stac.dynamical.org/noaa-rrfs-forecast-sub-hourly-virtua
 | `wind_u_80m` | 80 metre U wind component | m s-1 | init_time, lead_time, y, x |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | init_time, lead_time, y, x |
 | `wind_v_80m` | 80 metre V wind component | m s-1 | init_time, lead_time, y, x |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| init_time | 1 (1 hour) |
+| lead_time | 1 (15 minutes) |
+| y | 1059 (3177 km) |
+| x | 1799 (5397 km) |
+| **uncompressed** | 14.5 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-rrfs-forecast-sub-hourly-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

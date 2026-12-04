@@ -86,3 +86,21 @@ STAC collection: https://stac.dynamical.org/ecmwf-aifs-single-forecast/collectio
 | `wind_u_10m` | 10 metre U wind component | m s-1 | init_time, lead_time, latitude, longitude |
 | `wind_v_100m` | 100 metre V wind component | m s-1 | init_time, lead_time, latitude, longitude |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | init_time, lead_time, latitude, longitude |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| init_time | 1 (6 hours) | 1 (6 hours) |
+| lead_time | 61 (366 hours) | 61 (366 hours) |
+| latitude | 241 (60.25°) | 723 (180.25°) |
+| longitude | 240 (60°) | 1440 (360°) |
+| **uncompressed** | 13.5 MiB | 242.3 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/ecmwf-aifs-single-forecast/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

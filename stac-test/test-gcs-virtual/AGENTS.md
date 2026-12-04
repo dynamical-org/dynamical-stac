@@ -77,3 +77,16 @@ STAC collection: https://stac-test.dynamical.org/test-gcs-virtual/collection.jso
 | name | long name | unit | dimensions |
 |---|---|---|---|
 | `temperature_2m` | 2 metre temperature | degC | time, latitude, longitude |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| time | 2 (12 hours) |
+| latitude | 3 (3°) |
+| longitude | 4 (4°) |
+| **uncompressed** | 96.0 B |

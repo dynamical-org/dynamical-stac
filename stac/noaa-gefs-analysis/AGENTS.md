@@ -95,3 +95,20 @@ STAC collection: https://stac.dynamical.org/noaa-gefs-analysis/collection.json
 | `wind_v_100m` | 100 metre V wind component | m s-1 | time, latitude, longitude |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | time, latitude, longitude |
 | `wind_v_80m` | 80 metre V wind component | m s-1 | time, latitude, longitude |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| time | 1440 (180 days) | 2880 (360 days) |
+| latitude | 32 (8°) | 384 (96°) |
+| longitude | 32 (8°) | 384 (96°) |
+| **uncompressed** | 5.6 MiB | 1.6 GiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-gefs-analysis/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

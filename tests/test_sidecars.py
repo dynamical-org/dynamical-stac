@@ -2,13 +2,18 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 
+import pystac
 import pytest
+
+from sidecars import collection_agents
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STAC = ROOT / "stac"
 WEATHERNEXT_COLLECTIONS = sorted(ROOT.glob("stac*/google-weathernext*/collection.json"))
 COLLECTION = STAC / "noaa-gfs-analysis" / "collection.json"
+ALL_COLLECTIONS = sorted(ROOT.glob("stac*/*/collection.json"))
 
 
 def _readme(collection_path: pathlib.Path) -> str:
@@ -97,3 +102,80 @@ def test_linked_agent_notes_include_repository_urls_and_examples() -> None:
     for example in collection["examples"]:
         for variant in example["variants"]:
             assert variant["code"] in agents
+
+
+@pytest.mark.parametrize(
+    "path",
+    ALL_COLLECTIONS,
+    ids=[f"{p.parents[1].name}/{p.parent.name}" for p in ALL_COLLECTIONS],
+)
+def test_agent_notes_repeat_the_readme_chunk_and_validation_sections(
+    path: pathlib.Path,
+) -> None:
+    readme = (path.parent / "README.md").read_text()
+    agents = (path.parent / "AGENTS.md").read_text()
+    for heading in ("Chunks and shards", "Chunks", "Validation report"):
+        in_readme = re.search(rf"^### {heading}[ \t]*$", readme, re.MULTILINE)
+        marker = f"\n## {heading}\n\n"
+        assert (marker in agents) == bool(in_readme), heading
+        if in_readme:
+            body = agents.split(marker, 1)[1].split("\n## ", 1)[0].rstrip("\n")
+            assert body in readme[in_readme.end() :], heading
+
+
+_PROSE = """### Source
+
+Upstream text.
+
+### Chunks and shards\x20\x20\x20
+
+Intro paragraph.
+
+    indented = "code block"
+
+```python
+### align reads with the chunk grid
+ds = ds.isel(time=slice(0, 60))
+```
+
+After the fence.
+
+#### Table
+
+| a | b |
+
+## Unrelated
+
+Not part of any section.
+
+### Validation report
+
+Review the report.
+"""
+
+
+def _agents_for(details: str) -> str:
+    collection = pystac.Collection.from_file(str(COLLECTION))
+    collection.extra_fields["description_details"] = details
+    return collection_agents(collection)
+
+
+def test_agent_notes_copy_sections_whole_through_fences_and_subheadings() -> None:
+    agents = _agents_for(_PROSE)
+    chunks = agents.split("\n## Chunks and shards\n\n", 1)[1]
+    assert chunks.startswith(
+        "Intro paragraph.\n\n"
+        '    indented = "code block"\n\n'
+        "```python\n### align reads with the chunk grid\n"
+    )
+    assert (
+        "After the fence.\n\n#### Table\n\n| a | b |\n\n## Validation report" in chunks
+    )
+    assert "Not part of any section." not in agents
+    assert agents.endswith("\n## Validation report\n\nReview the report.\n")
+
+
+def test_agent_notes_omit_sections_the_prose_lacks() -> None:
+    agents = _agents_for("### Source\n\nUpstream text.\n")
+    assert "\n## Chunks" not in agents
+    assert "\n## Validation report" not in agents
