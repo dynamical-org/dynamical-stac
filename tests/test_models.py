@@ -406,6 +406,16 @@ def test_temporal_start_normalizes_to_utc() -> None:
     assert c.temporal_start.hour == 7
 
 
+@pytest.mark.parametrize(
+    "temporal_end",
+    [dt.datetime(2021, 1, 1), dt.datetime(2019, 1, 1, tzinfo=dt.UTC)],
+    ids=["naive", "before-start"],
+)
+def test_temporal_end_rejects_invalid_values(temporal_end: dt.datetime) -> None:
+    with pytest.raises(pydantic.ValidationError):
+        _valid_input(temporal_end=temporal_end)
+
+
 def test_model_is_frozen() -> None:
     c = _valid_input()
     with pytest.raises(pydantic.ValidationError):
@@ -462,6 +472,16 @@ def test_dim_entry_temporal_extent_is_open_ended() -> None:
     assert d.type == "temporal"
     assert d.extent == ["2021-05-01T00:00:00Z", None]
     assert d.size is None
+
+
+def test_dim_entry_rejects_a_declared_end_before_a_secondary_axis_starts() -> None:
+    # Every datetime dimension honours its own declaration, not just the
+    # collection's primary time axis.
+    times = np.array(["2020-01-01", "2020-06-01"], dtype="datetime64[ns]")
+    coord = xr.DataArray(times, dims="valid_day", name="valid_day")
+    coord.attrs["statistics_approximate"] = {"max": "2010-01-01T00:00:00"}
+    with pytest.raises(ValueError, match=r"valid_day statistics_approximate\.max"):
+        _dim_entry("valid_day", coord)
 
 
 def test_dim_entry_timedelta_extent_in_seconds() -> None:
