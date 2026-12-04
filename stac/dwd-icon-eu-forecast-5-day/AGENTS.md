@@ -60,7 +60,7 @@ STAC collection: https://stac.dynamical.org/dwd-icon-eu-forecast-5-day/collectio
 
 | name | type | extent | unit |
 |---|---|---|---|
-| `init_time` | temporal | 2026-02-10T00:00:00Z to open | seconds since 1970-01-01 |
+| `init_time` | temporal | 2026-02-10T00:00:00Z to 2026-12-03T00:00:00Z | seconds since 1970-01-01 |
 | `latitude` | spatial | 29.5 to 70.5 | degree_north |
 | `lead_time` | other | 0 to 432000 | seconds |
 | `longitude` | spatial | -23.5 to 62.5 | degree_east |

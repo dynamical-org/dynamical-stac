@@ -77,7 +77,7 @@ STAC collection: https://stac.dynamical.org/google-weathernext2-forecast-histori
 | name | type | extent | unit |
 |---|---|---|---|
 | `ensemble_member` | other | 0 to 63 | 1 |
-| `init_time` | temporal | 2022-01-01T00:00:00Z to open | seconds since 1970-01-01 |
+| `init_time` | temporal | 2022-01-01T00:00:00Z to 2024-12-31T18:00:00Z | seconds since 1970-01-01 |
 | `lead_time` | other | 21600 to 1296000 | seconds |
 | `x` | spatial | 0.0 to 359.75 | degree_east |
 | `y` | spatial | -90.0 to 90.0 | degree_north |
