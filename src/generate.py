@@ -174,7 +174,11 @@ def generate(
 
     for item in items:
         ds, subgroups = loaded[item.id]
-        collection_input = CollectionInput.from_dataset(item, ds, subgroups)
+        try:
+            collection_input = CollectionInput.from_dataset(item, ds, subgroups)
+        except ValueError as e:
+            e.add_note(f"while building the collection for {item.id}")
+            raise
         catalog.add_child(collection_input.to_pystac_collection())
 
     catalog.normalize_hrefs(root_href)

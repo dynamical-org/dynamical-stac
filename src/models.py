@@ -401,23 +401,42 @@ def _dim_entry(name: str, coord: xr.DataArray) -> CubeDimension:
     )
 
 
-def _declared_end(coord: xr.DataArray) -> pd.Timestamp | None:
+def _declared_end(coord: xr.DataArray) -> dt.datetime | None:
     """The fixed end a stopped dataset declares on its time coordinate, or None.
 
     Reformatters sets ``statistics_approximate.max`` to ``"Present"`` while a
-    dataset is updating and to its final timestamp once it has stopped.
+    dataset is updating and to its final timestamp once it has stopped. A
+    fixed end must be an ISO 8601 date-time string in whole seconds, read as
+    UTC when it has no offset, and must not precede the coordinate's first
+    value. Anything else raises, so a malformed declaration can neither close
+    an extent nor move it between regenerations.
     """
     stats = coord.attrs.get("statistics_approximate")
     if not isinstance(stats, dict):
         return None
-    end = stats.get("max")
-    if end is None or end == "Present":
+    declared = stats.get("max")
+    if declared is None or declared == "Present":
         return None
-    ts = pd.Timestamp(end)
-    return ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
+    where = f"{coord.name} statistics_approximate.max {declared!r}"
+    try:
+        if not isinstance(declared, str):
+            raise ValueError
+        end = dt.datetime.fromisoformat(declared)
+    except ValueError:
+        raise ValueError(
+            f"{where} is neither 'Present' nor an ISO 8601 date-time"
+        ) from None
+    if end.microsecond:
+        raise ValueError(f"{where} is not in whole seconds")
+    end = end.replace(tzinfo=dt.UTC) if end.tzinfo is None else end.astimezone(dt.UTC)
+    start = pd.Timestamp(coord.values.min())
+    start = start.tz_localize("UTC") if start.tzinfo is None else start
+    if end < start:
+        raise ValueError(f"{where} precedes the coordinate's first value {start}")
+    return end
 
 
-def _iso(value: np.datetime64 | pd.Timestamp) -> str:
+def _iso(value: np.datetime64 | dt.datetime) -> str:
     ts = pd.Timestamp(value)
     if ts.tzinfo is None:
         ts = ts.tz_localize("UTC")
@@ -803,8 +822,7 @@ class CollectionInput(BaseModel):
         t0 = pd.Timestamp(ds[time_dim].values.min()).to_pydatetime()
         if t0.tzinfo is None:
             t0 = t0.replace(tzinfo=dt.UTC)
-        end = _declared_end(ds[time_dim])
-        t1 = end.to_pydatetime() if end is not None else None
+        t1 = _declared_end(ds[time_dim])
         dims = {
             name: _dim_entry(name, ds[name])
             for name in sorted(ds.dims)
