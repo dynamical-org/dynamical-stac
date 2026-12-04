@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 STAC = ROOT / "stac"
 WEATHERNEXT_COLLECTIONS = sorted(ROOT.glob("stac*/google-weathernext*/collection.json"))
 COLLECTION = STAC / "noaa-gfs-analysis" / "collection.json"
+ALL_COLLECTIONS = sorted(ROOT.glob("stac*/*/collection.json"))
 
 
 def _readme(collection_path: pathlib.Path) -> str:
@@ -97,3 +98,27 @@ def test_linked_agent_notes_include_repository_urls_and_examples() -> None:
     for example in collection["examples"]:
         for variant in example["variants"]:
             assert variant["code"] in agents
+
+
+def _sections(markdown: str, marker: str) -> dict[str, str]:
+    """Body of each section that starts with ``marker`` (e.g. "### "), by heading."""
+    sections = {}
+    for block in markdown.split(f"\n{marker}")[1:]:
+        heading, _, body = block.partition("\n")
+        sections[heading] = body.split("\n## ", 1)[0].strip()
+    return sections
+
+
+@pytest.mark.parametrize(
+    "path",
+    ALL_COLLECTIONS,
+    ids=[f"{p.parents[1].name}/{p.parent.name}" for p in ALL_COLLECTIONS],
+)
+def test_agent_notes_repeat_the_readme_chunk_and_validation_sections(
+    path: pathlib.Path,
+) -> None:
+    readme = _sections((path.parent / "README.md").read_text(), "### ")
+    agents = _sections((path.parent / "AGENTS.md").read_text(), "## ")
+    for heading in ("Chunks and shards", "Chunks", "Validation report"):
+        assert agents.get(heading) == readme.get(heading), heading
+    assert "Chunks and shards" in agents or "Chunks" in agents

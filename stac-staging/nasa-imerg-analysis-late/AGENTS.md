@@ -70,3 +70,20 @@ STAC collection: https://stac.dynamical.org/nasa-imerg-analysis-late/collection.
 |---|---|---|---|
 | `precipitation_quality_index_surface` | Quality index for precipitation | 1 | time, latitude, longitude |
 | `precipitation_surface` | Precipitation rate | kg m-2 s-1 | time, latitude, longitude |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| time | 1440 (30 days) | 1440 (30 days) |
+| latitude | 100 (10°) | 900 (90°) |
+| longitude | 100 (10°) | 900 (~90°) |
+| **uncompressed** | 54.9 MiB | 4.3 GiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/nasa-imerg-analysis-late/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

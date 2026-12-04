@@ -149,3 +149,22 @@ STAC collection: https://stac.dynamical.org/noaa-rrfs-ens-forecast-virtual/colle
 | `pressure_level/temperature` | Temperature | degree_Celsius | init_time, ensemble_member, lead_time, y, x, pressure_level |
 | `pressure_level/wind_u` | U component of wind | m s-1 | init_time, ensemble_member, lead_time, y, x, pressure_level |
 | `pressure_level/wind_v` | V component of wind | m s-1 | init_time, ensemble_member, lead_time, y, x, pressure_level |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| init_time | 1 (6 hours) |
+| ensemble_member | 1 |
+| lead_time | 1 (1 hour) |
+| y | 1059 (3177 km) |
+| x | 1799 (5397 km) |
+| **uncompressed** | 14.5 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-rrfs-ens-forecast-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

@@ -159,6 +159,23 @@ def collection_readme(collection: pystac.Collection) -> str:
     return "\n".join(lines) + "\n"
 
 
+# Subsections of the dataset prose (`description_details`, which README.md
+# renders under "Details") that AGENTS.md repeats verbatim, so the two files
+# can't disagree. Sharded datasets title the chunk section "Chunks and shards",
+# unsharded ones "Chunks"; a dataset without a validation report has no such
+# section, and its AGENTS.md omits it too.
+_AGENT_DETAIL_SECTIONS = ("Chunks and shards", "Chunks", "Validation report")
+
+
+def _detail_sections(details: str) -> dict[str, str]:
+    """The prose's `### ` subsections, keyed by heading."""
+    sections = {}
+    for block in re.split(r"^### ", details, flags=re.MULTILINE)[1:]:
+        heading, _, body = block.partition("\n")
+        sections[heading.strip()] = body.strip()
+    return sections
+
+
 def _extent(extent: list[Any] | None) -> str:
     if not extent:
         return ""
@@ -239,4 +256,8 @@ def collection_agents(collection: pystac.Collection) -> str:
             for name, var in fields["cube:variables"].items()
         ),
     ]
+    sections = _detail_sections(fields["description_details"])
+    for heading in _AGENT_DETAIL_SECTIONS:
+        if heading in sections:
+            lines += ["", f"## {heading}", "", sections[heading]]
     return "\n".join(lines) + "\n"

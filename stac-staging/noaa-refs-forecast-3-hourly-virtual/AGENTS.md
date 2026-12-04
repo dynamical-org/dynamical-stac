@@ -174,3 +174,22 @@ STAC collection: https://stac.dynamical.org/noaa-refs-forecast-3-hourly-virtual/
 | `total_snowfall_24_hour_surface` | Total snowfall | m | init_time, statistic, lead_time, y, x |
 | `total_snowfall_3_hour_surface` | Total snowfall | m | init_time, statistic, lead_time, y, x |
 | `total_snowfall_6_hour_surface` | Total snowfall | m | init_time, statistic, lead_time, y, x |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| init_time | 1 (6 hours) |
+| statistic | 1 |
+| lead_time | 1 (3 hours) |
+| y | 1059 (3177 km) |
+| x | 1799 (5397 km) |
+| **uncompressed** | 14.5 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-refs-forecast-3-hourly-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

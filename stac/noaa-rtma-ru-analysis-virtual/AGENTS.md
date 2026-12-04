@@ -89,3 +89,20 @@ STAC collection: https://stac.dynamical.org/noaa-rtma-ru-analysis-virtual/collec
 | `wind_speed_10m` | 10 metre wind speed | m s-1 | time, y, x |
 | `wind_u_10m` | 10 metre U wind component | m s-1 | time, y, x |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | time, y, x |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| time | 1 (15 minutes) |
+| y | 1597 (4055.91 km) |
+| x | 2345 (5955.6 km) |
+| **uncompressed** | 28.6 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-rtma-ru-analysis-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

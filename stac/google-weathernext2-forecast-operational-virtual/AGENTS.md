@@ -103,3 +103,22 @@ STAC collection: https://stac.dynamical.org/google-weathernext2-forecast-operati
 | `pressure_level/vertical_velocity` | Vertical velocity | Pa s-1 | init_time, ensemble_member, lead_time, y, x, pressure_level |
 | `pressure_level/wind_u` | U component of wind | m s-1 | init_time, ensemble_member, lead_time, y, x, pressure_level |
 | `pressure_level/wind_v` | V component of wind | m s-1 | init_time, ensemble_member, lead_time, y, x, pressure_level |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| init_time | 1 (6 hours) |
+| ensemble_member | 1 |
+| lead_time | 1 (6 hours) |
+| y | 721 (180.25°) |
+| x | 1440 (360°) |
+| **uncompressed** | 4.0 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/google-weathernext2-forecast-operational-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

@@ -120,3 +120,22 @@ STAC collection: https://stac.dynamical.org/ecmwf-ifs-ens-forecast-46-day-daily-
 | `pressure_level/vertical_velocity` | Vertical velocity | Pa s-1 | init_time, lead_time, ensemble_member, pressure_level, latitude, longitude |
 | `pressure_level/wind_u` | U component of wind | m s-1 | init_time, lead_time, ensemble_member, pressure_level, latitude, longitude |
 | `pressure_level/wind_v` | V component of wind | m s-1 | init_time, lead_time, ensemble_member, pressure_level, latitude, longitude |
+
+## Chunks and shards
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk | shard |
+|---|---|---|
+| init_time | 1 (1 day) | 1 (1 day) |
+| lead_time | 47 (47 days) | 47 (47 days) |
+| ensemble_member | 101 | 101 |
+| latitude | 25 (37.5°) | 125 (181.5°) |
+| longitude | 24 (36°) | 240 (360°) |
+| **uncompressed** | 10.9 MiB | 543.3 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

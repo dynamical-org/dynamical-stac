@@ -116,3 +116,22 @@ STAC collection: https://stac.dynamical.org/noaa-gefs-forecast-10-day-0-25-degre
 | `wind_gust_surface` | Wind speed (gust) | m s-1 | init_time, ensemble_member, lead_time, latitude, longitude |
 | `wind_u_10m` | 10 metre U wind component | m s-1 | init_time, ensemble_member, lead_time, latitude, longitude |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | init_time, ensemble_member, lead_time, latitude, longitude |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| init_time | 1 (6 hours) |
+| ensemble_member | 1 |
+| lead_time | 1 (3 hours) |
+| latitude | 721 (180.25°) |
+| longitude | 1440 (360°) |
+| **uncompressed** | 7.9 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/noaa-gefs-forecast-10-day-0-25-degree-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

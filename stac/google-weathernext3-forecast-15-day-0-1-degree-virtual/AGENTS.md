@@ -95,3 +95,22 @@ STAC collection: https://stac.dynamical.org/google-weathernext3-forecast-15-day-
 | `wind_u_10m` | 10 metre U wind component | m s-1 | init_time, statistic, lead_time, y, x |
 | `wind_v_100m` | 100 metre V wind component | m s-1 | init_time, statistic, lead_time, y, x |
 | `wind_v_10m` | 10 metre V wind component | m s-1 | init_time, statistic, lead_time, y, x |
+
+## Chunks
+
+This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
+
+The element count and coordinate span of this dataset:
+
+| dimension | chunk |
+|---|---|
+| init_time | 1 (6 hours) |
+| statistic | 1 |
+| lead_time | 1 (1 hour) |
+| y | 1801 (180.1°) |
+| x | 3600 (360°) |
+| **uncompressed** | 24.7 MiB |
+
+## Validation report
+
+Review the [validation report](https://dynamical.org/catalog/google-weathernext3-forecast-15-day-0-1-degree-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
