@@ -167,12 +167,52 @@ def collection_readme(collection: pystac.Collection) -> str:
 _AGENT_DETAIL_SECTIONS = ("Chunks and shards", "Chunks", "Validation report")
 
 
+_HEADING = re.compile(r"^(#{1,6})[ \t]+(.*?)[ \t#]*$")
+_FENCE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
+
+
+def _trim_blank_lines(lines: list[str]) -> str:
+    while lines and not lines[0].strip():
+        lines = lines[1:]
+    while lines and not lines[-1].strip():
+        lines = lines[:-1]
+    return "\n".join(lines)
+
+
 def _detail_sections(details: str) -> dict[str, str]:
-    """The prose's `### ` subsections, keyed by heading."""
-    sections = {}
-    for block in re.split(r"^### ", details, flags=re.MULTILINE)[1:]:
-        heading, _, body = block.partition("\n")
-        sections[heading.strip()] = body.strip()
+    """The prose's `###` subsections, keyed by heading.
+
+    A section runs to the next heading of level three or higher outside a
+    code fence, so a `### comment` inside a fenced example or a following
+    `##` heading can't cut it short or extend it. Content lines keep their
+    indentation; only surrounding blank lines are dropped.
+    """
+    sections: dict[str, str] = {}
+    heading: str | None = None
+    body: list[str] = []
+    fence: str | None = None
+    for line in details.splitlines():
+        fence_match = _FENCE.match(line)
+        if fence_match:
+            marker = fence_match.group(1)
+            if fence is None:
+                fence = marker
+            elif marker[0] == fence[0] and len(marker) >= len(fence):
+                fence = None
+        heading_match = (
+            _HEADING.match(line) if fence is None and not fence_match else None
+        )
+        if heading_match and len(heading_match.group(1)) <= 3:
+            if heading is not None:
+                sections[heading] = _trim_blank_lines(body)
+            heading = (
+                heading_match.group(2) if len(heading_match.group(1)) == 3 else None
+            )
+            body = []
+        elif heading is not None:
+            body.append(line)
+    if heading is not None:
+        sections[heading] = _trim_blank_lines(body)
     return sections
 
 
