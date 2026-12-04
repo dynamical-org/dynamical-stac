@@ -110,6 +110,66 @@ def test_from_dataset_coerces_naive_time_to_utc() -> None:
     assert result.temporal_start == dt.datetime(2020, 1, 1, tzinfo=dt.UTC)
 
 
+@pytest.mark.parametrize(
+    ("statistics", "end"),
+    [
+        (None, None),
+        ({"min": "2020-01-01T00:00:00", "max": "Present"}, None),
+        # A declared end later than the last sample still wins.
+        (
+            {"min": "2020-01-01T00:00:00", "max": "2020-01-05T18:00:00"},
+            "2020-01-05T18:00:00Z",
+        ),
+        (
+            {"min": "2020-01-01T00:00:00", "max": "2020-01-02T17:30:00+05:30"},
+            "2020-01-02T12:00:00Z",
+        ),
+    ],
+    ids=["missing", "present", "fixed", "fixed-with-offset"],
+)
+def test_from_dataset_temporal_extents_end_at_the_declared_end(
+    statistics: dict[str, str] | None, end: str | None
+) -> None:
+    ds = _synthetic_dataset()
+    if statistics is not None:
+        ds["time"].attrs["statistics_approximate"] = statistics
+    published = (
+        CollectionInput.from_dataset(_catalog_item(), ds)
+        .to_pystac_collection()
+        .to_dict()
+    )
+    assert published["extent"]["temporal"]["interval"] == [
+        ["2020-01-01T00:00:00Z", end]
+    ]
+    assert published["cube:dimensions"]["time"]["extent"] == [
+        "2020-01-01T00:00:00Z",
+        end,
+    ]
+
+
+@pytest.mark.parametrize(
+    "declared",
+    [
+        "now",
+        "NaT",
+        "bad",
+        2000000000000000000,
+        "2020-01-02T12:00:00.5",
+        "2019-12-31T18:00:00",
+    ],
+    ids=["now", "nat", "unparseable", "number", "sub-second", "before-start"],
+)
+def test_from_dataset_rejects_a_malformed_declared_end(declared: object) -> None:
+    ds = _synthetic_dataset()
+    ds["time"].attrs["statistics_approximate"] = {
+        "min": "2020-01-01T00:00:00",
+        "max": declared,
+    }
+    # The message names the coordinate attribute holding the bad value.
+    with pytest.raises(ValueError, match=r"time statistics_approximate\.max"):
+        CollectionInput.from_dataset(_catalog_item(), ds)
+
+
 def test_from_dataset_uses_cf_standard_names_for_geographic_xy_bbox() -> None:
     ds = _synthetic_dataset().rename({"latitude": "y", "longitude": "x"})
     ds["y"].attrs.update(standard_name="latitude", units="degree_north")

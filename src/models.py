@@ -13,6 +13,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    ValidationInfo,
     computed_field,
     field_validator,
     model_validator,
@@ -368,11 +369,13 @@ def _dim_entry(name: str, coord: xr.DataArray) -> CubeDimension:
         )
     if coord.dtype.kind == "M":
         # Open-ended + no size so the catalog doesn't drift every time the
-        # upstream store gets a new timestep. The collection-level temporal
-        # extent carries the same [start, None] shape.
+        # upstream store gets a new timestep. A dataset that has stopped
+        # updating declares its fixed end, which closes the extent. The
+        # collection-level temporal extent has the same shape.
+        end = _declared_end(coord)
         return CubeDimension(
             type="temporal",
-            extent=[_iso(values.min()), None],
+            extent=[_iso(values.min()), _iso(end) if end is not None else None],
             unit="seconds since 1970-01-01",
         )
     if coord.dtype.kind == "m":  # numpy timedelta64 (e.g. forecast lead_time)
@@ -405,7 +408,42 @@ def _dim_entry(name: str, coord: xr.DataArray) -> CubeDimension:
     )
 
 
-def _iso(value: np.datetime64) -> str:
+def _declared_end(coord: xr.DataArray) -> dt.datetime | None:
+    """The fixed end a stopped dataset declares on its time coordinate, or None.
+
+    Reformatters sets ``statistics_approximate.max`` to ``"Present"`` while a
+    dataset is updating and to its final timestamp once it has stopped. A
+    fixed end must be an ISO 8601 date-time string in whole seconds, read as
+    UTC when it has no offset, and must not precede the coordinate's first
+    value. Anything else raises, so a malformed declaration can neither close
+    an extent nor move it between regenerations.
+    """
+    stats = coord.attrs.get("statistics_approximate")
+    if not isinstance(stats, dict):
+        return None
+    declared = stats.get("max")
+    if declared is None or declared == "Present":
+        return None
+    where = f"{coord.name} statistics_approximate.max {declared!r}"
+    try:
+        if not isinstance(declared, str):
+            raise ValueError
+        end = dt.datetime.fromisoformat(declared)
+    except ValueError:
+        raise ValueError(
+            f"{where} is neither 'Present' nor an ISO 8601 date-time"
+        ) from None
+    if end.microsecond:
+        raise ValueError(f"{where} is not in whole seconds")
+    end = end.replace(tzinfo=dt.UTC) if end.tzinfo is None else end.astimezone(dt.UTC)
+    start = pd.Timestamp(coord.values.min())
+    start = start.tz_localize("UTC") if start.tzinfo is None else start
+    if end < start:
+        raise ValueError(f"{where} precedes the coordinate's first value {start}")
+    return end
+
+
+def _iso(value: np.datetime64 | dt.datetime) -> str:
     ts = pd.Timestamp(value)
     if ts.tzinfo is None:
         ts = ts.tz_localize("UTC")
@@ -672,6 +710,8 @@ class CollectionInput(BaseModel):
     license: DatasetLicense
     bbox: tuple[float, float, float, float]
     temporal_start: dt.datetime
+    # None while the dataset is updating; see `_declared_end`.
+    temporal_end: dt.datetime | None = None
     cube_dimensions: dict[str, CubeDimension]
     cube_variables: dict[str, CubeVariable]
     chunking: Chunking | None = None
@@ -731,12 +771,22 @@ class CollectionInput(BaseModel):
             raise ValueError(f"bbox latitude out of range: {v}")
         return v
 
-    @field_validator("temporal_start")
+    @field_validator("temporal_start", "temporal_end")
     @classmethod
-    def _utc_aware(cls, v: dt.datetime) -> dt.datetime:
+    def _utc_aware(
+        cls, v: dt.datetime | None, info: ValidationInfo
+    ) -> dt.datetime | None:
+        if v is None:
+            return None
         if v.tzinfo is None:
-            raise ValueError("temporal_start must be timezone-aware")
+            raise ValueError(f"{info.field_name} must be timezone-aware")
         return v.astimezone(dt.UTC)
+
+    @model_validator(mode="after")
+    def _temporal_end_after_start(self) -> CollectionInput:
+        if self.temporal_end is not None and self.temporal_end < self.temporal_start:
+            raise ValueError("temporal_end must not precede temporal_start")
+        return self
 
     @computed_field  # type: ignore[prop-decorator]
     @property
@@ -779,6 +829,7 @@ class CollectionInput(BaseModel):
         t0 = pd.Timestamp(ds[time_dim].values.min()).to_pydatetime()
         if t0.tzinfo is None:
             t0 = t0.replace(tzinfo=dt.UTC)
+        t1 = _declared_end(ds[time_dim])
         dims = {
             name: _dim_entry(name, ds[name])
             for name in sorted(ds.dims)
@@ -867,6 +918,7 @@ class CollectionInput(BaseModel):
             license_links=license_links,
             bbox=_bbox(ds),
             temporal_start=t0,
+            temporal_end=t1,
             cube_dimensions=dims,
             cube_variables=variables,
             chunking=chunking,
@@ -936,7 +988,7 @@ class CollectionInput(BaseModel):
     def to_pystac_collection(self) -> pystac.Collection:
         extent = pystac.Extent(
             spatial=pystac.SpatialExtent([list(self.bbox)]),
-            temporal=pystac.TemporalExtent([[self.temporal_start, None]]),
+            temporal=pystac.TemporalExtent([[self.temporal_start, self.temporal_end]]),
         )
         collection = pystac.Collection(
             id=self.id,
