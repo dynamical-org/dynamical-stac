@@ -47,6 +47,18 @@
       "title": "RTMA, RTMA-RU and URMA analyses (Colab)"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Notes for agents"
+    },
+    {
       "rel": "self",
       "href": "https://stac-test.dynamical.org/noaa-rtma-ru-analysis-virtual/collection.json",
       "type": "application/json",
@@ -60,8 +72,11 @@
     }
   ],
   "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
-    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json"
+    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "NOAA NWS NCEP RTMA data processed by dynamical.org from NOAA Open Data Dissemination archives.",
   "version": "0.1.0",
@@ -369,6 +384,7 @@
       "uncompressed_size": "28.6 MiB"
     }
   },
+  "updated": "2026-12-01T15:57:03Z",
   "title": "NOAA RTMA-RU analysis, virtual",
   "extent": {
     "spatial": {
@@ -427,6 +443,11 @@
       "href": "s3://dynamical-noaa-rtma/noaa-rtma-ru-analysis-virtual/v0.1.0.icechunk/",
       "type": "application/x-icechunk",
       "title": "Icechunk v2 repository",
+      "alternate": {
+        "https": {
+          "href": "https://dynamical-noaa-rtma.s3.us-west-2.amazonaws.com/noaa-rtma-ru-analysis-virtual/v0.1.0.icechunk"
+        }
+      },
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

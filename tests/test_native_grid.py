@@ -175,7 +175,11 @@ def test_native_mesh_store_generates_without_exposing_topology_as_data(
         "face_dimension": "cell",
         "conventions": "UGRID-1.0",
     }
-    links = collection.get_links("describedby")
+    links = [
+        link
+        for link in collection.get_links("describedby")
+        if link.media_type == "text/html"
+    ]
     assert len(links) == 1
     assert links[0].href == "https://ugrid-conventions.github.io/ugrid-conventions/"
     assert links[0].media_type == "text/html"
@@ -206,7 +210,9 @@ def test_native_centres_describe_index_without_inventing_topology(
         "`latitude` and `longitude` coordinates."
     )
     assert "dynamical-org:mesh" not in document
-    assert not collection.get_links("describedby")
+    assert all(
+        link.media_type != "text/html" for link in collection.get_links("describedby")
+    )
 
 
 def test_point_set_dimension_gets_no_grid_description(

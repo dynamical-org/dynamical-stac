@@ -34,6 +34,7 @@ from catalog import (
     UpstreamSource,
     url_scheme,
 )
+from sidecars import sidecar_links
 
 NOTEBOOKS_REPO_BASE = "https://github.com/dynamical-org/notebooks/blob/main"
 
@@ -57,9 +58,15 @@ LICENSE_URLS: dict[DatasetLicense, str] = {
     DatasetLicense.CC_BY_4_0: "https://creativecommons.org/licenses/by/4.0/",
 }
 
+PORTOLAN_SCHEMA = "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+
 STAC_EXTENSIONS = [
+    PORTOLAN_SCHEMA,
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    # Declares the `version` field each collection carries.
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
 ]
 
 _SUMMARY_ATTRS = (
@@ -1081,6 +1088,7 @@ class CollectionInput(BaseModel):
         ]
 
         icechunk_extra_fields: dict[str, object] = {
+            "alternate": {"https": {"href": self.icechunk_https_href}},
             "xarray:open_kwargs": {"engine": "zarr"},
         }
         # Anonymous filesystem options for the reader, by backend: s3fs takes
@@ -1200,6 +1208,8 @@ class CollectionInput(BaseModel):
                     title=f"{notebook.title} (Colab)",
                 )
             )
+        for link in sidecar_links():
+            collection.add_link(link)
         return collection
 
 

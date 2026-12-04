@@ -47,6 +47,18 @@
       "title": "Quickstart (Colab)"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Notes for agents"
+    },
+    {
       "rel": "self",
       "href": "https://stac.dynamical.org/noaa-mrms-conus-analysis-hourly/collection.json",
       "type": "application/json",
@@ -60,8 +72,11 @@
     }
   ],
   "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
-    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json"
+    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "NOAA NWS NCEP MRMS data processed by dynamical.org from NOAA NCEP, NOAA Open Data Dissemination and Iowa Mesonet archives.",
   "version": "0.3.0",
@@ -301,6 +316,7 @@
       "uncompressed_size": "2.4 GiB"
     }
   },
+  "updated": "2026-12-01T15:57:03Z",
   "title": "NOAA MRMS CONUS analysis, hourly",
   "extent": {
     "spatial": {
@@ -359,6 +375,11 @@
       "href": "s3://dynamical-noaa-mrms/noaa-mrms-conus-analysis-hourly/v0.3.0.icechunk/",
       "type": "application/x-icechunk",
       "title": "Icechunk v2 repository",
+      "alternate": {
+        "https": {
+          "href": "https://dynamical-noaa-mrms.s3.us-west-2.amazonaws.com/noaa-mrms-conus-analysis-hourly/v0.3.0.icechunk"
+        }
+      },
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

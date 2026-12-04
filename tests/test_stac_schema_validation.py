@@ -60,6 +60,17 @@ def test_committed_stac_validates_against_schemas(json_path: pathlib.Path) -> No
     # Core spec must always be among the validated schemas.
     assert validated, f"{json_path.relative_to(REPO_ROOT)}: no schemas validated"
 
+    # The registry discovers the profile and collection extensions through these URIs.
+    required = {"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"}
+    if document["type"] == "Collection":
+        required.update(
+            {
+                "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+                "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+            }
+        )
+    assert required <= set(validated)
+
     # Every declared extension must have actually been validated, not silently
     # skipped (pystac will skip a schema URI it cannot fetch). A typo or a
     # 404'd extension URI would otherwise reach production unnoticed.

@@ -59,6 +59,18 @@
       "title": "Heating degree days: GFS vs AIFS (Colab)"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Notes for agents"
+    },
+    {
       "rel": "self",
       "href": "https://stac-staging.dynamical.org/noaa-gfs-forecast/collection.json",
       "type": "application/json",
@@ -72,8 +84,11 @@
     }
   ],
   "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
-    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json"
+    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "NOAA NWS NCEP GFS data processed by dynamical.org from NOAA Open Data Dissemination archives.",
   "version": "0.2.7",
@@ -824,6 +839,7 @@
       "uncompressed_size": "422.2 MiB"
     }
   },
+  "updated": "2026-12-01T15:57:03Z",
   "title": "NOAA GFS forecast",
   "extent": {
     "spatial": {
@@ -888,6 +904,11 @@
       "href": "s3://dynamical-noaa-gfs/noaa-gfs-forecast/v0.2.7.icechunk/",
       "type": "application/x-icechunk",
       "title": "Icechunk v2 repository",
+      "alternate": {
+        "https": {
+          "href": "https://dynamical-noaa-gfs.s3.us-west-2.amazonaws.com/noaa-gfs-forecast/v0.2.7.icechunk"
+        }
+      },
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
