@@ -9,6 +9,7 @@ JSON does not.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 import pystac
@@ -75,6 +76,11 @@ CATALOG_AGENTS = f"""\
 """
 
 
+# Attribution carrying a copyright notice must stay with the license; plain
+# "processed by dynamical.org" attribution adds nothing Provenance doesn't say.
+_COPYRIGHT_NOTICE = re.compile(r"©|copyright", re.IGNORECASE)
+
+
 def _self_href(collection: pystac.Collection) -> str:
     href = collection.get_self_href()
     assert href is not None  # set by normalize_hrefs before rendering
@@ -104,6 +110,9 @@ def collection_readme(collection: pystac.Collection) -> str:
             "",
             *(f"- [{link.title}]({link.href})" for link in license_links),
         ]
+    attribution = fields["attribution"]
+    if _COPYRIGHT_NOTICE.search(attribution):
+        license_lines += ["", attribution]
     lines = [
         f"# {collection.title}",
         "",

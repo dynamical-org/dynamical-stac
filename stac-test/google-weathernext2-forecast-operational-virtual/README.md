@@ -13,6 +13,8 @@ other.
 - [GDM Real-Time Weather Forecasting Experimental Data Terms of Use for Real-Time Data & Forecasts](https://storage.googleapis.com/weathernext-public/terms-of-use.pdf)
 - [CC BY 4.0 for Historical Data](https://creativecommons.org/licenses/by/4.0/)
 
+Google WeatherNext 2 forecast data processed by dynamical.org from Google's WeatherNext 2 experimental data. Copyright 2024-6 Google LLC. © 2024-6 Google LLC, whose machine learning models were used to create the experimental data made available under the following licence terms https://storage.googleapis.com/weathernext-public/terms-of-use.pdf. This data is intended for experimental modelling only and is not intended, validated, or approved for real world use.
+
 ## Provenance
 
 Produced by [Google DeepMind](https://deepmind.google/). Processed and hosted by [dynamical.org](https://dynamical.org/).

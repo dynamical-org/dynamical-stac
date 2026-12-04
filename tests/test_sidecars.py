@@ -3,7 +3,11 @@ from __future__ import annotations
 import json
 import pathlib
 
-STAC = pathlib.Path(__file__).resolve().parents[1] / "stac"
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+STAC = ROOT / "stac"
+WEATHERNEXT_COLLECTIONS = sorted(ROOT.glob("stac*/google-weathernext*/collection.json"))
 COLLECTION = STAC / "noaa-gfs-analysis" / "collection.json"
 
 
@@ -57,6 +61,30 @@ def test_readme_lists_license_links_when_there_are_additional_terms() -> None:
             *(f"- [{link['title']}]({link['href']})" for link in links),
         ]
     )
+
+
+def test_weathernext_collections_cover_every_published_tree() -> None:
+    trees = {path.parents[1].name for path in WEATHERNEXT_COLLECTIONS}
+    assert trees == {"stac", "stac-staging", "stac-test"}
+    assert len(WEATHERNEXT_COLLECTIONS) == 6 * len(trees)
+
+
+@pytest.mark.parametrize(
+    "path",
+    WEATHERNEXT_COLLECTIONS,
+    ids=[f"{p.parents[1].name}/{p.parent.name}" for p in WEATHERNEXT_COLLECTIONS],
+)
+def test_readme_license_keeps_an_attribution_with_a_copyright_notice(
+    path: pathlib.Path,
+) -> None:
+    attribution = json.loads(path.read_text())["attribution"]
+    assert "©" in attribution
+    assert _license_section(_readme(path)).endswith(f"\n\n{attribution}")
+
+
+def test_readme_drops_an_attribution_without_a_copyright_notice() -> None:
+    attribution = json.loads(COLLECTION.read_text())["attribution"]
+    assert attribution not in _readme(COLLECTION)
 
 
 def test_linked_agent_notes_include_repository_urls_and_examples() -> None:

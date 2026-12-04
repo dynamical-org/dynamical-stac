@@ -10,6 +10,8 @@ Variables on pressure levels live in the `pressure_level` group. The spatial dim
 
 [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
+Google WeatherNext 2 forecast data processed by dynamical.org from Google's WeatherNext 2 experimental data. © 2025 DeepMind Technologies Limited's machine learning models used to create the experimental data made available at https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_weathernext_2_0_0 under CC BY 4.0 licence terms. This data is intended for experimental modelling only and is not intended, validated, or approved for real world use. Use of the third-party materials referred to in the Acknowledgements section may be governed by separate terms and conditions or license provisions. Your use of the third-party materials is subject to any such terms and you should check that you can comply with any applicable restrictions or terms and conditions before use.
+
 ## Provenance
 
 Produced by [Google DeepMind](https://deepmind.google/). Processed and hosted by [dynamical.org](https://dynamical.org/).
