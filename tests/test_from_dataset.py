@@ -248,6 +248,73 @@ def test_from_dataset_flattens_subgroups_with_slash_keys() -> None:
     assert grouped.dimensions == ["time", "latitude", "longitude", "level"]
 
 
+def test_file_size_counts_data_variables_across_groups_but_skips_coordinates_and_mesh() -> (
+    None
+):
+    root = _synthetic_dataset()
+    subgroup = _synthetic_subgroup()
+    subgroup["surface"] = subgroup["temperature"].isel(
+        level=0, latitude=0, longitude=0, drop=True
+    )
+    mesh = xr.Dataset(
+        {
+            "topology": ((), 0, {"cf_role": "mesh_topology", "face_dimension": "face"}),
+            "connectivity": (("face", "vertex"), np.zeros((3, 4), dtype="int32")),
+        }
+    )
+
+    collection = CollectionInput.from_dataset(
+        _catalog_item(), root, {"pressure_level": subgroup, "geometry": mesh}
+    ).to_pystac_collection()
+
+    # 27 root values plus 81 level and 3 surface values give 79.92 stored bytes.
+    assert collection.assets["icechunk"].to_dict()["file:size"] == 80
+
+
+def test_file_size_counts_four_bytes_per_value_for_non_float32_data() -> None:
+    ds = _synthetic_dataset()
+    encoding = ds["temperature"].encoding
+    ds["temperature"] = ds["temperature"].astype("int16")
+    ds["temperature"].encoding = {**encoding, "dtype": np.dtype("int16")}
+
+    collection = CollectionInput.from_dataset(
+        _catalog_item(), ds
+    ).to_pystac_collection()
+
+    # 27 values at four bytes and 18% compression give 19.44 stored bytes.
+    assert collection.assets["icechunk"].to_dict()["file:size"] == 19
+
+
+def test_file_size_is_declared_once_for_a_virtual_https_repository() -> None:
+    item = _catalog_item(
+        icechunk_href=f"https://stores.example/{_TEST_ID}/v0.icechunk/",
+        icechunk_region=None,
+        virtual_chunk_container_prefixes=("https://source.example/grib/",),
+    )
+    document = (
+        CollectionInput.from_dataset(item, _synthetic_dataset())
+        .to_pystac_collection()
+        .to_dict()
+    )
+
+    assert (
+        "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+        in (document["stac_extensions"])
+    )
+    assert {
+        key: asset["file:size"]
+        for key, asset in document["assets"].items()
+        if "file:size" in asset
+    } == {"icechunk": 19}
+
+
+def test_from_dataset_rejects_a_zero_file_size_estimate() -> None:
+    ds = _synthetic_dataset().drop_vars("temperature")
+
+    with pytest.raises(pydantic.ValidationError):
+        CollectionInput.from_dataset(_catalog_item(), ds)
+
+
 def test_from_dataset_empty_subgroups_matches_no_subgroups() -> None:
     item = _catalog_item()
     root = _synthetic_dataset()

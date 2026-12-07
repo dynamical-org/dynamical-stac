@@ -12,6 +12,7 @@ import pathlib
 import pytest
 
 from environments import STAC_ENVIRONMENTS
+from generate import without_asset_file_sizes
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -48,8 +49,30 @@ def test_committed_stac_matches_generated(
         committed = (committed_dir / rel).read_text()
         generated_text = (generated_dir / rel).read_text()
         if rel.suffix == ".json":
-            same = json.loads(committed) == json.loads(generated_text)
+            committed_json = json.loads(committed)
+            generated_json = json.loads(generated_text)
+            if rel.name == "collection.json":
+                for directory, document in (
+                    (committed_dir, committed_json),
+                    (generated_dir, generated_json),
+                ):
+                    assets = document["assets"]
+                    size = assets["icechunk"].get("file:size")
+                    assert type(size) is int, (
+                        f"{directory / rel}: icechunk needs an integer file:size"
+                    )
+                    assert size > 0, (
+                        f"{directory / rel}: icechunk needs a positive file:size"
+                    )
+                    assert "file:size" not in assets["icechunk-https"], (
+                        f"{directory / rel}: icechunk-https duplicates file:size"
+                    )
+            committed_metadata = without_asset_file_sizes(committed_json)
+            same = committed_metadata == without_asset_file_sizes(generated_json)
         else:
+            if rel.suffix == ".md":
+                assert "file:size" not in committed, f"{committed_dir / rel}"
+                assert "file:size" not in generated_text, f"{generated_dir / rel}"
             same = committed == generated_text
         if not same:
             mismatches.append(str(rel))

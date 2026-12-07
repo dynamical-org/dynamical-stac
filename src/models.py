@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from typing import Literal
+from math import prod
+from typing import Annotated, Literal
 from urllib.parse import quote
 
 import numpy as np
@@ -13,6 +14,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    TypeAdapter,
     ValidationInfo,
     computed_field,
     field_validator,
@@ -37,6 +39,12 @@ from catalog import (
 from sidecars import sidecar_links
 
 NOTEBOOKS_REPO_BASE = "https://github.com/dynamical-org/notebooks/blob/main"
+
+BYTES_PER_VALUE = 4
+MEAN_COMPRESSION_RATIO = 0.18
+
+type StoredSizeBytes = Annotated[int, Field(gt=0, strict=True)]
+_STORED_SIZE_VALIDATOR = TypeAdapter(StoredSizeBytes)
 
 
 def _github_notebook_url(slug: str) -> str:
@@ -65,6 +73,7 @@ STAC_EXTENSIONS = [
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     # Declares the `version` field each collection carries.
     "https://stac-extensions.github.io/version/v1.2.0/schema.json",
 ]
@@ -716,6 +725,7 @@ class CollectionInput(BaseModel):
     cube_variables: dict[str, CubeVariable]
     chunking: Chunking | None = None
     mesh: MeshTopology | None = None
+    estimated_stored_size_bytes: StoredSizeBytes
     icechunk_href: str = Field(pattern=r"^(s3|gs|az|https)://[^/]+/.+$")
     # S3 only; GCS, Azure and HTTPS stores carry no region. See
     # `CatalogItem._region_matches_scheme`.
@@ -842,6 +852,7 @@ class CollectionInput(BaseModel):
             str(name): _cube_variable(ds.data_vars[name])
             for name in sorted(ds.data_vars)
         }
+        value_count = sum(prod(var.shape) for var in ds.data_vars.values())
         # Fold each nested group's new dimension(s) and variables into the same
         # flat datacube maps. Iterate groups in sorted order for determinism.
         mesh: MeshTopology | None = None
@@ -875,9 +886,15 @@ class CollectionInput(BaseModel):
                 if name in group_ds.coords and name not in dims:
                     dims[name] = _dim_entry(name, group_ds[name])
             for name in sorted(group_ds.data_vars):
-                variables[f"{group_name}/{name}"] = _cube_variable(
-                    group_ds.data_vars[name]
-                )
+                var = group_ds.data_vars[name]
+                variables[f"{group_name}/{name}"] = _cube_variable(var)
+                value_count += prod(var.shape)
+        uncompressed_size_bytes = value_count * BYTES_PER_VALUE
+        # Estimate stored bytes using 0.18, roughly the mean compression ratio we get.
+        # Validate before building the chunking table so empty stores fail on size.
+        estimated_stored_size_bytes = _STORED_SIZE_VALIDATOR.validate_python(
+            round(uncompressed_size_bytes * MEAN_COMPRESSION_RATIO)
+        )
         # A native grid's single spatial dimension is `cell`, indexed by 1-D
         # latitude/longitude centres. Point sets such as stations use their own
         # dimension name and get no grid description.
@@ -923,6 +940,7 @@ class CollectionInput(BaseModel):
             cube_variables=variables,
             chunking=chunking,
             mesh=mesh,
+            estimated_stored_size_bytes=estimated_stored_size_bytes,
             icechunk_href=item.icechunk_href,
             icechunk_region=item.icechunk_region,
             icechunk_account=item.icechunk_account,
@@ -1089,6 +1107,7 @@ class CollectionInput(BaseModel):
 
         icechunk_extra_fields: dict[str, object] = {
             "alternate": {"https": {"href": self.icechunk_https_href}},
+            "file:size": self.estimated_stored_size_bytes,
             "xarray:open_kwargs": {"engine": "zarr"},
         }
         # Anonymous filesystem options for the reader, by backend: s3fs takes

@@ -46,6 +46,7 @@ def _valid_input(**overrides: object) -> CollectionInput:
             ),
         },
         "icechunk_href": "s3://test-bucket/test-prefix/",
+        "estimated_stored_size_bytes": 519,
         "icechunk_region": "us-west-2",
         "icechunk_https_href": "https://test-bucket.s3.us-west-2.amazonaws.com/test-prefix",
         "attribution": "Test Attribution",
