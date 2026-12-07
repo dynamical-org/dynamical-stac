@@ -76,7 +76,6 @@
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "NOAA NWS NCEP HRRR data processed by dynamical.org from NOAA Open Data Dissemination archives.",
@@ -3248,7 +3247,7 @@
       "uncompressed_size": "14.5 MiB"
     }
   },
-  "updated": "2026-12-07T17:09:36Z",
+  "updated": "2026-12-07T17:56:52Z",
   "title": "NOAA HRRR analysis, virtual",
   "extent": {
     "spatial": {
@@ -3312,7 +3311,6 @@
           "href": "https://dynamical-noaa-hrrr.s3.us-west-2.amazonaws.com/noaa-hrrr-analysis-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 247327517649986,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

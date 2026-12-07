@@ -76,7 +76,6 @@
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "Google WeatherNext 2 forecast data processed by dynamical.org from Google's WeatherNext 2 experimental data. \u00a9 2025 DeepMind Technologies Limited's machine learning models used to create the experimental data made available at https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_weathernext_2_0_0 under CC BY 4.0 licence terms. This data is intended for experimental modelling only and is not intended, validated, or approved for real world use. Use of the third-party materials referred to in the Acknowledgements section may be governed by separate terms and conditions or license provisions. Your use of the third-party materials is subject to any such terms and you should check that you can comply with any applicable restrictions or terms and conditions before use.",
@@ -503,7 +502,7 @@
       "uncompressed_size": "15.8 MiB"
     }
   },
-  "updated": "2026-12-07T17:09:36Z",
+  "updated": "2026-12-07T17:56:52Z",
   "title": "Google WeatherNext 2 forecast, historical, virtual",
   "extent": {
     "spatial": {
@@ -573,7 +572,6 @@
           "href": "https://google-weathernext2.r2.dynamical.org/google-weathernext2-forecast-historical-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 1082257176526848,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

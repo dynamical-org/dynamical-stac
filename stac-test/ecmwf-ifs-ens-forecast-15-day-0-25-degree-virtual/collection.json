@@ -82,7 +82,6 @@
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "ECMWF IFS ENS forecast data processed by dynamical.org from ECMWF Open Data.",
@@ -1612,7 +1611,7 @@
       "uncompressed_size": "7.9 MiB"
     }
   },
-  "updated": "2026-12-07T17:09:36Z",
+  "updated": "2026-12-07T17:56:52Z",
   "title": "ECMWF IFS ENS forecast, 15 day, 0.25 degree, virtual",
   "extent": {
     "spatial": {
@@ -1682,7 +1681,6 @@
           "href": "https://dynamical-ecmwf-ifs-ens.s3.us-west-2.amazonaws.com/ecmwf-ifs-ens-forecast-15-day-0-25-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 1239171909917760,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

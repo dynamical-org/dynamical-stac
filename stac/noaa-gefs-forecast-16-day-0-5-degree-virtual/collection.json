@@ -76,7 +76,6 @@
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "NOAA NWS NCEP GEFS data processed by dynamical.org from NOAA Open Data Dissemination archives.",
@@ -6035,7 +6034,7 @@
       "uncompressed_size": "2.0 MiB"
     }
   },
-  "updated": "2026-12-07T17:09:36Z",
+  "updated": "2026-12-07T17:56:52Z",
   "title": "NOAA GEFS forecast, 16 day, 0.5 degree, virtual",
   "extent": {
     "spatial": {
@@ -6105,7 +6104,6 @@
           "href": "https://dynamical-noaa-gefs.s3.us-west-2.amazonaws.com/noaa-gefs-forecast-16-day-0-5-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 3670939089548640,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
