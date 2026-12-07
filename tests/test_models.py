@@ -79,6 +79,23 @@ def test_collection_input_rejects_nonpositive_or_non_native_size(
         _valid_input(estimated_stored_size_bytes=invalid_size)
 
 
+@pytest.mark.parametrize(
+    ("virtual_prefixes", "stored_size"),
+    [
+        pytest.param((), None, id="materialized-without-size"),
+        pytest.param(("s3://test-source/grib/",), 519, id="virtual-with-size"),
+    ],
+)
+def test_collection_input_rejects_size_that_disagrees_with_repository_kind(
+    virtual_prefixes: tuple[str, ...], stored_size: int | None
+) -> None:
+    with pytest.raises(pydantic.ValidationError):
+        _valid_input(
+            virtual_chunk_container_prefixes=virtual_prefixes,
+            estimated_stored_size_bytes=stored_size,
+        )
+
+
 def test_no_notebooks_renders_no_example_links() -> None:
     # Staging-only datasets can be published before their notebook exists.
     collection = _valid_input(notebooks=()).to_pystac_collection()

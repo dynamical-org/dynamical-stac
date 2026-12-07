@@ -286,14 +286,18 @@ def test_file_size_counts_four_bytes_per_value_for_non_float32_data() -> None:
 
 
 @pytest.mark.parametrize(
-    ("virtual_prefixes", "expected_sizes"),
+    ("virtual_prefixes", "expected_sizes", "expects_file_extension"),
     [
-        pytest.param(("https://source.example/grib/",), {}, id="virtual-omits-size"),
-        pytest.param((), {"icechunk": 19}, id="materialized-reports-size-once"),
+        pytest.param(
+            ("https://source.example/grib/",), {}, False, id="virtual-omits-size"
+        ),
+        pytest.param((), {"icechunk": 19}, True, id="materialized-reports-size-once"),
     ],
 )
-def test_file_size_only_counts_materialized_https_repositories(
-    virtual_prefixes: tuple[str, ...], expected_sizes: dict[str, int]
+def test_file_size_is_published_only_for_materialized_repositories(
+    virtual_prefixes: tuple[str, ...],
+    expected_sizes: dict[str, int],
+    expects_file_extension: bool,
 ) -> None:
     item = _catalog_item(
         icechunk_href=f"https://stores.example/{_TEST_ID}/v0.icechunk/",
@@ -314,7 +318,22 @@ def test_file_size_only_counts_materialized_https_repositories(
     assert (
         "https://stac-extensions.github.io/file/v2.1.0/schema.json"
         in document["stac_extensions"]
-    ) == bool(expected_sizes)
+    ) == expects_file_extension
+
+
+def test_virtual_repository_without_data_values_can_be_published() -> None:
+    item = _catalog_item(virtual_chunk_container_prefixes=("s3://test-source/grib/",))
+    dataset = _synthetic_dataset()
+    dataset["temperature"] = (
+        "sample",
+        np.empty(0, dtype="float32"),
+        {"long_name": "Temperature"},
+    )
+    dataset["temperature"].encoding = {"chunks": (1,), "dtype": np.dtype("float32")}
+
+    collection = CollectionInput.from_dataset(item, dataset).to_pystac_collection()
+
+    assert "file:size" not in collection.assets["icechunk"].to_dict()
 
 
 def test_from_dataset_empty_subgroups_matches_no_subgroups() -> None:

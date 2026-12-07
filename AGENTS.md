@@ -58,11 +58,11 @@ and PySTAC examples use the separate `icechunk-https` asset.
 
 Only the `icechunk` assets of materialized collections carry `file:size`, an
 estimate of stored bytes as of the last regeneration. Virtual collections omit
-it because their data lives in source archives we don't host. The estimate sums
-the data variable element counts in the root and data subgroups (excluding
-coordinates and UGRID topology groups), multiplies by four bytes and the mean
-compression ratio of 0.18, and rounds to an integer. The `updated` stamps and
-drift comparisons ignore its value.
+it and the file extension it requires because their data lives in source
+archives we don't host. The estimate sums the data variable element counts in
+the root and data subgroups (excluding coordinates and UGRID topology groups),
+multiplies by four bytes and the mean compression ratio of 0.18, and rounds to
+an integer. The `updated` stamps and drift comparisons ignore its value.
 Later regenerations rewrite `file:size` for growing datasets, and those expected
 size-only diffs leave all stamps intact.
 

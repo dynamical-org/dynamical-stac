@@ -724,7 +724,7 @@ class CollectionInput(BaseModel):
     cube_variables: dict[str, CubeVariable]
     chunking: Chunking | None = None
     mesh: MeshTopology | None = None
-    estimated_stored_size_bytes: StoredSizeBytes
+    estimated_stored_size_bytes: StoredSizeBytes | None
     icechunk_href: str = Field(pattern=r"^(s3|gs|az|https)://[^/]+/.+$")
     # S3 only; GCS, Azure and HTTPS stores carry no region. See
     # `CatalogItem._region_matches_scheme`.
@@ -756,6 +756,17 @@ class CollectionInput(BaseModel):
     # collection carries no `example` links. `CatalogItem` requires at least
     # one for production datasets.
     notebooks: tuple[DatasetNotebook, ...] = ()
+
+    @model_validator(mode="after")
+    def _stored_size_matches_repository_kind(self) -> CollectionInput:
+        if self.virtual_chunk_container_prefixes:
+            if self.estimated_stored_size_bytes is not None:
+                raise ValueError(
+                    "Virtual collections must omit the stored-size estimate"
+                )
+        elif self.estimated_stored_size_bytes is None:
+            raise ValueError("Materialized collections require a stored-size estimate")
+        return self
 
     @model_validator(mode="after")
     def _license_links_match_license(self) -> CollectionInput:
@@ -888,7 +899,6 @@ class CollectionInput(BaseModel):
                 var = group_ds.data_vars[name]
                 variables[f"{group_name}/{name}"] = _cube_variable(var)
                 value_count += prod(var.shape)
-        uncompressed_size_bytes = value_count * BYTES_PER_VALUE
         # A native grid's single spatial dimension is `cell`, indexed by 1-D
         # latitude/longitude centres. Point sets such as stations use their own
         # dimension name and get no grid description.
@@ -921,6 +931,12 @@ class CollectionInput(BaseModel):
         ):
             license_value = DatasetLicense.OTHER
             license_links = item.license_links
+        # Estimate stored bytes using the mean compression ratio for materialized data.
+        estimated_stored_size_bytes = (
+            None
+            if item.virtual_chunk_container_prefixes
+            else round(value_count * BYTES_PER_VALUE * MEAN_COMPRESSION_RATIO)
+        )
         return cls(
             id=item.id,
             name=ds.attrs["name"],
@@ -934,10 +950,7 @@ class CollectionInput(BaseModel):
             cube_variables=variables,
             chunking=chunking,
             mesh=mesh,
-            # Estimate stored bytes using 0.18, roughly the mean compression ratio we get.
-            estimated_stored_size_bytes=round(
-                uncompressed_size_bytes * MEAN_COMPRESSION_RATIO
-            ),
+            estimated_stored_size_bytes=estimated_stored_size_bytes,
             icechunk_href=item.icechunk_href,
             icechunk_region=item.icechunk_region,
             icechunk_account=item.icechunk_account,
@@ -1012,7 +1025,11 @@ class CollectionInput(BaseModel):
             license=self.license,
             extent=extent,
         )
-        collection.stac_extensions = list(STAC_EXTENSIONS)
+        collection.stac_extensions = [
+            extension
+            for extension in STAC_EXTENSIONS
+            if extension != FILE_EXTENSION or not self.virtual_chunk_container_prefixes
+        ]
         collection.providers = self._providers()
         collection.extra_fields["attribution"] = self.attribution
         collection.extra_fields["version"] = self.version
@@ -1104,7 +1121,11 @@ class CollectionInput(BaseModel):
 
         icechunk_extra_fields: dict[str, object] = {
             "alternate": {"https": {"href": self.icechunk_https_href}},
-            "file:size": self.estimated_stored_size_bytes,
+            **(
+                {"file:size": self.estimated_stored_size_bytes}
+                if self.estimated_stored_size_bytes is not None
+                else {}
+            ),
             "xarray:open_kwargs": {"engine": "zarr"},
         }
         # Anonymous filesystem options for the reader, by backend: s3fs takes
@@ -1117,8 +1138,6 @@ class CollectionInput(BaseModel):
         if storage_options is not None:
             icechunk_extra_fields["xarray:storage_options"] = storage_options
         if virtual_chunk_containers:
-            del icechunk_extra_fields["file:size"]
-            collection.stac_extensions.remove(FILE_EXTENSION)
             icechunk_extra_fields["icechunk:virtual_chunk_containers"] = (
                 virtual_chunk_containers
             )
