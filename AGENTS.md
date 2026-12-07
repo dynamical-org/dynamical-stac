@@ -56,11 +56,13 @@ the Portolan v0.3.0 profile. Each `icechunk` asset advertises its HTTPS endpoint
 in `alternate.https.href`; released readers use the existing primary href,
 and PySTAC examples use the separate `icechunk-https` asset.
 
-Each collection's `icechunk` asset alone carries `file:size`, an estimate of
-stored bytes as of the last regeneration. It sums the data variable element
-counts in the root and data subgroups (excluding coordinates and UGRID topology
-groups), multiplies by four bytes and the mean compression ratio of 0.18, and
-rounds to an integer. The `updated` stamps and drift comparisons ignore its value.
+Only the `icechunk` assets of materialized collections carry `file:size`, an
+estimate of stored bytes as of the last regeneration. Virtual collections omit
+it because their data lives in source archives we don't host. The estimate sums
+the data variable element counts in the root and data subgroups (excluding
+coordinates and UGRID topology groups), multiplies by four bytes and the mean
+compression ratio of 0.18, and rounds to an integer. The `updated` stamps and
+drift comparisons ignore its value.
 Later regenerations rewrite `file:size` for growing datasets, and those expected
 size-only diffs leave all stamps intact.
 

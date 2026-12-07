@@ -65,13 +65,14 @@ LICENSE_URLS: dict[DatasetLicense, str] = {
 }
 
 PORTOLAN_SCHEMA = "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+FILE_EXTENSION = "https://stac-extensions.github.io/file/v2.1.0/schema.json"
 
 STAC_EXTENSIONS = [
     PORTOLAN_SCHEMA,
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    FILE_EXTENSION,
     # Declares the `version` field each collection carries.
     "https://stac-extensions.github.io/version/v1.2.0/schema.json",
 ]
@@ -1116,6 +1117,8 @@ class CollectionInput(BaseModel):
         if storage_options is not None:
             icechunk_extra_fields["xarray:storage_options"] = storage_options
         if virtual_chunk_containers:
+            del icechunk_extra_fields["file:size"]
+            collection.stac_extensions.remove(FILE_EXTENSION)
             icechunk_extra_fields["icechunk:virtual_chunk_containers"] = (
                 virtual_chunk_containers
             )

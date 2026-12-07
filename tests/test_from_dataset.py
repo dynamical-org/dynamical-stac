@@ -285,11 +285,20 @@ def test_file_size_counts_four_bytes_per_value_for_non_float32_data() -> None:
     assert collection.assets["icechunk"].to_dict()["file:size"] == 19
 
 
-def test_file_size_is_declared_once_for_a_virtual_https_repository() -> None:
+@pytest.mark.parametrize(
+    ("virtual_prefixes", "expected_sizes"),
+    [
+        pytest.param(("https://source.example/grib/",), {}, id="virtual-omits-size"),
+        pytest.param((), {"icechunk": 19}, id="materialized-reports-size-once"),
+    ],
+)
+def test_file_size_only_counts_materialized_https_repositories(
+    virtual_prefixes: tuple[str, ...], expected_sizes: dict[str, int]
+) -> None:
     item = _catalog_item(
         icechunk_href=f"https://stores.example/{_TEST_ID}/v0.icechunk/",
         icechunk_region=None,
-        virtual_chunk_container_prefixes=("https://source.example/grib/",),
+        virtual_chunk_container_prefixes=virtual_prefixes,
     )
     document = (
         CollectionInput.from_dataset(item, _synthetic_dataset())
@@ -297,15 +306,15 @@ def test_file_size_is_declared_once_for_a_virtual_https_repository() -> None:
         .to_dict()
     )
 
-    assert (
-        "https://stac-extensions.github.io/file/v2.1.0/schema.json"
-        in (document["stac_extensions"])
-    )
     assert {
         key: asset["file:size"]
         for key, asset in document["assets"].items()
         if "file:size" in asset
-    } == {"icechunk": 19}
+    } == expected_sizes
+    assert (
+        "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+        in document["stac_extensions"]
+    ) == bool(expected_sizes)
 
 
 def test_from_dataset_empty_subgroups_matches_no_subgroups() -> None:

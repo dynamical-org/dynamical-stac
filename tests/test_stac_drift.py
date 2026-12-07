@@ -57,16 +57,22 @@ def test_committed_stac_matches_generated(
                     (generated_dir, generated_json),
                 ):
                     assets = document["assets"]
-                    size = assets["icechunk"].get("file:size")
-                    assert type(size) is int, (
-                        f"{directory / rel}: icechunk needs an integer file:size"
+                    is_virtual = (
+                        "icechunk:virtual_chunk_containers" in assets["icechunk"]
                     )
-                    assert size > 0, (
-                        f"{directory / rel}: icechunk needs a positive file:size"
-                    )
-                    assert "file:size" not in assets["icechunk-https"], (
-                        f"{directory / rel}: icechunk-https duplicates file:size"
-                    )
+                    for key, asset in assets.items():
+                        if key == "icechunk" and not is_virtual:
+                            size = asset.get("file:size")
+                            assert type(size) is int, (
+                                f"{directory / rel}: {key} needs an integer file:size"
+                            )
+                            assert size > 0, (
+                                f"{directory / rel}: {key} needs a positive file:size"
+                            )
+                        else:
+                            assert "file:size" not in asset, (
+                                f"{directory / rel}: {key} must omit file:size"
+                            )
             committed_metadata = without_asset_file_sizes(committed_json)
             same = committed_metadata == without_asset_file_sizes(generated_json)
         else:
