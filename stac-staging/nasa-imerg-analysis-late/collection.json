@@ -76,6 +76,7 @@
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "NASA GPM IMERG data processed by dynamical.org from NASA GES DISC and PPS archives.",
@@ -225,7 +226,7 @@
       "uncompressed_size": "4.3 GiB"
     }
   },
-  "updated": "2026-12-01T15:57:03Z",
+  "updated": "2026-12-07T17:09:36Z",
   "title": "NASA IMERG analysis, late",
   "extent": {
     "spatial": {
@@ -289,6 +290,7 @@
           "href": "https://dynamical-nasa-imerg.s3.us-west-2.amazonaws.com/nasa-imerg-analysis-late/v0.1.0.icechunk"
         }
       },
+      "file:size": 4732971264000,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

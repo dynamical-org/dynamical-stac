@@ -76,6 +76,7 @@
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "NOAA NWS NCEP MRMS data processed by dynamical.org from NOAA NCEP, NOAA Open Data Dissemination and Iowa Mesonet archives.",
@@ -316,7 +317,7 @@
       "uncompressed_size": "2.4 GiB"
     }
   },
-  "updated": "2026-12-01T15:57:03Z",
+  "updated": "2026-12-07T17:09:36Z",
   "title": "NOAA MRMS CONUS analysis, hourly",
   "extent": {
     "spatial": {
@@ -380,6 +381,7 @@
           "href": "https://dynamical-noaa-mrms.s3.us-west-2.amazonaws.com/noaa-mrms-conus-analysis-hourly/v0.3.0.icechunk"
         }
       },
+      "file:size": 11226872160000,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
