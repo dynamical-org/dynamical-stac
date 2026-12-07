@@ -94,6 +94,7 @@
     "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
     "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "ECMWF AIFS Single forecast data processed by dynamical.org from ECMWF Open Data.",
@@ -641,7 +642,7 @@
       "uncompressed_size": "242.3 MiB"
     }
   },
-  "updated": "2026-12-01T15:57:03Z",
+  "updated": "2026-12-07T17:09:36Z",
   "title": "ECMWF AIFS Single forecast",
   "extent": {
     "spatial": {
@@ -711,6 +712,7 @@
           "href": "https://dynamical-ecmwf-aifs-single.s3.us-west-2.amazonaws.com/ecmwf-aifs-single-forecast/v0.1.0.icechunk"
         }
       },
+      "file:size": 3040301116339,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

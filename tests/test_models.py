@@ -46,6 +46,7 @@ def _valid_input(**overrides: object) -> CollectionInput:
             ),
         },
         "icechunk_href": "s3://test-bucket/test-prefix/",
+        "estimated_stored_size_bytes": 519,
         "icechunk_region": "us-west-2",
         "icechunk_https_href": "https://test-bucket.s3.us-west-2.amazonaws.com/test-prefix",
         "attribution": "Test Attribution",
@@ -66,6 +67,16 @@ def _valid_input(**overrides: object) -> CollectionInput:
     }
     defaults.update(overrides)
     return CollectionInput(**defaults)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    "invalid_size", [0, True, np.int64(5)], ids=["zero", "boolean", "numpy-integer"]
+)
+def test_collection_input_rejects_nonpositive_or_non_native_size(
+    invalid_size: object,
+) -> None:
+    with pytest.raises(pydantic.ValidationError):
+        _valid_input(estimated_stored_size_bytes=invalid_size)
 
 
 def test_no_notebooks_renders_no_example_links() -> None:

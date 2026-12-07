@@ -205,6 +205,29 @@ def test_updated_keeps_the_committed_stamp_when_nothing_else_changed(
     )
 
 
+def test_updated_preserves_the_stamp_for_asset_size_growth_and_restamps_asset_changes(
+    tmp_path: pathlib.Path,
+) -> None:
+    committed = tmp_path / "collection.json"
+    previous_stamp = "2026-01-01T00:00:00Z"
+    now = "2026-10-13T00:00:00Z"
+    committed.write_text(
+        json.dumps(
+            {
+                "updated": previous_stamp,
+                "assets": {"icechunk": {"href": "s3://store/dataset", "file:size": 10}},
+            }
+        )
+    )
+    grown = {"assets": {"icechunk": {"href": "s3://store/dataset", "file:size": 30}}}
+    moved = {
+        "assets": {"icechunk": {"href": "s3://store/new-dataset", "file:size": 30}}
+    }
+
+    assert generate._updated(grown, committed, now) == previous_stamp
+    assert generate._updated(moved, committed, now) == now
+
+
 @pytest.mark.parametrize(
     "committed_json",
     [

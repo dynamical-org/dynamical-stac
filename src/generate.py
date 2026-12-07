@@ -136,19 +136,34 @@ def _set_self_link_titles(catalog: pystac.Catalog) -> None:
 Loaded = dict[str, tuple[xr.Dataset, dict[str, xr.Dataset]]]
 
 
+def without_asset_file_sizes(document: dict[str, Any]) -> dict[str, Any]:
+    """Omit live size estimates when comparing STAC metadata."""
+    if "assets" not in document:
+        return document
+    assets = {
+        key: {field: value for field, value in asset.items() if field != "file:size"}
+        for key, asset in document["assets"].items()
+    }
+    return {**document, "assets": assets}
+
+
 def _updated(document: dict[str, Any], committed: pathlib.Path, now: str) -> str:
     """The committed file's `updated` if nothing else in `document` changed, else `now`.
 
     Portolan mirrors record their last sync from the source in `updated`. A
     regeneration syncs something only when the metadata it writes differs, so an
-    unchanged file keeps its stamp and the committed trees stay reproducible.
+    unchanged file keeps its stamp. Live asset size estimates are excluded from
+    this comparison.
     """
     try:
         previous = json.loads(committed.read_text())
     except FileNotFoundError:
         return now
     stamp = previous.pop("updated", None)
-    return stamp if stamp is not None and previous == document else now
+    previous_metadata = without_asset_file_sizes(previous)
+    if stamp is not None and previous_metadata == without_asset_file_sizes(document):
+        return stamp
+    return now
 
 
 def _root_document(
