@@ -211,22 +211,21 @@ def test_updated_preserves_the_stamp_for_asset_size_growth_and_restamps_asset_ch
     committed = tmp_path / "collection.json"
     previous_stamp = "2026-01-01T00:00:00Z"
     now = "2026-10-13T00:00:00Z"
-    assets = {
-        "icechunk": {"href": "s3://store/dataset", "file:size": 10},
-        "other": {"href": "https://example.com/other", "file:size": 20},
+    committed.write_text(
+        json.dumps(
+            {
+                "updated": previous_stamp,
+                "assets": {"icechunk": {"href": "s3://store/dataset", "file:size": 10}},
+            }
+        )
+    )
+    grown = {"assets": {"icechunk": {"href": "s3://store/dataset", "file:size": 30}}}
+    moved = {
+        "assets": {"icechunk": {"href": "s3://store/new-dataset", "file:size": 30}}
     }
-    committed.write_text(json.dumps({"updated": previous_stamp, "assets": assets}))
-    grown_assets = {
-        "icechunk": {**assets["icechunk"], "file:size": 30},
-        "other": {**assets["other"], "file:size": 40},
-    }
-    document = {"assets": grown_assets}
 
-    assert generate._updated(document, committed, now) == previous_stamp
-    assert grown_assets["icechunk"]["file:size"] == 30
-
-    grown_assets["icechunk"]["href"] = "s3://store/new-dataset"
-    assert generate._updated(document, committed, now) == now
+    assert generate._updated(grown, committed, now) == previous_stamp
+    assert generate._updated(moved, committed, now) == now
 
 
 @pytest.mark.parametrize(

@@ -14,7 +14,6 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
-    TypeAdapter,
     ValidationInfo,
     computed_field,
     field_validator,
@@ -44,7 +43,6 @@ BYTES_PER_VALUE = 4
 MEAN_COMPRESSION_RATIO = 0.18
 
 type StoredSizeBytes = Annotated[int, Field(gt=0, strict=True)]
-_STORED_SIZE_VALIDATOR = TypeAdapter(StoredSizeBytes)
 
 
 def _github_notebook_url(slug: str) -> str:
@@ -890,11 +888,6 @@ class CollectionInput(BaseModel):
                 variables[f"{group_name}/{name}"] = _cube_variable(var)
                 value_count += prod(var.shape)
         uncompressed_size_bytes = value_count * BYTES_PER_VALUE
-        # Estimate stored bytes using 0.18, roughly the mean compression ratio we get.
-        # Validate before building the chunking table so empty stores fail on size.
-        estimated_stored_size_bytes = _STORED_SIZE_VALIDATOR.validate_python(
-            round(uncompressed_size_bytes * MEAN_COMPRESSION_RATIO)
-        )
         # A native grid's single spatial dimension is `cell`, indexed by 1-D
         # latitude/longitude centres. Point sets such as stations use their own
         # dimension name and get no grid description.
@@ -940,7 +933,10 @@ class CollectionInput(BaseModel):
             cube_variables=variables,
             chunking=chunking,
             mesh=mesh,
-            estimated_stored_size_bytes=estimated_stored_size_bytes,
+            # Estimate stored bytes using 0.18, roughly the mean compression ratio we get.
+            estimated_stored_size_bytes=round(
+                uncompressed_size_bytes * MEAN_COMPRESSION_RATIO
+            ),
             icechunk_href=item.icechunk_href,
             icechunk_region=item.icechunk_region,
             icechunk_account=item.icechunk_account,

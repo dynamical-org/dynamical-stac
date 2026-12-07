@@ -308,13 +308,6 @@ def test_file_size_is_declared_once_for_a_virtual_https_repository() -> None:
     } == {"icechunk": 19}
 
 
-def test_from_dataset_rejects_a_zero_file_size_estimate() -> None:
-    ds = _synthetic_dataset().drop_vars("temperature")
-
-    with pytest.raises(pydantic.ValidationError):
-        CollectionInput.from_dataset(_catalog_item(), ds)
-
-
 def test_from_dataset_empty_subgroups_matches_no_subgroups() -> None:
     item = _catalog_item()
     root = _synthetic_dataset()

@@ -69,6 +69,16 @@ def _valid_input(**overrides: object) -> CollectionInput:
     return CollectionInput(**defaults)  # type: ignore[arg-type]
 
 
+@pytest.mark.parametrize(
+    "invalid_size", [0, True, np.int64(5)], ids=["zero", "boolean", "numpy-integer"]
+)
+def test_collection_input_rejects_nonpositive_or_non_native_size(
+    invalid_size: object,
+) -> None:
+    with pytest.raises(pydantic.ValidationError):
+        _valid_input(estimated_stored_size_bytes=invalid_size)
+
+
 def test_no_notebooks_renders_no_example_links() -> None:
     # Staging-only datasets can be published before their notebook exists.
     collection = _valid_input(notebooks=()).to_pystac_collection()

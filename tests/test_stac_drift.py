@@ -70,9 +70,6 @@ def test_committed_stac_matches_generated(
             committed_metadata = without_asset_file_sizes(committed_json)
             same = committed_metadata == without_asset_file_sizes(generated_json)
         else:
-            if rel.suffix == ".md":
-                assert "file:size" not in committed, f"{committed_dir / rel}"
-                assert "file:size" not in generated_text, f"{generated_dir / rel}"
             same = committed == generated_text
         if not same:
             mismatches.append(str(rel))

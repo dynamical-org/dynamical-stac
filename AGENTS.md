@@ -61,6 +61,8 @@ stored bytes as of the last regeneration. It sums the data variable element
 counts in the root and data subgroups (excluding coordinates and UGRID topology
 groups), multiplies by four bytes and the mean compression ratio of 0.18, and
 rounds to an integer. The `updated` stamps and drift comparisons ignore its value.
+Later regenerations rewrite `file:size` for growing datasets, and those expected
+size-only diffs leave all stamps intact.
 
 The trees describe the catalogs we publish, not everything in the buckets:
 uploads never delete, so a collection removed from an environment stays in R2,
