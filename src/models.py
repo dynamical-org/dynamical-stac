@@ -758,17 +758,6 @@ class CollectionInput(BaseModel):
     notebooks: tuple[DatasetNotebook, ...] = ()
 
     @model_validator(mode="after")
-    def _stored_size_matches_repository_kind(self) -> CollectionInput:
-        if self.virtual_chunk_container_prefixes:
-            if self.estimated_stored_size_bytes is not None:
-                raise ValueError(
-                    "Virtual collections must omit the stored-size estimate"
-                )
-        elif self.estimated_stored_size_bytes is None:
-            raise ValueError("Materialized collections require a stored-size estimate")
-        return self
-
-    @model_validator(mode="after")
     def _license_links_match_license(self) -> CollectionInput:
         if self.license == DatasetLicense.OTHER:
             if not self.license_links:
@@ -1028,7 +1017,8 @@ class CollectionInput(BaseModel):
         collection.stac_extensions = [
             extension
             for extension in STAC_EXTENSIONS
-            if extension != FILE_EXTENSION or not self.virtual_chunk_container_prefixes
+            if extension != FILE_EXTENSION
+            or self.estimated_stored_size_bytes is not None
         ]
         collection.providers = self._providers()
         collection.extra_fields["attribution"] = self.attribution

@@ -321,21 +321,6 @@ def test_file_size_is_published_only_for_materialized_repositories(
     ) == expects_file_extension
 
 
-def test_virtual_repository_without_data_values_can_be_published() -> None:
-    item = _catalog_item(virtual_chunk_container_prefixes=("s3://test-source/grib/",))
-    dataset = _synthetic_dataset()
-    dataset["temperature"] = (
-        "sample",
-        np.empty(0, dtype="float32"),
-        {"long_name": "Temperature"},
-    )
-    dataset["temperature"].encoding = {"chunks": (1,), "dtype": np.dtype("float32")}
-
-    collection = CollectionInput.from_dataset(item, dataset).to_pystac_collection()
-
-    assert "file:size" not in collection.assets["icechunk"].to_dict()
-
-
 def test_from_dataset_empty_subgroups_matches_no_subgroups() -> None:
     item = _catalog_item()
     root = _synthetic_dataset()

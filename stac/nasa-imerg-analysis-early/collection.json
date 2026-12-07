@@ -290,7 +290,7 @@
           "href": "https://dynamical-nasa-imerg.s3.us-west-2.amazonaws.com/nasa-imerg-analysis-early/v0.1.0.icechunk"
         }
       },
-      "file:size": 4733176550400,
+      "file:size": 4733195212800,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
