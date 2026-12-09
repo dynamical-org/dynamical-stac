@@ -939,7 +939,7 @@
           "href": "https://dynamical-noaa-rrfs.s3.us-west-2.amazonaws.com/noaa-rrfs-forecast-sub-hourly-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 10129478018204,
+      "file:size": 10136588918884,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

@@ -101,6 +101,28 @@ def test_pystac_round_trip_walks_every_collection(
         assert "icechunk" in child.assets, f"{child.id}: missing icechunk asset"
 
 
+@pytest.mark.integration
+def test_46_day_ifs_collections_link_to_shared_subs_notebook(
+    served_catalog: tuple[pathlib.Path, str],
+) -> None:
+    _, root_url = served_catalog
+    catalog = pystac.Catalog.from_file(f"{root_url}/catalog-production.json")
+    notebook_path = "dynamical-org/notebooks/blob/main/ecmwf-ifs-subs-forecast-46-day-1-5-degree.ipynb"
+    expected = [
+        f"https://colab.research.google.com/github/{notebook_path}",
+        f"https://github.com/{notebook_path}",
+    ]
+    for model in ("ens", "subs"):
+        for cadence in ("daily", "6-hourly"):
+            collection_id = f"ecmwf-ifs-{model}-forecast-46-day-{cadence}-1-5-degree"
+            collection = catalog.get_child(collection_id)
+            assert collection is not None, collection_id
+            assert (
+                sorted(link.target for link in collection.get_links("example"))
+                == expected
+            ), collection_id
+
+
 # --- Link-by-link integrity ------------------------------------------------
 
 _STAC_FILES = sorted(p for tree in _PUBLIC_BASES for p in tree.rglob("*.json"))

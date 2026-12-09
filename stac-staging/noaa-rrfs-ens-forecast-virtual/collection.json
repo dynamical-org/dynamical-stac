@@ -1559,7 +1559,7 @@
           "href": "https://dynamical-noaa-rrfs-ens.s3.us-west-2.amazonaws.com/noaa-rrfs-ens-forecast-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 29887609369242,
+      "file:size": 29969944381279,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

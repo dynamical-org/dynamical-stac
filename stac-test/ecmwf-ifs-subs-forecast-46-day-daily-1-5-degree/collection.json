@@ -30,15 +30,27 @@
     },
     {
       "rel": "about",
-      "href": "https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/drafts/v0.1.0_2026-12-04T17-54/validation_report.html",
+      "href": "https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/validation/",
       "type": "text/html",
-      "title": "Draft validation report (unaccepted)"
+      "title": "Validation report"
     },
     {
       "rel": "via",
       "href": "https://ecds.ecmwf.int/",
       "type": "text/html",
       "title": "ECMWF Data Store (ECDS)"
+    },
+    {
+      "rel": "example",
+      "href": "https://github.com/dynamical-org/notebooks/blob/main/ecmwf-ifs-subs-forecast-46-day-1-5-degree.ipynb",
+      "type": "application/x-ipynb+json",
+      "title": "ECMWF IFS SUBS 46-day forecasts (daily and 6-hourly) (GitHub)"
+    },
+    {
+      "rel": "example",
+      "href": "https://colab.research.google.com/github/dynamical-org/notebooks/blob/main/ecmwf-ifs-subs-forecast-46-day-1-5-degree.ipynb",
+      "type": "text/html",
+      "title": "ECMWF IFS SUBS 46-day forecasts (daily and 6-hourly) (Colab)"
     },
     {
       "rel": "describedby",
@@ -78,7 +90,7 @@
   "model_id": "ecmwf-ifs-subs",
   "model_name": "ECMWF IFS SUBS",
   "description_summary": "This archive contains daily fields from the 46-day forecast. Many surface fields summarize the preceding 24 hours. Open the `pressure_level` group for variables on pressure levels.\n\nECMWF's licence delays release by at least 48 hours after initialization.",
-  "description_details": "This dataset is available in the staging catalog. For the dynamical-catalog\nexample, set `DYNAMICAL_STAC_CATALOG_URL=https://stac-staging.dynamical.org/catalog.json`\nbefore starting Python. The PySTAC example selects the staging catalog directly.\n\n### Source\n\nThis archive uses ECMWF sub-seasonal forecasts retrieved from the\n[ECMWF Data Store (ECDS)](https://ecds.ecmwf.int/) and held in the\n[dynamical.org ECMWF IFS GRIB archive](https://source.coop/dynamical/ecmwf-ifs-grib)\non Source Cooperative.\n\nUse the public [ECMWF User Forum](https://forum.ecmwf.int/) for questions about the\nsource data.\n\n### Model updates\n\nECMWF publishes [changes to the forecasting system](https://confluence.ecmwf.int/display/FCST/Changes+to+the+forecasting+system).\nSee the validation report for changes that affect comparisons across model cycles.\n\n### Storage\n\nStorage for this dataset is generously provided by [Source Cooperative](https://source.coop/), a [Radiant Earth](https://radiant.earth/) initiative. Icechunk storage generously provided by [AWS Open Data](https://aws.amazon.com/opendata/).\n\n### Chunks and shards\n\nThis dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** \u2014 the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.\n\nThe element count and coordinate span of this dataset:\n\n| dimension | chunk | shard |\n|---|---|---|\n| init_time | 1 (1 day) | 1 (1 day) |\n| lead_time | 47 (47 days) | 47 (47 days) |\n| ensemble_member | 101 | 101 |\n| latitude | 25 (37.5\u00b0) | 125 (181.5\u00b0) |\n| longitude | 24 (36\u00b0) | 240 (360\u00b0) |\n| **uncompressed** | 10.9 MiB | 543.3 MiB |\n\n### Validation report\n\nReview the [validation report](https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/drafts/v0.1.0_2026-12-04T17-54/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.\n\n### Compression\n\nThe data values in this dataset have been rounded in their binary floating point representation to improve compression. See [Kl\u00f6wer et al. 2021](https://www.nature.com/articles/s43588-021-00156-2) for more information on this approach. The exact number of rounded bits can be found in our [reformatting code](https://github.com/dynamical-org/reformatters/blob/main/src/reformatters/ecmwf/ifs_subs/forecast_46_day_daily_1_5_degree/template_config.py).",
+  "description_details": "### Source\n\nThis archive uses ECMWF sub-seasonal forecasts retrieved from the\n[ECMWF Data Store (ECDS)](https://ecds.ecmwf.int/) and held in the\n[dynamical.org ECMWF IFS GRIB archive](https://source.coop/dynamical/ecmwf-ifs-grib)\non Source Cooperative.\n\nUse the public [ECMWF User Forum](https://forum.ecmwf.int/) for questions about the\nsource data.\n\n### Model updates\n\nECMWF publishes [changes to the forecasting system](https://confluence.ecmwf.int/display/FCST/Changes+to+the+forecasting+system).\nSee the validation report for changes that affect comparisons across model cycles.\n\n### Storage\n\nStorage for this dataset is generously provided by [Source Cooperative](https://source.coop/), a [Radiant Earth](https://radiant.earth/) initiative. Icechunk storage generously provided by [AWS Open Data](https://aws.amazon.com/opendata/).\n\n### Chunks and shards\n\nThis dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** \u2014 the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.\n\nThe element count and coordinate span of this dataset:\n\n| dimension | chunk | shard |\n|---|---|---|\n| init_time | 1 (1 day) | 1 (1 day) |\n| lead_time | 47 (47 days) | 47 (47 days) |\n| ensemble_member | 101 | 101 |\n| latitude | 25 (37.5\u00b0) | 125 (181.5\u00b0) |\n| longitude | 24 (36\u00b0) | 240 (360\u00b0) |\n| **uncompressed** | 10.9 MiB | 543.3 MiB |\n\n### Validation report\n\nReview the [validation report](https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.\n\n### Compression\n\nThe data values in this dataset have been rounded in their binary floating point representation to improve compression. See [Kl\u00f6wer et al. 2021](https://www.nature.com/articles/s43588-021-00156-2) for more information on this approach. The exact number of rounded bits can be found in our [reformatting code](https://github.com/dynamical-org/reformatters/blob/main/src/reformatters/ecmwf/ifs_subs/forecast_46_day_daily_1_5_degree/template_config.py).",
   "description_model": "ECMWF now publishes the extended-range forecast of its Integrated Forecasting System (IFS) ensemble as SUBS. This global forecast covers the sub-seasonal range, up to 46 days ahead.",
   "examples": [
     {
@@ -86,18 +98,18 @@
       "variants": [
         {
           "label": "dynamical-catalog",
-          "code": "import dynamical_catalog  # dynamical-catalog>=1.0.0\n\nds = dynamical_catalog.open(\"ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree\", chunks=None)\npoint = dict(init_time=\"2026-12-01\", ensemble_member=0, lead_time=\"1D\", latitude=0, longitude=0)\ntemperature = ds[\"average_temperature_2m\"].sel(**point).item()\n\nds_pressure = dynamical_catalog.open(\"ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree\", group=\"pressure_level\", chunks=None)\nheight = ds_pressure[\"geopotential_height\"].sel(**point, pressure_level=500).item()\ntemperature, height",
+          "code": "import dynamical_catalog  # dynamical-catalog>=0.8.0\n\nds = dynamical_catalog.open(\"ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree\", chunks=None)\npoint = dict(init_time=\"2026-12-01\", ensemble_member=0, lead_time=\"1D\", latitude=0, longitude=0)\ntemperature = ds[\"average_temperature_2m\"].sel(**point).item()\n\nds_pressure = dynamical_catalog.open(\"ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree\", group=\"pressure_level\", chunks=None)\nheight = ds_pressure[\"geopotential_height\"].sel(**point, pressure_level=500).item()\ntemperature, height",
           "language": "python"
         },
         {
           "label": "pystac",
-          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac-staging.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree\")\nasset = collection.assets[\"icechunk-https\"]\n\nrepo = icechunk.Repository.open(icechunk.http_storage(asset.href))\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\npoint = dict(init_time=\"2026-12-01\", ensemble_member=0, lead_time=\"1D\", latitude=0, longitude=0)\ntemperature = ds[\"average_temperature_2m\"].sel(**point).item()\n\nds_pressure = xr.open_zarr(session.store, group=\"pressure_level\", chunks=None)\nheight = ds_pressure[\"geopotential_height\"].sel(**point, pressure_level=500).item()\ntemperature, height",
+          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree\")\nasset = collection.assets[\"icechunk-https\"]\n\nrepo = icechunk.Repository.open(icechunk.http_storage(asset.href))\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\npoint = dict(init_time=\"2026-12-01\", ensemble_member=0, lead_time=\"1D\", latitude=0, longitude=0)\ntemperature = ds[\"average_temperature_2m\"].sel(**point).item()\n\nds_pressure = xr.open_zarr(session.store, group=\"pressure_level\", chunks=None)\nheight = ds_pressure[\"geopotential_height\"].sel(**point, pressure_level=500).item()\ntemperature, height",
           "language": "python"
         },
         {
           "label": "prompt",
           "language": "text",
-          "code": "Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.\nData product: ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree\nSTAC collection: https://stac-staging.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/collection.json"
+          "code": "Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.\nData product: ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree\nSTAC collection: https://stac.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/collection.json"
         }
       ]
     }
@@ -1407,7 +1419,7 @@
       "uncompressed_size": "543.3 MiB"
     }
   },
-  "updated": "2026-12-09T18:14:01Z",
+  "updated": "2026-12-09T19:35:08Z",
   "title": "ECMWF IFS SUBS forecast, 46 day, daily, 1.5 degree",
   "extent": {
     "spatial": {

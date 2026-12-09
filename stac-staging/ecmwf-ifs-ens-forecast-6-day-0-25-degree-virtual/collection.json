@@ -1682,7 +1682,7 @@
           "href": "https://dynamical-ecmwf-ifs-ens.s3.us-west-2.amazonaws.com/ecmwf-ifs-ens-forecast-6-day-0-25-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 1431606531438720,
+      "file:size": 1431970807909824,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

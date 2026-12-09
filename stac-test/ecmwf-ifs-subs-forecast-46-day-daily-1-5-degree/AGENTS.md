@@ -24,7 +24,7 @@ The `icechunk` asset's `xarray:storage_options` are `{"anon": true, "client_kwar
 dynamical-catalog:
 
 ```python
-import dynamical_catalog  # dynamical-catalog>=1.0.0
+import dynamical_catalog  # dynamical-catalog>=0.8.0
 
 ds = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree", chunks=None)
 point = dict(init_time="2026-12-01", ensemble_member=0, lead_time="1D", latitude=0, longitude=0)
@@ -42,7 +42,7 @@ import icechunk
 import pystac
 import xarray as xr
 
-catalog = pystac.Catalog.from_file("https://stac-staging.dynamical.org/catalog.json")
+catalog = pystac.Catalog.from_file("https://stac.dynamical.org/catalog.json")
 collection = catalog.get_child("ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree")
 asset = collection.assets["icechunk-https"]
 
@@ -63,7 +63,7 @@ prompt:
 ```text
 Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.
 Data product: ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree
-STAC collection: https://stac-staging.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/collection.json
+STAC collection: https://stac.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/collection.json
 ```
 
 ## Dimensions
@@ -140,4 +140,4 @@ The element count and coordinate span of this dataset:
 
 ## Validation report
 
-Review the [validation report](https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/drafts/v0.1.0_2026-12-04T17-54/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
+Review the [validation report](https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
