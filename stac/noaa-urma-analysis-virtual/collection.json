@@ -467,7 +467,7 @@
           "href": "https://dynamical-noaa-urma.s3.us-west-2.amazonaws.com/noaa-urma-analysis-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 3178599861982,
+      "file:size": 3178637611229,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

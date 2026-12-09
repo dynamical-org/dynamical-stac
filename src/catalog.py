@@ -2021,8 +2021,6 @@ CATALOG_ITEMS: list[CatalogItem] = [
         examples=(
             _example(
                 "Daily mean 2 m temperature and 500 hPa geopotential height",
-                "# To use staging with dynamical-catalog, set DYNAMICAL_STAC_CATALOG_URL\n"
-                "# to https://stac-staging.dynamical.org/catalog.json before running.\n"
                 'ds = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree", chunks=None)\n'
                 'point = dict(init_time="2026-12-01", ensemble_member=0, lead_time="1D", latitude=0, longitude=0)\n'
                 'temperature = ds["average_temperature_2m"].sel(**point).item()\n'
@@ -2030,7 +2028,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 'ds_pressure = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree", group="pressure_level", chunks=None)\n'
                 'height = ds_pressure["geopotential_height"].sel(**point, pressure_level=500).item()\n'
                 "temperature, height",
-                min_version="1.0.0",
+                min_version="1.0.0",  # Staging includes gs:// and https:// collections.
             ),
         ),
         draft_validation_report_url="https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/drafts/v0.1.0_2026-12-04T17-54/validation_report.html",  # type: ignore[arg-type]
@@ -2053,14 +2051,12 @@ CATALOG_ITEMS: list[CatalogItem] = [
         examples=(
             _example(
                 "Six-hour maximum 2 m temperature",
-                "# To use staging with dynamical-catalog, set DYNAMICAL_STAC_CATALOG_URL\n"
-                "# to https://stac-staging.dynamical.org/catalog.json before running.\n"
                 'ds = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree", chunks=None)\n'
                 'temperature = ds["maximum_temperature_2m"].sel(\n'
                 '    init_time="2026-12-01", ensemble_member=0, lead_time="6h", latitude=0, longitude=0\n'
                 ").item()\n"
                 "temperature",
-                min_version="1.0.0",
+                min_version="1.0.0",  # Staging includes gs:// and https:// collections.
             ),
         ),
         draft_validation_report_url="https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/drafts/v0.1.0_2026-12-04T16-50/validation_report.html",  # type: ignore[arg-type]

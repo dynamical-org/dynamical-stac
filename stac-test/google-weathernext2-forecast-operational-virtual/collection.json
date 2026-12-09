@@ -577,7 +577,7 @@
           "href": "https://google-weathernext2.r2.dynamical.org/google-weathernext2-forecast-operational-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 698628606197760,
+      "file:size": 698875471429632,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

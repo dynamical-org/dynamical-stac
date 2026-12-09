@@ -1,3 +1,7 @@
+This dataset is available in the staging catalog. For the dynamical-catalog
+example, set `DYNAMICAL_STAC_CATALOG_URL=https://stac-staging.dynamical.org/catalog.json`
+before starting Python. The PySTAC example selects the staging catalog directly.
+
 ### Source
 
 This archive uses ECMWF sub-seasonal forecasts retrieved from the

@@ -26,8 +26,6 @@ dynamical-catalog:
 ```python
 import dynamical_catalog  # dynamical-catalog>=1.0.0
 
-# To use staging with dynamical-catalog, set DYNAMICAL_STAC_CATALOG_URL
-# to https://stac-staging.dynamical.org/catalog.json before running.
 ds = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree", chunks=None)
 temperature = ds["maximum_temperature_2m"].sel(
     init_time="2026-12-01", ensemble_member=0, lead_time="6h", latitude=0, longitude=0
@@ -49,8 +47,6 @@ asset = collection.assets["icechunk-https"]
 repo = icechunk.Repository.open(icechunk.http_storage(asset.href))
 session = repo.readonly_session("main")
 
-# To use staging with dynamical-catalog, set DYNAMICAL_STAC_CATALOG_URL
-# to https://stac-staging.dynamical.org/catalog.json before running.
 ds = xr.open_zarr(session.store, chunks=None)
 temperature = ds["maximum_temperature_2m"].sel(
     init_time="2026-12-01", ensemble_member=0, lead_time="6h", latitude=0, longitude=0
