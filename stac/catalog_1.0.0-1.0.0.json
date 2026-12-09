@@ -186,6 +186,18 @@
     },
     {
       "rel": "child",
+      "href": "https://stac.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/collection.json",
+      "type": "application/json",
+      "title": "ECMWF IFS SUBS forecast, 46 day, daily, 1.5 degree"
+    },
+    {
+      "rel": "child",
+      "href": "https://stac.dynamical.org/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/collection.json",
+      "type": "application/json",
+      "title": "ECMWF IFS SUBS forecast, 46 day, 6 hourly, 1.5 degree"
+    },
+    {
+      "rel": "child",
       "href": "https://stac.dynamical.org/ecmwf-ifs-ens-forecast-6-day-0-25-degree-virtual/collection.json",
       "type": "application/json",
       "title": "ECMWF IFS ENS forecast, 6 day, 0.25 degree, virtual"
@@ -296,6 +308,6 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "updated": "2026-12-07T17:09:36Z",
+  "updated": "2026-12-09T19:35:08Z",
   "title": "dynamical.org STAC Catalog"
 }

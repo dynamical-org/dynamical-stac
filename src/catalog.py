@@ -845,10 +845,10 @@ _RRFS_REFS_VIRTUAL_NOTEBOOK = DatasetNotebook(
     title="RRFS and REFS forecasts, virtual",
 )
 
-# One notebook covers the 46 day daily and 6 hourly datasets.
-_ECMWF_IFS_ENS_46_DAY_NOTEBOOK = DatasetNotebook(
-    slug="ecmwf-ifs-ens-forecast-46-day-1-5-degree",
-    title="ECMWF IFS ENS 46 day, daily and 6 hourly",
+# Both ENS 46-day collections link to the notebook for their SUBS replacements.
+_ECMWF_IFS_SUBS_46_DAY_NOTEBOOK = DatasetNotebook(
+    slug="ecmwf-ifs-subs-forecast-46-day-1-5-degree",
+    title="ECMWF IFS SUBS 46-day forecasts (daily and 6-hourly)",
 )
 
 # One notebook covers the AIFS Single and AIFS ENS virtual datasets.
@@ -1935,6 +1935,10 @@ CATALOG_ITEMS: list[CatalogItem] = [
         model_id="ecmwf-ifs-ens",
         source=_ECMWF_DATA_STORE,
         description_summary=(
+            "**The last forecast published will be the 2026-12-31 00Z run. "
+            "No new forecasts will be initialized from 2027-01-01 onward.** Use the "
+            "[ECMWF IFS SUBS daily forecast]"
+            "(https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/).\n\n"
             "This dataset is an archive of ECMWF IFS ENS sub-seasonal-range "
             "forecasts. Forecasts are identified by an initialization time "
             "(`init_time`) denoting the start time of the model run, as well "
@@ -1965,7 +1969,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 'ds_pressure["geopotential_height"].sel(init_time="2026-08-01T00", lead_time="10D", pressure_level=500).std("ensemble_member")',
             ),
         ),
-        notebooks=(_ECMWF_IFS_ENS_46_DAY_NOTEBOOK,),
+        notebooks=(_ECMWF_IFS_SUBS_46_DAY_NOTEBOOK,),
         additional_terms=ECMWF_TERMS,
     ),
     CatalogItem(
@@ -1976,6 +1980,10 @@ CATALOG_ITEMS: list[CatalogItem] = [
         model_id="ecmwf-ifs-ens",
         source=_ECMWF_DATA_STORE,
         description_summary=(
+            "**The last forecast published will be the 2026-12-31 00Z run. "
+            "No new forecasts will be initialized from 2027-01-01 onward.** Use the "
+            "[ECMWF IFS SUBS 6-hourly forecast]"
+            "(https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/).\n\n"
             "This dataset is an archive of ECMWF IFS ENS sub-seasonal-range "
             "forecasts. Forecasts are identified by an initialization time "
             "(`init_time`) denoting the start time of the model run, as well "
@@ -2001,11 +2009,11 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 'ds["maximum_temperature_2m"].sel(init_time="2026-08-01T00", latitude=0, longitude=0).max()',
             ),
         ),
-        notebooks=(_ECMWF_IFS_ENS_46_DAY_NOTEBOOK,),
+        notebooks=(_ECMWF_IFS_SUBS_46_DAY_NOTEBOOK,),
         additional_terms=ECMWF_TERMS,
     ),
     CatalogItem(
-        environments=["staging", "test"],
+        environments=ALL_STAC_ENVIRONMENTS,
         id="ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree",
         icechunk_href="s3://dynamical-ecmwf-ifs-subs/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/v0.1.0.icechunk/",
         icechunk_region="us-west-2",
@@ -2028,14 +2036,13 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 'ds_pressure = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree", group="pressure_level", chunks=None)\n'
                 'height = ds_pressure["geopotential_height"].sel(**point, pressure_level=500).item()\n'
                 "temperature, height",
-                min_version="1.0.0",  # Staging includes gs:// and https:// collections.
             ),
         ),
-        draft_validation_report_url="https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/drafts/v0.1.0_2026-12-04T17-54/validation_report.html",  # type: ignore[arg-type]
+        notebooks=(_ECMWF_IFS_SUBS_46_DAY_NOTEBOOK,),
         additional_terms=ECMWF_TERMS,
     ),
     CatalogItem(
-        environments=["staging", "test"],
+        environments=ALL_STAC_ENVIRONMENTS,
         id="ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree",
         icechunk_href="s3://dynamical-ecmwf-ifs-subs/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/v0.1.0.icechunk/",
         icechunk_region="us-west-2",
@@ -2056,10 +2063,9 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 '    init_time="2026-12-01", ensemble_member=0, lead_time="6h", latitude=0, longitude=0\n'
                 ").item()\n"
                 "temperature",
-                min_version="1.0.0",  # Staging includes gs:// and https:// collections.
             ),
         ),
-        draft_validation_report_url="https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/drafts/v0.1.0_2026-12-04T16-50/validation_report.html",  # type: ignore[arg-type]
+        notebooks=(_ECMWF_IFS_SUBS_46_DAY_NOTEBOOK,),
         additional_terms=ECMWF_TERMS,
     ),
     CatalogItem(

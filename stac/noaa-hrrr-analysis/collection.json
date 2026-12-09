@@ -845,7 +845,7 @@
           "href": "https://dynamical-noaa-hrrr.s3.us-west-2.amazonaws.com/noaa-hrrr-analysis/v0.2.0.icechunk"
         }
       },
-      "file:size": 3957808803299,
+      "file:size": 3957919911122,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

@@ -20,10 +20,6 @@ Source: [ECMWF Data Store (ECDS)](https://ecds.ecmwf.int/).
 
 ## Details
 
-This dataset is available in the staging catalog. For the dynamical-catalog
-example, set `DYNAMICAL_STAC_CATALOG_URL=https://stac-staging.dynamical.org/catalog.json`
-before starting Python. The PySTAC example selects the staging catalog directly.
-
 ### Source
 
 This archive uses ECMWF sub-seasonal forecasts retrieved from the
@@ -60,7 +56,7 @@ The element count and coordinate span of this dataset:
 
 ### Validation report
 
-Review the [validation report](https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/drafts/v0.1.0_2026-12-04T16-50/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
+Review the [validation report](https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
 
 ### Compression
 
@@ -70,4 +66,4 @@ The data values in this dataset have been rounded in their binary floating point
 
 - STAC collection: https://stac-test.dynamical.org/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/collection.json
 - Dataset documentation: https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/
-- Draft validation report (unaccepted): https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/drafts/v0.1.0_2026-12-04T16-50/validation_report.html
+- Validation report: https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/validation/
