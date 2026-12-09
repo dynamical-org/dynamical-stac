@@ -381,7 +381,7 @@
           "href": "https://dynamical-noaa-mrms.s3.us-west-2.amazonaws.com/noaa-mrms-conus-analysis-hourly/v0.3.0.icechunk"
         }
       },
-      "file:size": 11226872160000,
+      "file:size": 11232058320000,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

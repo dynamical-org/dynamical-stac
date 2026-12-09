@@ -802,7 +802,7 @@
           "href": "https://dynamical-noaa-gfs.s3.us-west-2.amazonaws.com/noaa-gfs-analysis/v0.1.0.icechunk"
         }
       },
-      "file:size": 918007655040,
+      "file:size": 918904694400,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

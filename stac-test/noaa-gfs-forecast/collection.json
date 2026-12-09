@@ -910,7 +910,7 @@
           "href": "https://dynamical-noaa-gfs.s3.us-west-2.amazonaws.com/noaa-gfs-forecast/v0.2.7.icechunk"
         }
       },
-      "file:size": 31973360791680,
+      "file:size": 32008513521600,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

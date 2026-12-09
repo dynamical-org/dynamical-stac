@@ -1070,7 +1070,7 @@
           "href": "https://dynamical-noaa-gefs.s3.us-west-2.amazonaws.com/noaa-gefs-forecast-10-day-0-25-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 644449245358464,
+      "file:size": 645019870036147,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

@@ -307,7 +307,7 @@
           "href": "https://google-weathernext3.r2.dynamical.org/google-weathernext3-forecast-48-hour-0-05-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 87869661954048,
+      "file:size": 88385783316480,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

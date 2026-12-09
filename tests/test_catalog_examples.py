@@ -1,4 +1,4 @@
-"""Integration test: every python open snippet in stac/ executes cleanly.
+"""Integration tests for published Python examples.
 
 Each example advertises two variants — a dynamical-catalog snippet and a
 library-free pystac + icechunk-over-HTTPS snippet. Both must run against the
@@ -10,17 +10,17 @@ from __future__ import annotations
 import ast
 import json
 import pathlib
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from concurrent.futures import Future, ThreadPoolExecutor
 
 import pytest
 
 _STAC_DIR = pathlib.Path(__file__).parent.parent / "stac"
+_STAGING_DIR = _STAC_DIR.with_name("stac-staging")
 
-# The pystac variant hardcodes the production catalog URL (correct for users);
-# rewrite it to the locally-generated catalog so the test exercises the current
-# source rather than whatever prod happens to be serving.
+# Rewrite published catalog URLs so PySTAC exercises the local catalog.
 _PROD_CATALOG_URL = "https://stac.dynamical.org/catalog.json"
+_STAGING_CATALOG_URL = "https://stac-staging.dynamical.org/catalog.json"
 
 # Import forms an example is allowed to use. The dynamical-catalog variant
 # imports only dynamical_catalog; the pystac variant imports icechunk/pystac/
@@ -33,9 +33,11 @@ _ALLOWED_IMPORTS: set[tuple[str, str | None]] = {
 }
 
 
-def _collect_python_examples() -> list[tuple[str, str, str, str]]:
+def _collect_python_examples(
+    collection_files: Iterable[pathlib.Path],
+) -> list[tuple[str, str, str, str]]:
     examples: list[tuple[str, str, str, str]] = []
-    for collection_json in sorted(_STAC_DIR.glob("*/collection.json")):
+    for collection_json in collection_files:
         data = json.loads(collection_json.read_text())
         for ex in data.get("examples", []):
             examples.extend(
@@ -51,7 +53,14 @@ def _collect_python_examples() -> list[tuple[str, str, str, str]]:
     return examples
 
 
-_PYTHON_EXAMPLES = _collect_python_examples()
+_PRODUCTION_COLLECTIONS = sorted(_STAC_DIR.glob("*/collection.json"))
+_PRODUCTION_IDS = {path.parent.name for path in _PRODUCTION_COLLECTIONS}
+_PYTHON_EXAMPLES = _collect_python_examples(_PRODUCTION_COLLECTIONS)
+_STAGING_PYTHON_EXAMPLES = _collect_python_examples(
+    path
+    for path in sorted(_STAGING_DIR.glob("*/collection.json"))
+    if path.parent.name not in _PRODUCTION_IDS
+)
 
 
 def _assert_allowed_imports(code: str) -> None:
@@ -68,9 +77,9 @@ def _assert_allowed_imports(code: str) -> None:
 
 def _exec_example(collection_id: str, label: str, code: str, root_url: str) -> None:
     _assert_allowed_imports(code)
-    # The client is already pointed at the local production catalog. Redirect
-    # the pystac variant's hardcoded production URL to the same catalog.
-    local_code = code.replace(_PROD_CATALOG_URL, f"{root_url}/catalog-production.json")
+    local_code = code.replace(
+        _PROD_CATALOG_URL, f"{root_url}/catalog-production.json"
+    ).replace(_STAGING_CATALOG_URL, f"{root_url}/catalog.json")
     globals_ns: dict[str, object] = {"__name__": f"example::{collection_id}"}
     exec(  # noqa: S102
         compile(local_code, f"<example:{collection_id}:{label}>", "exec"),
@@ -126,6 +135,28 @@ def test_example_executes(  # noqa: PLR0917
     _assert_allowed_imports(code)
     assert served_production_catalog is not None
     example_results[collection_id, title, label, code].result()
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "example",
+    _STAGING_PYTHON_EXAMPLES,
+    ids=[f"{cid}:{title}:{label}" for cid, title, label, _ in _STAGING_PYTHON_EXAMPLES],
+)
+def test_staging_example_executes(
+    served_catalog: tuple[pathlib.Path, str],
+    monkeypatch: pytest.MonkeyPatch,
+    example: tuple[str, str, str, str],
+) -> None:
+    dynamical_catalog = pytest.importorskip("dynamical_catalog")
+    _, root_url = served_catalog
+    collection_id, _, label, code = example
+    monkeypatch.setenv("DYNAMICAL_STAC_CATALOG_URL", f"{root_url}/catalog.json")
+    dynamical_catalog.clear_cache()
+    try:
+        _exec_example(collection_id, label, code, root_url)
+    finally:
+        dynamical_catalog.clear_cache()
 
 
 @pytest.fixture(scope="module")

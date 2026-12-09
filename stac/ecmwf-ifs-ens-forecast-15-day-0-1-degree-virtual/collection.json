@@ -1661,7 +1661,7 @@
           "href": "https://dynamical-ecmwf-ifs-ens.s3.us-west-2.amazonaws.com/ecmwf-ifs-ens-forecast-15-day-0-1-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 372960765057600,
+      "file:size": 388664376217920,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

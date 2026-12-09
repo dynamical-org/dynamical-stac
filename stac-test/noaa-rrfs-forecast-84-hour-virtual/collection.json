@@ -6370,7 +6370,7 @@
           "href": "https://dynamical-noaa-rrfs.s3.us-west-2.amazonaws.com/noaa-rrfs-forecast-84-hour-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 52849663739888,
+      "file:size": 53762832875783,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

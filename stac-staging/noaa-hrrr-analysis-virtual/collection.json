@@ -3312,7 +3312,7 @@
           "href": "https://dynamical-noaa-hrrr.s3.us-west-2.amazonaws.com/noaa-hrrr-analysis-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 247327517649986,
+      "file:size": 247440973826108,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

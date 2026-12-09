@@ -1040,7 +1040,7 @@
           "href": "https://dynamical-noaa-gefs.s3.us-west-2.amazonaws.com/noaa-gefs-forecast-35-day/v0.2.0.icechunk"
         }
       },
-      "file:size": 255829438143014,
+      "file:size": 256055936096218,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
