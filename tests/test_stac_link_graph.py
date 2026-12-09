@@ -28,7 +28,7 @@ import pystac
 import pytest
 
 from catalog import _COLLECTION_IDS
-from environments import STAC_ENVIRONMENTS
+from environments import STAC_ENVIRONMENTS, StacEnvironment
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -101,26 +101,31 @@ def test_pystac_round_trip_walks_every_collection(
         assert "icechunk" in child.assets, f"{child.id}: missing icechunk asset"
 
 
-@pytest.mark.integration
-def test_46_day_ifs_collections_link_to_shared_subs_notebook(
-    served_catalog: tuple[pathlib.Path, str],
+@pytest.mark.parametrize(
+    "environment", STAC_ENVIRONMENTS, ids=lambda environment: environment.name
+)
+def test_published_roots_replace_ens_46_day_with_subs_and_keep_notebook_links(
+    environment: StacEnvironment,
 ) -> None:
-    _, root_url = served_catalog
-    catalog = pystac.Catalog.from_file(f"{root_url}/catalog-production.json")
+    tree = REPO_ROOT / environment.directory
+    catalog = pystac.Catalog.from_file(str(tree / environment.root_filename))
+    child_hrefs = {link.target for link in catalog.get_links("child")}
     notebook_path = "dynamical-org/notebooks/blob/main/ecmwf-ifs-subs-forecast-46-day-1-5-degree.ipynb"
-    expected = [
+    expected = {
         f"https://colab.research.google.com/github/{notebook_path}",
         f"https://github.com/{notebook_path}",
-    ]
-    for model in ("ens", "subs"):
-        for cadence in ("daily", "6-hourly"):
-            collection_id = f"ecmwf-ifs-{model}-forecast-46-day-{cadence}-1-5-degree"
-            collection = catalog.get_child(collection_id)
-            assert collection is not None, collection_id
-            assert (
-                sorted(link.target for link in collection.get_links("example"))
-                == expected
-            ), collection_id
+    }
+    for cadence in ("daily", "6-hourly"):
+        retired_id = f"ecmwf-ifs-ens-forecast-46-day-{cadence}-1-5-degree"
+        assert (
+            f"{environment.root_href}/{retired_id}/collection.json" not in child_hrefs
+        )
+
+        collection_id = f"ecmwf-ifs-subs-forecast-46-day-{cadence}-1-5-degree"
+        relative_path = f"{collection_id}/collection.json"
+        assert f"{environment.root_href}/{relative_path}" in child_hrefs
+        collection = pystac.Collection.from_file(str(tree / relative_path))
+        assert {link.target for link in collection.get_links("example")} == expected
 
 
 # --- Link-by-link integrity ------------------------------------------------

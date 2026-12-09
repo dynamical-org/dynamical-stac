@@ -845,7 +845,7 @@ _RRFS_REFS_VIRTUAL_NOTEBOOK = DatasetNotebook(
     title="RRFS and REFS forecasts, virtual",
 )
 
-# Both ENS 46-day collections link to the notebook for their SUBS replacements.
+# One notebook covers both IFS SUBS 46-day collections.
 _ECMWF_IFS_SUBS_46_DAY_NOTEBOOK = DatasetNotebook(
     slug="ecmwf-ifs-subs-forecast-46-day-1-5-degree",
     title="ECMWF IFS SUBS 46-day forecasts (daily and 6-hourly)",
@@ -1925,91 +1925,6 @@ CATALOG_ITEMS: list[CatalogItem] = [
             ),
         ),
         notebooks=(_quickstart_notebook("ecmwf-ifs-ens-forecast-15-day-0-25-degree"),),
-        additional_terms=ECMWF_TERMS,
-    ),
-    CatalogItem(
-        environments=ALL_STAC_ENVIRONMENTS,
-        id="ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree",
-        icechunk_href="s3://dynamical-ecmwf-ifs-ens/ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree/v0.2.0.icechunk/",
-        icechunk_region="us-west-2",
-        model_id="ecmwf-ifs-ens",
-        source=_ECMWF_DATA_STORE,
-        description_summary=(
-            "**The last forecast published will be the 2026-12-31 00Z run. "
-            "No new forecasts will be initialized from 2027-01-01 onward.** Use the "
-            "[ECMWF IFS SUBS daily forecast]"
-            "(https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/).\n\n"
-            "This dataset is an archive of ECMWF IFS ENS sub-seasonal-range "
-            "forecasts. Forecasts are identified by an initialization time "
-            "(`init_time`) denoting the start time of the model run, as well "
-            "as by the `ensemble_member`. Each forecast steps forward along "
-            "the `lead_time` dimension from 0 to 1104 hours (0 to 46 days) at "
-            "a 24 hourly step, and carries 101 ensemble members on a global "
-            "1.5 degree grid. This dataset contains the 00 UTC initialization "
-            "times only.\n\n"
-            "Because the step is 24 hourly, most surface variables are daily "
-            "means or rates rather than instantaneous values — hence the "
-            "`average_` prefixes. Surface and single-level variables are at "
-            "the dataset root; the six variables carried on pressure levels "
-            "are in the `pressure_level` group.\n\n"
-            "Note: ECMWF's licence holds sub-seasonal-range forecasts back for "
-            "48 hours, so this is not a real-time dataset — each "
-            "initialization becomes available about two days after its "
-            "`init_time`."
-        ),
-        reformatter_url=f"{REFORMATTERS_ROOT}/ecmwf/ifs_ens/forecast_46_day_1_5_degree/template_config.py",
-        examples=(
-            _example(
-                "Maximum ensemble temperature",
-                'ds = dynamical_catalog.open("ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree", chunks=None)\n'
-                'ds["average_temperature_2m"].sel(init_time="2026-08-01T00", latitude=0, longitude=0).max()\n'
-                "\n"
-                "# Variables with a vertical dimension live in the pressure_level group\n"
-                'ds_pressure = dynamical_catalog.open("ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree", group="pressure_level", chunks=None)\n'
-                'ds_pressure["geopotential_height"].sel(init_time="2026-08-01T00", lead_time="10D", pressure_level=500).std("ensemble_member")',
-            ),
-        ),
-        notebooks=(_ECMWF_IFS_SUBS_46_DAY_NOTEBOOK,),
-        additional_terms=ECMWF_TERMS,
-    ),
-    CatalogItem(
-        environments=ALL_STAC_ENVIRONMENTS,
-        id="ecmwf-ifs-ens-forecast-46-day-6-hourly-1-5-degree",
-        icechunk_href="s3://dynamical-ecmwf-ifs-ens/ecmwf-ifs-ens-forecast-46-day-6-hourly-1-5-degree/v0.1.0.icechunk/",
-        icechunk_region="us-west-2",
-        model_id="ecmwf-ifs-ens",
-        source=_ECMWF_DATA_STORE,
-        description_summary=(
-            "**The last forecast published will be the 2026-12-31 00Z run. "
-            "No new forecasts will be initialized from 2027-01-01 onward.** Use the "
-            "[ECMWF IFS SUBS 6-hourly forecast]"
-            "(https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/).\n\n"
-            "This dataset is an archive of ECMWF IFS ENS sub-seasonal-range "
-            "forecasts. Forecasts are identified by an initialization time "
-            "(`init_time`) denoting the start time of the model run, as well "
-            "as by the `ensemble_member`. Each forecast steps forward along "
-            "the `lead_time` dimension from 0 to 1104 hours (0 to 46 days) at "
-            "a 6 hourly step, and carries 101 ensemble members on a global "
-            "1.5 degree grid. This dataset contains the 00 UTC initialization "
-            "times only.\n\n"
-            "This is the 6 hourly companion to the daily 46 day dataset. It "
-            "carries five surface variables: the 10 metre wind components, "
-            "and the precipitation rate and maximum and minimum 2 metre "
-            "temperature over the previous 6 hours.\n\n"
-            "Note: ECMWF's licence holds sub-seasonal-range forecasts back for "
-            "48 hours, so this is not a real-time dataset — each "
-            "initialization becomes available about two days after its "
-            "`init_time`."
-        ),
-        reformatter_url=f"{REFORMATTERS_ROOT}/ecmwf/ifs_ens/forecast_46_day_6_hourly_1_5_degree/template_config.py",
-        examples=(
-            _example(
-                "Maximum ensemble temperature",
-                'ds = dynamical_catalog.open("ecmwf-ifs-ens-forecast-46-day-6-hourly-1-5-degree", chunks=None)\n'
-                'ds["maximum_temperature_2m"].sel(init_time="2026-08-01T00", latitude=0, longitude=0).max()',
-            ),
-        ),
-        notebooks=(_ECMWF_IFS_SUBS_46_DAY_NOTEBOOK,),
         additional_terms=ECMWF_TERMS,
     ),
     CatalogItem(
