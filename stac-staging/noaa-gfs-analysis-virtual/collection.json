@@ -5053,7 +5053,7 @@
           "href": "https://dynamical-noaa-gfs.s3.us-west-2.amazonaws.com/noaa-gfs-analysis-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 43660444073702,
+      "file:size": 43703107265664,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

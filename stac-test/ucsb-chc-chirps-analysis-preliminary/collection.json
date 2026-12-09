@@ -268,7 +268,7 @@
           "href": "https://dynamical-ucsb-chc-chirps.s3.us-west-2.amazonaws.com/ucsb-chc-chirps-analysis-preliminary/v0.1.0.icechunk"
         }
       },
-      "file:size": 8696678400,
+      "file:size": 8758886400,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

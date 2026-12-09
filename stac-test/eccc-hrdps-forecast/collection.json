@@ -705,7 +705,7 @@
           "href": "https://dynamical-eccc-hrdps.s3.us-west-2.amazonaws.com/eccc-hrdps-forecast/v0.1.0.icechunk"
         }
       },
-      "file:size": 1192860384912,
+      "file:size": 1208581773840,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

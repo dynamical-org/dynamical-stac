@@ -889,7 +889,7 @@
           "href": "https://dynamical-noaa-gefs.s3.us-west-2.amazonaws.com/noaa-gefs-analysis-0-25-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 513300872448,
+      "file:size": 513755372390,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

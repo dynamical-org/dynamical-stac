@@ -1,4 +1,4 @@
-"""Integration test: every python open snippet in stac/ executes cleanly.
+"""Integration tests for published Python examples.
 
 Each example advertises two variants — a dynamical-catalog snippet and a
 library-free pystac + icechunk-over-HTTPS snippet. Both must run against the
@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import ast
 import json
+import math
 import pathlib
 from collections.abc import Iterator
 from concurrent.futures import Future, ThreadPoolExecutor
 
+import pystac
 import pytest
 
 _STAC_DIR = pathlib.Path(__file__).parent.parent / "stac"
@@ -21,6 +23,7 @@ _STAC_DIR = pathlib.Path(__file__).parent.parent / "stac"
 # rewrite it to the locally-generated catalog so the test exercises the current
 # source rather than whatever prod happens to be serving.
 _PROD_CATALOG_URL = "https://stac.dynamical.org/catalog.json"
+_STAGING_CATALOG_URL = "https://stac-staging.dynamical.org/catalog.json"
 
 # Import forms an example is allowed to use. The dynamical-catalog variant
 # imports only dynamical_catalog; the pystac variant imports icechunk/pystac/
@@ -66,12 +69,19 @@ def _assert_allowed_imports(code: str) -> None:
                     raise AssertionError(f"disallowed import: {ast.unparse(node)!r}")
 
 
-def _exec_example(collection_id: str, label: str, code: str, root_url: str) -> None:
+def _exec_example(
+    collection_id: str,
+    label: str,
+    code: str,
+    root_url: str,
+    results: dict[str, object] | None = None,
+) -> None:
     _assert_allowed_imports(code)
-    # The client is already pointed at the local production catalog. Redirect
-    # the pystac variant's hardcoded production URL to the same catalog.
-    local_code = code.replace(_PROD_CATALOG_URL, f"{root_url}/catalog-production.json")
-    globals_ns: dict[str, object] = {"__name__": f"example::{collection_id}"}
+    local_code = code.replace(
+        _PROD_CATALOG_URL, f"{root_url}/catalog-production.json"
+    ).replace(_STAGING_CATALOG_URL, f"{root_url}/catalog.json")
+    globals_ns = {} if results is None else results
+    globals_ns["__name__"] = f"example::{collection_id}"
     exec(  # noqa: S102
         compile(local_code, f"<example:{collection_id}:{label}>", "exec"),
         globals_ns,
@@ -126,6 +136,45 @@ def test_example_executes(  # noqa: PLR0917
     _assert_allowed_imports(code)
     assert served_production_catalog is not None
     example_results[collection_id, title, label, code].result()
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("cadence", "sample_names"),
+    [("6-hourly", ("temperature",)), ("daily", ("temperature", "height"))],
+)
+def test_subs_staging_examples_read_forecast_values(
+    served_catalog: tuple[pathlib.Path, str],
+    monkeypatch: pytest.MonkeyPatch,
+    cadence: str,
+    sample_names: tuple[str, ...],
+) -> None:
+    dynamical_catalog = pytest.importorskip("dynamical_catalog")
+    _, root_url = served_catalog
+    staging_url = f"{root_url}/catalog.json"
+    collection_id = f"ecmwf-ifs-subs-forecast-46-day-{cadence}-1-5-degree"
+    collection = pystac.Catalog.from_file(staging_url).get_child(collection_id)
+    assert collection is not None, f"{collection_id} is missing from the staging root"
+    monkeypatch.setenv("DYNAMICAL_STAC_CATALOG_URL", staging_url)
+    dynamical_catalog.clear_cache()
+    try:
+        snippets = {
+            variant["label"]: variant["code"]
+            for example in collection.extra_fields["examples"]
+            for variant in example["variants"]
+            if variant["language"] == "python"
+        }
+        for label in ("dynamical-catalog", "pystac"):
+            results: dict[str, object] = {}
+            _exec_example(collection_id, label, snippets[label], root_url, results)
+            for name in sample_names:
+                value = results[name]
+                assert isinstance(value, float), (
+                    f"{label} did not read a number for {name}"
+                )
+                assert math.isfinite(value), f"{label} returned {value!r} for {name}"
+    finally:
+        dynamical_catalog.clear_cache()
 
 
 @pytest.fixture(scope="module")

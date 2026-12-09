@@ -5655,7 +5655,7 @@
           "href": "https://dynamical-noaa-gfs.s3.us-west-2.amazonaws.com/noaa-gfs-forecast-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 1523396983232678,
+      "file:size": 1524885584169024,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

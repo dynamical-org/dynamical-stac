@@ -947,7 +947,7 @@
           "href": "https://dynamical-noaa-hrrr.s3.us-west-2.amazonaws.com/noaa-hrrr-forecast-48-hour/v0.1.0.icechunk"
         }
       },
-      "file:size": 22279822159256,
+      "file:size": 22294340248144,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

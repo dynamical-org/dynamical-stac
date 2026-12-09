@@ -451,6 +451,16 @@ MODELS: dict[str, Model] = {
         ),
         producer=ECMWF,
     ),
+    "ecmwf-ifs-subs": Model(
+        id="ecmwf-ifs-subs",
+        name="ECMWF IFS SUBS",
+        description=(
+            "ECMWF now publishes the extended-range forecast of its Integrated Forecasting "
+            "System (IFS) ensemble as SUBS. This global forecast covers the sub-seasonal "
+            "range, up to 46 days ahead."
+        ),
+        producer=ECMWF,
+    ),
     "google-weathernext2": Model(
         id="google-weathernext2",
         name="Google WeatherNext 2",
@@ -1992,6 +2002,68 @@ CATALOG_ITEMS: list[CatalogItem] = [
             ),
         ),
         notebooks=(_ECMWF_IFS_ENS_46_DAY_NOTEBOOK,),
+        additional_terms=ECMWF_TERMS,
+    ),
+    CatalogItem(
+        environments=["staging", "test"],
+        id="ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree",
+        icechunk_href="s3://dynamical-ecmwf-ifs-subs/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/v0.1.0.icechunk/",
+        icechunk_region="us-west-2",
+        model_id="ecmwf-ifs-subs",
+        source=_ECMWF_DATA_STORE,
+        description_summary=(
+            "This archive contains daily fields from the 46-day forecast. Many surface "
+            "fields summarize the preceding 24 hours. Open the `pressure_level` group "
+            "for variables on pressure levels.\n\n"
+            "ECMWF's licence delays release by at least 48 hours after initialization."
+        ),
+        reformatter_url=f"{REFORMATTERS_ROOT}/ecmwf/ifs_subs/forecast_46_day_daily_1_5_degree/template_config.py",
+        examples=(
+            _example(
+                "Daily mean 2 m temperature and 500 hPa geopotential height",
+                "# To use staging with dynamical-catalog, set DYNAMICAL_STAC_CATALOG_URL\n"
+                "# to https://stac-staging.dynamical.org/catalog.json before running.\n"
+                'ds = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree", chunks=None)\n'
+                'point = dict(init_time="2026-12-01", ensemble_member=0, lead_time="1D", latitude=0, longitude=0)\n'
+                'temperature = ds["average_temperature_2m"].sel(**point).item()\n'
+                "\n"
+                'ds_pressure = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree", group="pressure_level", chunks=None)\n'
+                'height = ds_pressure["geopotential_height"].sel(**point, pressure_level=500).item()\n'
+                "temperature, height",
+                min_version="1.0.0",
+            ),
+        ),
+        draft_validation_report_url="https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/drafts/v0.1.0_2026-12-04T17-54/validation_report.html",  # type: ignore[arg-type]
+        additional_terms=ECMWF_TERMS,
+    ),
+    CatalogItem(
+        environments=["staging", "test"],
+        id="ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree",
+        icechunk_href="s3://dynamical-ecmwf-ifs-subs/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/v0.1.0.icechunk/",
+        icechunk_region="us-west-2",
+        model_id="ecmwf-ifs-subs",
+        source=_ECMWF_DATA_STORE,
+        description_summary=(
+            "This companion to the daily archive provides surface forecasts at six-hour "
+            "intervals. The temperature extremes and precipitation rates describe the "
+            "preceding six hours.\n\n"
+            "ECMWF's licence delays release by at least 48 hours after initialization."
+        ),
+        reformatter_url=f"{REFORMATTERS_ROOT}/ecmwf/ifs_subs/forecast_46_day_6_hourly_1_5_degree/template_config.py",
+        examples=(
+            _example(
+                "Six-hour maximum 2 m temperature",
+                "# To use staging with dynamical-catalog, set DYNAMICAL_STAC_CATALOG_URL\n"
+                "# to https://stac-staging.dynamical.org/catalog.json before running.\n"
+                'ds = dynamical_catalog.open("ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree", chunks=None)\n'
+                'temperature = ds["maximum_temperature_2m"].sel(\n'
+                '    init_time="2026-12-01", ensemble_member=0, lead_time="6h", latitude=0, longitude=0\n'
+                ").item()\n"
+                "temperature",
+                min_version="1.0.0",
+            ),
+        ),
+        draft_validation_report_url="https://dataset-validation-reports.dynamical.org/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/drafts/v0.1.0_2026-12-04T16-50/validation_report.html",  # type: ignore[arg-type]
         additional_terms=ECMWF_TERMS,
     ),
     CatalogItem(
