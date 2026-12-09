@@ -224,6 +224,6 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "updated": "2026-12-09T20:08:10Z",
+  "updated": "2026-12-09T20:22:21Z",
   "title": "dynamical.org STAC Catalog"
 }

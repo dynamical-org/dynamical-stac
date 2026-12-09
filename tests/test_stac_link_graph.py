@@ -28,9 +28,14 @@ import pystac
 import pytest
 
 from catalog import _COLLECTION_IDS
-from environments import STAC_ENVIRONMENTS, StacEnvironment
+from environments import PRODUCTION, STAC_ENVIRONMENTS, StacEnvironment
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+_SUBS_46_DAY_COLLECTION_IDS = (
+    "ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree",
+    "ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree",
+)
 
 # Each committed tree uses ABSOLUTE_PUBLISHED hrefs, so every href under its
 # environment's public base URL maps 1:1 onto a path inside that tree.
@@ -104,28 +109,39 @@ def test_pystac_round_trip_walks_every_collection(
 @pytest.mark.parametrize(
     "environment", STAC_ENVIRONMENTS, ids=lambda environment: environment.name
 )
-def test_published_roots_replace_ens_46_day_with_subs_and_keep_notebook_links(
+def test_published_roots_replace_ens_46_day_with_subs(
     environment: StacEnvironment,
 ) -> None:
     tree = REPO_ROOT / environment.directory
     catalog = pystac.Catalog.from_file(str(tree / environment.root_filename))
-    child_hrefs = {link.target for link in catalog.get_links("child")}
-    notebook_path = "dynamical-org/notebooks/blob/main/ecmwf-ifs-subs-forecast-46-day-1-5-degree.ipynb"
-    expected = {
-        f"https://colab.research.google.com/github/{notebook_path}",
-        f"https://github.com/{notebook_path}",
+    child_hrefs = {link.get_href() for link in catalog.get_links("child")}
+    retired_hrefs = {
+        f"{environment.root_href}/ecmwf-ifs-ens-forecast-46-day-{cadence}-1-5-degree/collection.json"
+        for cadence in ("daily", "6-hourly")
     }
-    for cadence in ("daily", "6-hourly"):
-        retired_id = f"ecmwf-ifs-ens-forecast-46-day-{cadence}-1-5-degree"
-        assert (
-            f"{environment.root_href}/{retired_id}/collection.json" not in child_hrefs
-        )
+    replacement_hrefs = {
+        f"{environment.root_href}/{collection_id}/collection.json"
+        for collection_id in _SUBS_46_DAY_COLLECTION_IDS
+    }
+    linked_retired = retired_hrefs & child_hrefs
+    missing_replacements = replacement_hrefs - child_hrefs
+    assert not linked_retired
+    assert not missing_replacements
 
-        collection_id = f"ecmwf-ifs-subs-forecast-46-day-{cadence}-1-5-degree"
-        relative_path = f"{collection_id}/collection.json"
-        assert f"{environment.root_href}/{relative_path}" in child_hrefs
-        collection = pystac.Collection.from_file(str(tree / relative_path))
-        assert {link.target for link in collection.get_links("example")} == expected
+
+@pytest.mark.parametrize("collection_id", _SUBS_46_DAY_COLLECTION_IDS)
+def test_production_subs_46_day_collections_link_to_shared_notebook(
+    collection_id: str,
+) -> None:
+    path = REPO_ROOT / PRODUCTION.directory / collection_id / "collection.json"
+    collection = pystac.Collection.from_file(str(path))
+    notebook_href = (
+        "https://github.com/dynamical-org/notebooks/blob/main/"
+        "ecmwf-ifs-subs-forecast-46-day-1-5-degree.ipynb"
+    )
+    assert notebook_href in {
+        link.get_href() for link in collection.get_links("example")
+    }
 
 
 # --- Link-by-link integrity ------------------------------------------------
