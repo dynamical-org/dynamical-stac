@@ -1,0 +1,279 @@
+{
+  "type": "Collection",
+  "id": "google-pardig-lr-analysis",
+  "stac_version": "1.1.0",
+  "description": "Global 15-minute precipitation estimates from the experimental PARDIG Long-Record analysis by Google DeepMind and Google Research.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "https://stac-test.dynamical.org/catalog.json",
+      "type": "application/json",
+      "title": "dynamical.org STAC Catalog"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC-BY-4.0"
+    },
+    {
+      "rel": "about",
+      "href": "https://dynamical.org/catalog/google-pardig-lr-analysis/",
+      "type": "text/html",
+      "title": "Dataset documentation"
+    },
+    {
+      "rel": "about",
+      "href": "https://dataset-validation-reports.dynamical.org/google-pardig-lr-analysis/latest/validation_report.html",
+      "type": "text/html",
+      "title": "Validation report"
+    },
+    {
+      "rel": "via",
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_LR",
+      "type": "text/html",
+      "title": "Google PARDIG Long-Record (LR)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Notes for agents"
+    },
+    {
+      "rel": "self",
+      "href": "https://stac-test.dynamical.org/google-pardig-lr-analysis/collection.json",
+      "type": "application/json",
+      "title": "Google PARDIG-LR analysis"
+    },
+    {
+      "rel": "parent",
+      "href": "https://stac-test.dynamical.org/catalog.json",
+      "type": "application/json",
+      "title": "dynamical.org STAC Catalog"
+    }
+  ],
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "attribution": "Google PARDIG-LR analysis data processed by dynamical.org from Google's experimental data. \u00a9 2026 Google LLC's machine learning models used to create the experimental data made available at https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_LR under CC BY 4.0 licence terms. This data is intended for experimental modelling only and is not intended, validated, or approved for real world use. Source data and products include those of ECMWF and the providers listed in the PARDIG acknowledgements (https://storage.googleapis.com/weathernext-public/pardig-attributions-acknowledgements.pdf). Third-party materials may be subject to separate terms.",
+  "version": "0.1.0",
+  "model_id": "google-pardig",
+  "model_name": "Google PARDIG",
+  "description_summary": "The fixed PARDIG Long-Record precipitation archive, optimized for reading time series at a point or over a small area.",
+  "description_details": "### Construction\n\ndynamical.org converts Google's instantaneous precipitation rates from m/h to kg m\u207b\u00b2 s\u207b\u00b9 and rechunks the archive for time series. For maps at individual times, open the [virtual PARDIG-LR dataset](/catalog/google-pardig-lr-analysis-virtual/).\n\n### Chunks and shards\n\nThis dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** \u2014 the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.\n\nThe element count and coordinate span of this dataset:\n\n| dimension | chunk | shard |\n|---|---|---|\n| time | 2400 (25 days) | 2400 (25 days) |\n| latitude | 45 (4.5\u00b0) | 945 (94.5\u00b0) |\n| longitude | 45 (4.5\u00b0) | 900 (~90\u00b0) |\n| **uncompressed** | 18.5 MiB | 7.6 GiB |\n\n### Validation report\n\nReview the [validation report](https://dataset-validation-reports.dynamical.org/google-pardig-lr-analysis/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.\n\n### Compression\n\nThe data values in this dataset have been rounded in their binary floating point representation to improve compression. See [Kl\u00f6wer et al. 2021](https://www.nature.com/articles/s43588-021-00156-2) for more information on this approach. The exact number of rounded bits can be found in our [reformatting code](https://github.com/dynamical-org/reformatters/blob/main/src/reformatters/google/pardig/template_config.py).",
+  "description_model": "PARDIG is an experimental precipitation analysis from Google DeepMind and Google Research. The model learns from precipitation measurements by the NASA/JAXA Global Precipitation Measurement mission and estimates precipitation from satellite observations and atmospheric analyses. Long-Record (LR) uses historical satellite observations and ECMWF ERA5. Near-Real-Time (NRT) uses SatWeave satellite imagery and ECMWF HRES.",
+  "examples": [
+    {
+      "title": "Historical precipitation time series at a point",
+      "variants": [
+        {
+          "label": "dynamical-catalog",
+          "code": "import dynamical_catalog  # dynamical-catalog>=1.0.0\n\nds = dynamical_catalog.open(\"google-pardig-lr-analysis\", chunks=None)\nrate = ds[\"precipitation_rate_surface\"].sel(latitude=9.9, longitude=278.1, method=\"nearest\")\nrate.sel(time=slice(\"2023-11-16T12:00\", \"2023-11-16T18:00\")).load()",
+          "language": "python"
+        },
+        {
+          "label": "pystac",
+          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac-staging.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"google-pardig-lr-analysis\")\nasset = collection.assets[\"icechunk-https\"]\n\nrepo = icechunk.Repository.open(icechunk.http_storage(asset.href))\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\nrate = ds[\"precipitation_rate_surface\"].sel(latitude=9.9, longitude=278.1, method=\"nearest\")\nrate.sel(time=slice(\"2023-11-16T12:00\", \"2023-11-16T18:00\")).load()",
+          "language": "python"
+        },
+        {
+          "label": "prompt",
+          "language": "text",
+          "code": "Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.\nData product: google-pardig-lr-analysis\nSTAC collection: https://stac-staging.dynamical.org/google-pardig-lr-analysis/collection.json"
+        }
+      ]
+    }
+  ],
+  "cube:dimensions": {
+    "latitude": {
+      "type": "spatial",
+      "extent": [
+        -90.0,
+        90.0
+      ],
+      "axis": "y",
+      "unit": "degree_north",
+      "size": 1801
+    },
+    "longitude": {
+      "type": "spatial",
+      "extent": [
+        0.0,
+        359.9
+      ],
+      "axis": "x",
+      "unit": "degree_east",
+      "size": 3600
+    },
+    "time": {
+      "type": "temporal",
+      "extent": [
+        "1999-01-01T00:00:00Z",
+        "2023-12-31T23:45:00Z"
+      ],
+      "unit": "seconds since 1970-01-01"
+    }
+  },
+  "cube:variables": {
+    "precipitation_rate_surface": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "chunks": [
+        2400,
+        45,
+        45
+      ],
+      "shards": [
+        2400,
+        945,
+        900
+      ],
+      "unit": "kg m-2 s-1",
+      "long_name": "Precipitation rate",
+      "standard_name": "precipitation_flux",
+      "short_name": "prate",
+      "comment": "Instantaneous rates are capped at 75 mm/h (about 0.0208 kg m-2 s-1)."
+    }
+  },
+  "dynamical-org:chunking": {
+    "dtype": "float32",
+    "chunk": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "shape": [
+        2400,
+        45,
+        45
+      ],
+      "lengths": {
+        "time": "25 days",
+        "latitude": "4.5\u00b0",
+        "longitude": "4.5\u00b0"
+      },
+      "uncompressed_size_bytes": 19440000,
+      "uncompressed_size": "18.5 MiB"
+    },
+    "shard": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "shape": [
+        2400,
+        945,
+        900
+      ],
+      "lengths": {
+        "time": "25 days",
+        "latitude": "94.5\u00b0",
+        "longitude": "~90\u00b0"
+      },
+      "uncompressed_size_bytes": 8164800000,
+      "uncompressed_size": "7.6 GiB"
+    }
+  },
+  "updated": "2026-12-11T01:32:50Z",
+  "title": "Google PARDIG-LR analysis",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          179.89999999999998,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1999-01-01T00:00:00Z",
+          "2023-12-31T23:45:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Google DeepMind and Google Research",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://developers.google.com/weathernext/guides/pardig"
+    },
+    {
+      "name": "dynamical.org",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://dynamical.org/"
+    }
+  ],
+  "summaries": {
+    "spatial_domain": [
+      "Global"
+    ],
+    "spatial_resolution": [
+      "0.1 degrees (~10km)"
+    ],
+    "time_domain": [
+      "1999-01-01 00:00:00 UTC to 2023-12-31 23:45:00 UTC"
+    ],
+    "time_resolution": [
+      "15 minutes"
+    ]
+  },
+  "assets": {
+    "icechunk": {
+      "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis/v0.1.0.icechunk/",
+      "type": "application/x-icechunk",
+      "title": "Icechunk v2 repository",
+      "alternate": {
+        "https": {
+          "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis/v0.1.0.icechunk"
+        }
+      },
+      "file:size": 4092025070592,
+      "xarray:open_kwargs": {
+        "engine": "zarr"
+      },
+      "roles": [
+        "data"
+      ]
+    },
+    "icechunk-https": {
+      "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis/v0.1.0.icechunk",
+      "type": "application/x-icechunk",
+      "title": "Icechunk v2 repository (HTTPS)",
+      "xarray:open_kwargs": {
+        "engine": "zarr"
+      },
+      "roles": [
+        "data"
+      ]
+    }
+  }
+}
