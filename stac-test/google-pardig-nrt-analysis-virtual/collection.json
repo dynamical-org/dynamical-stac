@@ -24,7 +24,7 @@
     },
     {
       "rel": "about",
-      "href": "https://dataset-validation-reports.dynamical.org/google-pardig-nrt-analysis-virtual/latest/validation_report.html",
+      "href": "https://dynamical.org/catalog/google-pardig-nrt-analysis-virtual/validation/",
       "type": "text/html",
       "title": "Validation report"
     },
@@ -33,6 +33,18 @@
       "href": "https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_NRT",
       "type": "text/html",
       "title": "Google PARDIG Near-Real-Time (NRT)"
+    },
+    {
+      "rel": "example",
+      "href": "https://github.com/dynamical-org/notebooks/blob/main/google-pardig-lr%2Bnrt-analysis.ipynb",
+      "type": "application/x-ipynb+json",
+      "title": "Google PARDIG Long-Record and Near-Real-Time analyses (GitHub)"
+    },
+    {
+      "rel": "example",
+      "href": "https://colab.research.google.com/github/dynamical-org/notebooks/blob/main/google-pardig-lr%2Bnrt-analysis.ipynb",
+      "type": "text/html",
+      "title": "Google PARDIG Long-Record and Near-Real-Time analyses (Colab)"
     },
     {
       "rel": "describedby",
@@ -72,7 +84,7 @@
   "model_id": "google-pardig",
   "model_name": "Google PARDIG",
   "description_summary": "The PARDIG Near-Real-Time precipitation record from 2026 onward, optimized for reading maps at individual times.",
-  "description_details": "### Construction\n\nThe virtual store references the live PARDIG-NRT map chunks on Google Cloud Storage and converts instantaneous precipitation rates from m/h to kg m\u207b\u00b2 s\u207b\u00b9 when read. For data from 2016\u20132025 and for point time series, open the [materialized PARDIG-NRT dataset](/catalog/google-pardig-nrt-analysis/).\n\n### Chunks\n\nThis dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** \u2014 the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.\n\nThe element count and coordinate span of this dataset:\n\n| dimension | chunk |\n|---|---|\n| time | 1 (15 minutes) |\n| latitude | 1801 (180.1\u00b0) |\n| longitude | 3600 (360\u00b0) |\n| **uncompressed** | 24.7 MiB |\n\n### Validation report\n\nReview the [validation report](https://dataset-validation-reports.dynamical.org/google-pardig-nrt-analysis-virtual/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.",
+  "description_details": "### Construction\n\nThe virtual store references the live PARDIG-NRT map chunks on Google Cloud Storage and converts instantaneous precipitation rates from m/h to kg m\u207b\u00b2 s\u207b\u00b9 when read. For data from 2016\u20132025 and for point time series, open the [materialized PARDIG-NRT dataset](/catalog/google-pardig-nrt-analysis/).\n\n### Chunks\n\nThis dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** \u2014 the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.\n\nThe element count and coordinate span of this dataset:\n\n| dimension | chunk |\n|---|---|\n| time | 1 (15 minutes) |\n| latitude | 1801 (180.1\u00b0) |\n| longitude | 3600 (360\u00b0) |\n| **uncompressed** | 24.7 MiB |\n\n### Validation report\n\nReview the [validation report](https://dynamical.org/catalog/google-pardig-nrt-analysis-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.",
   "description_model": "PARDIG is an experimental precipitation analysis from Google DeepMind and Google Research. The model learns from precipitation measurements by the NASA/JAXA Global Precipitation Measurement mission and estimates precipitation from satellite observations and atmospheric analyses. Long-Record (LR) uses historical satellite observations and ECMWF ERA5. Near-Real-Time (NRT) uses SatWeave satellite imagery and ECMWF HRES.",
   "examples": [
     {
@@ -85,13 +97,13 @@
         },
         {
           "label": "pystac",
-          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac-staging.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"google-pardig-nrt-analysis-virtual\")\nasset = collection.assets[\"icechunk-https\"]\n\nauthorize = icechunk.containers_credentials({\"https://storage.googleapis.com/pardig_1/NRT/zarr/2026_to_present/\": icechunk.Credentials.HttpAccess()})\nrepo = icechunk.Repository.open(\n    icechunk.http_storage(asset.href),\n    authorize_virtual_chunk_access=authorize,\n)\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\nds[\"precipitation_rate_surface\"].sel(time=\"2026-12-05T12:00\", latitude=slice(5, 20), longitude=slice(265, 285)).load()",
+          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"google-pardig-nrt-analysis-virtual\")\nasset = collection.assets[\"icechunk-https\"]\n\nauthorize = icechunk.containers_credentials({\"https://storage.googleapis.com/pardig_1/NRT/zarr/2026_to_present/\": icechunk.Credentials.HttpAccess()})\nrepo = icechunk.Repository.open(\n    icechunk.http_storage(asset.href),\n    authorize_virtual_chunk_access=authorize,\n)\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\nds[\"precipitation_rate_surface\"].sel(time=\"2026-12-05T12:00\", latitude=slice(5, 20), longitude=slice(265, 285)).load()",
           "language": "python"
         },
         {
           "label": "prompt",
           "language": "text",
-          "code": "Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.\nData product: google-pardig-nrt-analysis-virtual\nSTAC collection: https://stac-staging.dynamical.org/google-pardig-nrt-analysis-virtual/collection.json"
+          "code": "Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.\nData product: google-pardig-nrt-analysis-virtual\nSTAC collection: https://stac.dynamical.org/google-pardig-nrt-analysis-virtual/collection.json"
         }
       ]
     }
@@ -168,7 +180,7 @@
       "uncompressed_size": "24.7 MiB"
     }
   },
-  "updated": "2026-12-11T00:55:33Z",
+  "updated": "2026-12-11T16:59:40Z",
   "title": "Google PARDIG-NRT analysis, virtual",
   "extent": {
     "spatial": {
@@ -232,7 +244,7 @@
           "href": "https://google-pardig.r2.dynamical.org/google-pardig-nrt-analysis-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 154139031648,
+      "file:size": 154363104864,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

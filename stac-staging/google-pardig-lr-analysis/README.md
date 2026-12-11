@@ -36,7 +36,7 @@ The element count and coordinate span of this dataset:
 
 ### Validation report
 
-Review the [validation report](https://dataset-validation-reports.dynamical.org/google-pardig-lr-analysis/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
+Review the [validation report](https://dynamical.org/catalog/google-pardig-lr-analysis/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
 
 ### Compression
 
@@ -46,4 +46,4 @@ The data values in this dataset have been rounded in their binary floating point
 
 - STAC collection: https://stac-staging.dynamical.org/google-pardig-lr-analysis/collection.json
 - Dataset documentation: https://dynamical.org/catalog/google-pardig-lr-analysis/
-- Validation report: https://dataset-validation-reports.dynamical.org/google-pardig-lr-analysis/latest/validation_report.html
+- Validation report: https://dynamical.org/catalog/google-pardig-lr-analysis/validation/

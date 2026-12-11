@@ -39,7 +39,7 @@ import icechunk
 import pystac
 import xarray as xr
 
-catalog = pystac.Catalog.from_file("https://stac-staging.dynamical.org/catalog.json")
+catalog = pystac.Catalog.from_file("https://stac.dynamical.org/catalog.json")
 collection = catalog.get_child("google-pardig-lr-analysis-virtual")
 asset = collection.assets["icechunk-https"]
 
@@ -59,7 +59,7 @@ prompt:
 ```text
 Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.
 Data product: google-pardig-lr-analysis-virtual
-STAC collection: https://stac-staging.dynamical.org/google-pardig-lr-analysis-virtual/collection.json
+STAC collection: https://stac.dynamical.org/google-pardig-lr-analysis-virtual/collection.json
 ```
 
 ## Dimensions
@@ -91,4 +91,4 @@ The element count and coordinate span of this dataset:
 
 ## Validation report
 
-Review the [validation report](https://dataset-validation-reports.dynamical.org/google-pardig-lr-analysis-virtual/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
+Review the [validation report](https://dynamical.org/catalog/google-pardig-lr-analysis-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
