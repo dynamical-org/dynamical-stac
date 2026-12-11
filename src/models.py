@@ -748,6 +748,7 @@ class CollectionInput(BaseModel):
     description_details: str = Field(min_length=1)
     description_model: str = Field(min_length=1)
     catalog_url: str = STAC_CATALOG_URL
+    validation_report_url: str | None = None
     draft_validation_report_url: str | None = None
     examples: tuple[DatasetExample, ...] = Field(min_length=1)
     # May be empty: staging-only datasets can be published before their
@@ -804,8 +805,11 @@ class CollectionInput(BaseModel):
     @computed_field  # type: ignore[prop-decorator]
     @property
     def validation_url(self) -> str:
-        """Validation report URL, including an explicitly selected draft."""
-        return self.draft_validation_report_url or f"{self.about_url}validation/"
+        return (
+            self.draft_validation_report_url
+            or self.validation_report_url
+            or f"{self.about_url}validation/"
+        )
 
     @classmethod
     def from_dataset(
@@ -954,6 +958,7 @@ class CollectionInput(BaseModel):
             description_details=item.description_details(chunking_table),
             description_model=model.description,
             catalog_url=item.catalog_url,
+            validation_report_url=item.validation_url,
             draft_validation_report_url=(
                 str(item.draft_validation_report_url)
                 if item.draft_validation_report_url is not None

@@ -461,6 +461,22 @@ MODELS: dict[str, Model] = {
         ),
         producer=ECMWF,
     ),
+    "google-pardig": Model(
+        id="google-pardig",
+        name="Google PARDIG",
+        description=(
+            "PARDIG is an experimental precipitation analysis from Google DeepMind "
+            "and Google Research. The model learns from precipitation measurements "
+            "by the NASA/JAXA Global Precipitation Measurement mission and estimates "
+            "precipitation from satellite observations and atmospheric analyses. "
+            "Long-Record (LR) uses historical satellite observations and ECMWF ERA5. "
+            "Near-Real-Time (NRT) uses SatWeave satellite imagery and ECMWF HRES."
+        ),
+        producer=Provider(
+            name="Google DeepMind and Google Research",
+            url="https://developers.google.com/weathernext/guides/pardig",  # type: ignore[arg-type]
+        ),
+    ),
     "google-weathernext2": Model(
         id="google-weathernext2",
         name="Google WeatherNext 2",
@@ -645,6 +661,11 @@ class CatalogItem(BaseModel):
     def validation_url(self) -> str:
         if self.draft_validation_report_url is not None:
             return str(self.draft_validation_report_url)
+        if "staging" in self.environments and "production" not in self.environments:
+            return (
+                "https://dataset-validation-reports.dynamical.org/"
+                f"{self.id}/latest/validation_report.html"
+            )
         return f"https://dynamical.org/catalog/{self.id}/validation/"
 
     def description_details(self, chunking_table: str | None = None) -> str:
@@ -904,6 +925,14 @@ _ECMWF_OPEN_DATA = UpstreamSource(
 _ECMWF_DATA_STORE = UpstreamSource(
     href="https://ecds.ecmwf.int/",  # type: ignore[arg-type]
     title="ECMWF Data Store (ECDS)",
+)
+_PARDIG_LR = UpstreamSource(
+    href="https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_LR",  # type: ignore[arg-type]
+    title="Google PARDIG Long-Record (LR)",
+)
+_PARDIG_NRT = UpstreamSource(
+    href="https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_NRT",  # type: ignore[arg-type]
+    title="Google PARDIG Near-Real-Time (NRT)",
 )
 _WEATHERNEXT2 = UpstreamSource(
     href="https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_weathernext_2_0_0",  # type: ignore[arg-type]
@@ -2233,6 +2262,110 @@ CATALOG_ITEMS: list[CatalogItem] = [
         ),
         notebooks=(_IFS_ENS_VIRTUAL_NOTEBOOK,),
         additional_terms=ECMWF_TERMS,
+    ),
+    CatalogItem(
+        environments=["staging", "test"],
+        id="google-pardig-lr-analysis",
+        icechunk_href=(
+            "https://google-pardig.r2.dynamical.org/"
+            "google-pardig-lr-analysis/v0.1.0.icechunk/"
+        ),
+        model_id="google-pardig",
+        source=_PARDIG_LR,
+        description_summary=(
+            "The fixed PARDIG Long-Record precipitation archive, optimized for "
+            "reading time series at a point or over a small area."
+        ),
+        reformatter_url=f"{REFORMATTERS_ROOT}/google/pardig/template_config.py",
+        examples=(
+            _example(
+                "Historical precipitation time series at a point",
+                'ds = dynamical_catalog.open("google-pardig-lr-analysis", chunks=None)\n'
+                'rate = ds["precipitation_rate_surface"].sel(latitude=9.9, longitude=278.1, method="nearest")\n'
+                'rate.sel(time=slice("2023-11-15T12:00", "2023-11-15T18:00")).load()',
+                min_version="1.0.0",
+            ),
+        ),
+    ),
+    CatalogItem(
+        environments=["staging", "test"],
+        id="google-pardig-lr-analysis-virtual",
+        icechunk_href=(
+            "https://google-pardig.r2.dynamical.org/"
+            "google-pardig-lr-analysis-virtual/v0.1.0.icechunk/"
+        ),
+        virtual_chunk_container_prefixes=(
+            "https://storage.googleapis.com/pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/",
+        ),
+        model_id="google-pardig",
+        source=_PARDIG_LR,
+        description_summary=(
+            "The fixed PARDIG Long-Record precipitation archive, optimized for "
+            "reading maps at individual times."
+        ),
+        reformatter_url=(
+            f"{REFORMATTERS_ROOT}/google/pardig/lr_analysis_virtual/template_config.py"
+        ),
+        examples=(
+            _example(
+                "Historical precipitation map over Central America",
+                'ds = dynamical_catalog.open("google-pardig-lr-analysis-virtual", chunks=None)\n'
+                'ds["precipitation_rate_surface"].sel(time="2023-11-15T12:00", latitude=slice(5, 20), longitude=slice(265, 285)).load()',
+                min_version="1.0.0",
+            ),
+        ),
+    ),
+    CatalogItem(
+        environments=["staging", "test"],
+        id="google-pardig-nrt-analysis",
+        icechunk_href=(
+            "https://google-pardig.r2.dynamical.org/"
+            "google-pardig-nrt-analysis/v0.1.0.icechunk/"
+        ),
+        model_id="google-pardig",
+        source=_PARDIG_NRT,
+        description_summary=(
+            "The PARDIG Near-Real-Time precipitation record from 2016 onward, "
+            "optimized for reading time series at a point or over a small area."
+        ),
+        reformatter_url=f"{REFORMATTERS_ROOT}/google/pardig/template_config.py",
+        examples=(
+            _example(
+                "Near-real-time precipitation time series at a point",
+                'ds = dynamical_catalog.open("google-pardig-nrt-analysis", chunks=None)\n'
+                'rate = ds["precipitation_rate_surface"].sel(latitude=9.9, longitude=278.1, method="nearest")\n'
+                'rate.sel(time=slice("2026-12-05T12:00", "2026-12-05T18:00")).load()',
+                min_version="1.0.0",
+            ),
+        ),
+    ),
+    CatalogItem(
+        environments=["staging", "test"],
+        id="google-pardig-nrt-analysis-virtual",
+        icechunk_href=(
+            "https://google-pardig.r2.dynamical.org/"
+            "google-pardig-nrt-analysis-virtual/v0.1.0.icechunk/"
+        ),
+        virtual_chunk_container_prefixes=(
+            "https://storage.googleapis.com/pardig_1/NRT/zarr/2026_to_present/",
+        ),
+        model_id="google-pardig",
+        source=_PARDIG_NRT,
+        description_summary=(
+            "The PARDIG Near-Real-Time precipitation record from 2026 onward, "
+            "optimized for reading maps at individual times."
+        ),
+        reformatter_url=(
+            f"{REFORMATTERS_ROOT}/google/pardig/nrt_analysis_virtual/template_config.py"
+        ),
+        examples=(
+            _example(
+                "Near-real-time precipitation map over Central America",
+                'ds = dynamical_catalog.open("google-pardig-nrt-analysis-virtual", chunks=None)\n'
+                'ds["precipitation_rate_surface"].sel(time="2026-12-05T12:00", latitude=slice(5, 20), longitude=slice(265, 285)).load()',
+                min_version="1.0.0",
+            ),
+        ),
     ),
     CatalogItem(
         environments=["production", "staging", "test", "1.0.0-1.0.0"],

@@ -110,6 +110,21 @@ def test_from_dataset_coerces_naive_time_to_utc() -> None:
     assert result.temporal_start == dt.datetime(2020, 1, 1, tzinfo=dt.UTC)
 
 
+def test_staging_collection_links_directly_to_its_published_validation_report() -> None:
+    item = CatalogItem.model_validate(
+        {
+            **_catalog_item().model_dump(),
+            "environments": ["staging", "test"],
+            "notebooks": [],
+        }
+    )
+    report_url = f"https://dataset-validation-reports.dynamical.org/{item.id}/latest/validation_report.html"
+    collection = CollectionInput.from_dataset(item, _synthetic_dataset())
+    rendered = collection.to_pystac_collection()
+    assert report_url in {link.target for link in rendered.links if link.rel == "about"}
+    assert report_url in rendered.extra_fields["description_details"]
+
+
 @pytest.mark.parametrize(
     ("statistics", "end"),
     [

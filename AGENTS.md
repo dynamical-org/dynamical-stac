@@ -99,8 +99,9 @@ dataset to production.
 
 While validation is under review, a staging item may set `draft_validation_report_url`
 to the reviewable draft. Both prose and the collection validation link use it.
-Production membership rejects this field: publish the accepted report and clear
-the override before promotion.
+After approval, publish the report and clear the override. Staging-only items
+then link directly to the published HTML report. Production membership rejects
+the draft override and uses the dataset's validation page on dynamical.org.
 
 A staging dataset still needs its prose file, but its notebook is optional: a
 staging item may omit `notebooks` entirely (its collection then carries no
