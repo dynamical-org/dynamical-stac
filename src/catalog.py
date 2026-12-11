@@ -2282,7 +2282,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 "Historical precipitation time series at a point",
                 'ds = dynamical_catalog.open("google-pardig-lr-analysis", chunks=None)\n'
                 'rate = ds["precipitation_rate_surface"].sel(latitude=9.9, longitude=278.1, method="nearest")\n'
-                'rate.sel(time=slice("2023-11-15T12:00", "2023-11-15T18:00")).load()',
+                'rate.sel(time=slice("2023-11-16T12:00", "2023-11-16T18:00")).load()',
                 min_version="1.0.0",
             ),
         ),

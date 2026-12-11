@@ -26,7 +26,7 @@ import dynamical_catalog  # dynamical-catalog>=1.0.0
 
 ds = dynamical_catalog.open("google-pardig-lr-analysis", chunks=None)
 rate = ds["precipitation_rate_surface"].sel(latitude=9.9, longitude=278.1, method="nearest")
-rate.sel(time=slice("2023-11-15T12:00", "2023-11-15T18:00")).load()
+rate.sel(time=slice("2023-11-16T12:00", "2023-11-16T18:00")).load()
 ```
 
 pystac:
@@ -45,7 +45,7 @@ session = repo.readonly_session("main")
 
 ds = xr.open_zarr(session.store, chunks=None)
 rate = ds["precipitation_rate_surface"].sel(latitude=9.9, longitude=278.1, method="nearest")
-rate.sel(time=slice("2023-11-15T12:00", "2023-11-15T18:00")).load()
+rate.sel(time=slice("2023-11-16T12:00", "2023-11-16T18:00")).load()
 ```
 
 prompt:

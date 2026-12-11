@@ -1,28 +1,12 @@
-"""Integration test: every production dataset has a published validation report.
+"""Check published validation reports for committed production and staging collections.
 
-Each collection advertises its validation report as an ``about`` link titled
-"Validation report", pointing at
-``https://dynamical.org/catalog/{id}/validation/``. The website builds that
-page by fetching ``validation_summary.md`` from the
-``dataset-validation-reports`` bucket under the dataset id (see
-``_data/validationReports.js`` in dynamical.org), so this checks that file
-rather than the rendered page. A 404 there is what leaves the page an empty
-shell.
+Production collections link to validation pages on dynamical.org. The website
+builds those pages from the published ``validation_summary.md`` files, which can
+be checked before the production pages go live.
 
-Checking the source rather than the rendered page keeps this test meaningful
-for a dataset being added: the website can only render a collection already in
-the production catalog, so asserting against the page would fail on exactly the
-change that publishes it, and could only pass after the merge it blocks. The
-bucket has no such ordering — the report is published before the catalog change
-ships. Both failures the rendered page would have caught still surface here,
-because the report is keyed by dataset id: a report that was never published
-404s, and so does a dataset renamed here without the report being republished
-under its new id.
-
-Parametrized over the committed ``stac/`` tree, which is the production
-catalog: staging-only items aren't in it (see ``generate._select_items``), so
-they're skipped without a separate filter. ``test_stac_drift.py`` guarantees
-the committed tree matches what ``generate()`` produces.
+Staging-only collections with accepted reports link directly to the published
+HTML. Fetch the links in their committed collections. Draft reports have a
+separate review link and are outside these checks.
 """
 
 from __future__ import annotations
@@ -34,6 +18,8 @@ import urllib.request
 from concurrent.futures import Future, ThreadPoolExecutor
 
 import pytest
+
+from catalog import CATALOG_ITEMS
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 COMMITTED_STAC = REPO_ROOT / "stac"
@@ -107,3 +93,28 @@ def test_validation_report_is_published(
         )
 
     assert "\n## Summary\n" in markdown, f"{report_url} is missing the Summary section"
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "collection_id",
+    [
+        item.id
+        for item in CATALOG_ITEMS
+        if "staging" in item.environments
+        and "production" not in item.environments
+        and item.draft_validation_report_url is None
+    ],
+)
+def test_staging_validation_report_is_published(collection_id: str) -> None:
+    path = REPO_ROOT / "stac-staging" / collection_id / "collection.json"
+    collection = json.loads(path.read_text())
+    hrefs = [
+        link["href"]
+        for link in collection["links"]
+        if link["rel"] == "about" and link.get("title") == _VALIDATION_LINK_TITLE
+    ]
+    assert hrefs == [
+        f"{_REPORTS_BASE_URL}/{collection_id}/latest/validation_report.html"
+    ]
+    _fetch(hrefs[0])
