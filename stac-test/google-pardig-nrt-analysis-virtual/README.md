@@ -36,10 +36,10 @@ The element count and coordinate span of this dataset:
 
 ### Validation report
 
-Review the [validation report](https://dataset-validation-reports.dynamical.org/google-pardig-nrt-analysis-virtual/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
+Review the [validation report](https://dynamical.org/catalog/google-pardig-nrt-analysis-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
 
 ## Links
 
 - STAC collection: https://stac-test.dynamical.org/google-pardig-nrt-analysis-virtual/collection.json
 - Dataset documentation: https://dynamical.org/catalog/google-pardig-nrt-analysis-virtual/
-- Validation report: https://dataset-validation-reports.dynamical.org/google-pardig-nrt-analysis-virtual/latest/validation_report.html
+- Validation report: https://dynamical.org/catalog/google-pardig-nrt-analysis-virtual/validation/

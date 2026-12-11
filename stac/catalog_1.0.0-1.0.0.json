@@ -222,6 +222,30 @@
     },
     {
       "rel": "child",
+      "href": "https://stac.dynamical.org/google-pardig-lr-analysis/collection.json",
+      "type": "application/json",
+      "title": "Google PARDIG-LR analysis"
+    },
+    {
+      "rel": "child",
+      "href": "https://stac.dynamical.org/google-pardig-lr-analysis-virtual/collection.json",
+      "type": "application/json",
+      "title": "Google PARDIG-LR analysis, virtual"
+    },
+    {
+      "rel": "child",
+      "href": "https://stac.dynamical.org/google-pardig-nrt-analysis/collection.json",
+      "type": "application/json",
+      "title": "Google PARDIG-NRT analysis"
+    },
+    {
+      "rel": "child",
+      "href": "https://stac.dynamical.org/google-pardig-nrt-analysis-virtual/collection.json",
+      "type": "application/json",
+      "title": "Google PARDIG-NRT analysis, virtual"
+    },
+    {
+      "rel": "child",
       "href": "https://stac.dynamical.org/google-weathernext2-forecast-historical-virtual/collection.json",
       "type": "application/json",
       "title": "Google WeatherNext 2 forecast, historical, virtual"
@@ -308,6 +332,6 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "updated": "2026-12-09T19:35:08Z",
+  "updated": "2026-12-11T16:59:40Z",
   "title": "dynamical.org STAC Catalog"
 }

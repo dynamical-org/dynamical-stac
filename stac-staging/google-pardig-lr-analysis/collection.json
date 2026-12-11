@@ -24,7 +24,7 @@
     },
     {
       "rel": "about",
-      "href": "https://dataset-validation-reports.dynamical.org/google-pardig-lr-analysis/latest/validation_report.html",
+      "href": "https://dynamical.org/catalog/google-pardig-lr-analysis/validation/",
       "type": "text/html",
       "title": "Validation report"
     },
@@ -33,6 +33,18 @@
       "href": "https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_LR",
       "type": "text/html",
       "title": "Google PARDIG Long-Record (LR)"
+    },
+    {
+      "rel": "example",
+      "href": "https://github.com/dynamical-org/notebooks/blob/main/google-pardig-lr%2Bnrt-analysis.ipynb",
+      "type": "application/x-ipynb+json",
+      "title": "Google PARDIG Long-Record and Near-Real-Time analyses (GitHub)"
+    },
+    {
+      "rel": "example",
+      "href": "https://colab.research.google.com/github/dynamical-org/notebooks/blob/main/google-pardig-lr%2Bnrt-analysis.ipynb",
+      "type": "text/html",
+      "title": "Google PARDIG Long-Record and Near-Real-Time analyses (Colab)"
     },
     {
       "rel": "describedby",
@@ -72,7 +84,7 @@
   "model_id": "google-pardig",
   "model_name": "Google PARDIG",
   "description_summary": "The fixed PARDIG Long-Record precipitation archive, optimized for reading time series at a point or over a small area.",
-  "description_details": "### Construction\n\ndynamical.org converts Google's instantaneous precipitation rates from m/h to kg m\u207b\u00b2 s\u207b\u00b9 and rechunks the archive for time series. For maps at individual times, open the [virtual PARDIG-LR dataset](/catalog/google-pardig-lr-analysis-virtual/).\n\n### Chunks and shards\n\nThis dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** \u2014 the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.\n\nThe element count and coordinate span of this dataset:\n\n| dimension | chunk | shard |\n|---|---|---|\n| time | 2400 (25 days) | 2400 (25 days) |\n| latitude | 45 (4.5\u00b0) | 945 (94.5\u00b0) |\n| longitude | 45 (4.5\u00b0) | 900 (~90\u00b0) |\n| **uncompressed** | 18.5 MiB | 7.6 GiB |\n\n### Validation report\n\nReview the [validation report](https://dataset-validation-reports.dynamical.org/google-pardig-lr-analysis/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.\n\n### Compression\n\nThe data values in this dataset have been rounded in their binary floating point representation to improve compression. See [Kl\u00f6wer et al. 2021](https://www.nature.com/articles/s43588-021-00156-2) for more information on this approach. The exact number of rounded bits can be found in our [reformatting code](https://github.com/dynamical-org/reformatters/blob/main/src/reformatters/google/pardig/template_config.py).",
+  "description_details": "### Construction\n\ndynamical.org converts Google's instantaneous precipitation rates from m/h to kg m\u207b\u00b2 s\u207b\u00b9 and rechunks the archive for time series. For maps at individual times, open the [virtual PARDIG-LR dataset](/catalog/google-pardig-lr-analysis-virtual/).\n\n### Chunks and shards\n\nThis dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** \u2014 the smallest unit read from storage. Chunks are grouped into larger **shards** (the objects actually written to storage), which keeps the object count manageable for long-archive datasets. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.\n\nThe element count and coordinate span of this dataset:\n\n| dimension | chunk | shard |\n|---|---|---|\n| time | 2400 (25 days) | 2400 (25 days) |\n| latitude | 45 (4.5\u00b0) | 945 (94.5\u00b0) |\n| longitude | 45 (4.5\u00b0) | 900 (~90\u00b0) |\n| **uncompressed** | 18.5 MiB | 7.6 GiB |\n\n### Validation report\n\nReview the [validation report](https://dynamical.org/catalog/google-pardig-lr-analysis/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.\n\n### Compression\n\nThe data values in this dataset have been rounded in their binary floating point representation to improve compression. See [Kl\u00f6wer et al. 2021](https://www.nature.com/articles/s43588-021-00156-2) for more information on this approach. The exact number of rounded bits can be found in our [reformatting code](https://github.com/dynamical-org/reformatters/blob/main/src/reformatters/google/pardig/template_config.py).",
   "description_model": "PARDIG is an experimental precipitation analysis from Google DeepMind and Google Research. The model learns from precipitation measurements by the NASA/JAXA Global Precipitation Measurement mission and estimates precipitation from satellite observations and atmospheric analyses. Long-Record (LR) uses historical satellite observations and ECMWF ERA5. Near-Real-Time (NRT) uses SatWeave satellite imagery and ECMWF HRES.",
   "examples": [
     {
@@ -85,13 +97,13 @@
         },
         {
           "label": "pystac",
-          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac-staging.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"google-pardig-lr-analysis\")\nasset = collection.assets[\"icechunk-https\"]\n\nrepo = icechunk.Repository.open(icechunk.http_storage(asset.href))\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\nrate = ds[\"precipitation_rate_surface\"].sel(latitude=9.9, longitude=278.1, method=\"nearest\")\nrate.sel(time=slice(\"2023-11-16T12:00\", \"2023-11-16T18:00\")).load()",
+          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"google-pardig-lr-analysis\")\nasset = collection.assets[\"icechunk-https\"]\n\nrepo = icechunk.Repository.open(icechunk.http_storage(asset.href))\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\nrate = ds[\"precipitation_rate_surface\"].sel(latitude=9.9, longitude=278.1, method=\"nearest\")\nrate.sel(time=slice(\"2023-11-16T12:00\", \"2023-11-16T18:00\")).load()",
           "language": "python"
         },
         {
           "label": "prompt",
           "language": "text",
-          "code": "Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.\nData product: google-pardig-lr-analysis\nSTAC collection: https://stac-staging.dynamical.org/google-pardig-lr-analysis/collection.json"
+          "code": "Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.\nData product: google-pardig-lr-analysis\nSTAC collection: https://stac.dynamical.org/google-pardig-lr-analysis/collection.json"
         }
       ]
     }
@@ -192,7 +204,7 @@
       "uncompressed_size": "7.6 GiB"
     }
   },
-  "updated": "2026-12-11T01:32:50Z",
+  "updated": "2026-12-11T16:59:40Z",
   "title": "Google PARDIG-LR analysis",
   "extent": {
     "spatial": {

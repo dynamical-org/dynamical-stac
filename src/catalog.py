@@ -884,6 +884,12 @@ _IFS_ENS_VIRTUAL_NOTEBOOK = DatasetNotebook(
     title="ECMWF IFS ENS forecasts, virtual",
 )
 
+# One notebook covers the four PARDIG Long-Record and Near-Real-Time datasets.
+_PARDIG_NOTEBOOK = DatasetNotebook(
+    slug="google-pardig-lr+nrt-analysis",
+    title="Google PARDIG Long-Record and Near-Real-Time analyses",
+)
+
 # One notebook covers the historical and operational WeatherNext 2 datasets.
 _WEATHERNEXT2_NOTEBOOK = DatasetNotebook(
     slug="google-weathernext2-forecast-historical+operational-virtual",
@@ -2264,7 +2270,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
         additional_terms=ECMWF_TERMS,
     ),
     CatalogItem(
-        environments=["staging", "test"],
+        environments=["production", "staging", "test", "1.0.0-1.0.0"],
         id="google-pardig-lr-analysis",
         icechunk_href=(
             "https://google-pardig.r2.dynamical.org/"
@@ -2286,9 +2292,10 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 min_version="1.0.0",
             ),
         ),
+        notebooks=(_PARDIG_NOTEBOOK,),
     ),
     CatalogItem(
-        environments=["staging", "test"],
+        environments=["production", "staging", "test", "1.0.0-1.0.0"],
         id="google-pardig-lr-analysis-virtual",
         icechunk_href=(
             "https://google-pardig.r2.dynamical.org/"
@@ -2314,9 +2321,10 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 min_version="1.0.0",
             ),
         ),
+        notebooks=(_PARDIG_NOTEBOOK,),
     ),
     CatalogItem(
-        environments=["staging", "test"],
+        environments=["production", "staging", "test", "1.0.0-1.0.0"],
         id="google-pardig-nrt-analysis",
         icechunk_href=(
             "https://google-pardig.r2.dynamical.org/"
@@ -2338,9 +2346,10 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 min_version="1.0.0",
             ),
         ),
+        notebooks=(_PARDIG_NOTEBOOK,),
     ),
     CatalogItem(
-        environments=["staging", "test"],
+        environments=["production", "staging", "test", "1.0.0-1.0.0"],
         id="google-pardig-nrt-analysis-virtual",
         icechunk_href=(
             "https://google-pardig.r2.dynamical.org/"
@@ -2366,6 +2375,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 min_version="1.0.0",
             ),
         ),
+        notebooks=(_PARDIG_NOTEBOOK,),
     ),
     CatalogItem(
         environments=["production", "staging", "test", "1.0.0-1.0.0"],
