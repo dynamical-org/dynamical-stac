@@ -80,7 +80,7 @@
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
   "attribution": "Google PARDIG-LR analysis data processed by dynamical.org from Google's experimental data. \u00a9 2026 Google LLC's machine learning models used to create the experimental data made available at https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_LR under CC BY 4.0 licence terms. This data is intended for experimental modelling only and is not intended, validated, or approved for real world use. Source data and products include those of ECMWF and the providers listed in the PARDIG acknowledgements (https://storage.googleapis.com/weathernext-public/pardig-attributions-acknowledgements.pdf). Third-party materials may be subject to separate terms.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "model_id": "google-pardig",
   "model_name": "Google PARDIG",
   "description_summary": "The fixed PARDIG Long-Record precipitation archive, optimized for reading maps at individual times.",
@@ -97,7 +97,7 @@
         },
         {
           "label": "pystac",
-          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"google-pardig-lr-analysis-virtual\")\nasset = collection.assets[\"icechunk-https\"]\n\nauthorize = icechunk.containers_credentials({\"https://storage.googleapis.com/pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/\": icechunk.Credentials.HttpAccess()})\nrepo = icechunk.Repository.open(\n    icechunk.http_storage(asset.href),\n    authorize_virtual_chunk_access=authorize,\n)\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\nds[\"precipitation_rate_surface\"].sel(time=\"2023-11-15T12:00\", latitude=slice(5, 20), longitude=slice(265, 285)).load()",
+          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"google-pardig-lr-analysis-virtual\")\nasset = collection.assets[\"icechunk-https\"]\n\nauthorize = icechunk.containers_credentials({\"gs://pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/\": icechunk.gcs_credentials(anonymous=True)})\nrepo = icechunk.Repository.open(\n    icechunk.http_storage(asset.href),\n    authorize_virtual_chunk_access=authorize,\n)\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\nds[\"precipitation_rate_surface\"].sel(time=\"2023-11-15T12:00\", latitude=slice(5, 20), longitude=slice(265, 285)).load()",
           "language": "python"
         },
         {
@@ -180,7 +180,7 @@
       "uncompressed_size": "98.9 MiB"
     }
   },
-  "updated": "2026-12-11T16:59:40Z",
+  "updated": "2026-12-15T16:10:21Z",
   "title": "Google PARDIG-LR analysis, virtual",
   "extent": {
     "spatial": {
@@ -236,12 +236,12 @@
   },
   "assets": {
     "icechunk": {
-      "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis-virtual/v0.1.0.icechunk/",
+      "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis-virtual/v0.2.0.icechunk/",
       "type": "application/x-icechunk",
       "title": "Icechunk v2 repository",
       "alternate": {
         "https": {
-          "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis-virtual/v0.1.0.icechunk"
+          "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis-virtual/v0.2.0.icechunk"
         }
       },
       "file:size": 4092025070592,
@@ -250,9 +250,10 @@
       },
       "icechunk:virtual_chunk_containers": [
         {
-          "url_prefix": "https://storage.googleapis.com/pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/",
+          "url_prefix": "gs://pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/",
           "credentials": {
-            "type": "http"
+            "type": "gcs",
+            "anonymous": true
           }
         }
       ],
@@ -261,7 +262,7 @@
       ]
     },
     "icechunk-https": {
-      "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis-virtual/v0.1.0.icechunk",
+      "href": "https://google-pardig.r2.dynamical.org/google-pardig-lr-analysis-virtual/v0.2.0.icechunk",
       "type": "application/x-icechunk",
       "title": "Icechunk v2 repository (HTTPS)",
       "xarray:open_kwargs": {
@@ -269,9 +270,10 @@
       },
       "icechunk:virtual_chunk_containers": [
         {
-          "url_prefix": "https://storage.googleapis.com/pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/",
+          "url_prefix": "gs://pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/",
           "credentials": {
-            "type": "http"
+            "type": "gcs",
+            "anonymous": true
           }
         }
       ],

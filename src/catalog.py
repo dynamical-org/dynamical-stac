@@ -2299,10 +2299,10 @@ CATALOG_ITEMS: list[CatalogItem] = [
         id="google-pardig-lr-analysis-virtual",
         icechunk_href=(
             "https://google-pardig.r2.dynamical.org/"
-            "google-pardig-lr-analysis-virtual/v0.1.0.icechunk/"
+            "google-pardig-lr-analysis-virtual/v0.2.0.icechunk/"
         ),
         virtual_chunk_container_prefixes=(
-            "https://storage.googleapis.com/pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/",
+            "gs://pardig_1/LR/zarr/1999_to_2023/predictions.zarr/precipitation/c/",
         ),
         model_id="google-pardig",
         source=_PARDIG_LR,
@@ -2353,11 +2353,9 @@ CATALOG_ITEMS: list[CatalogItem] = [
         id="google-pardig-nrt-analysis-virtual",
         icechunk_href=(
             "https://google-pardig.r2.dynamical.org/"
-            "google-pardig-nrt-analysis-virtual/v0.1.0.icechunk/"
+            "google-pardig-nrt-analysis-virtual/v0.2.0.icechunk/"
         ),
-        virtual_chunk_container_prefixes=(
-            "https://storage.googleapis.com/pardig_1/NRT/zarr/2026_to_present/",
-        ),
+        virtual_chunk_container_prefixes=("gs://pardig_1/NRT/zarr/2026_to_present/",),
         model_id="google-pardig",
         source=_PARDIG_NRT,
         description_summary=(
