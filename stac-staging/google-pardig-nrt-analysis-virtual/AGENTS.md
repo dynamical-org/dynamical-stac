@@ -4,7 +4,7 @@ Read https://dynamical.org/prompt.md for context about working with dynamical.or
 
 - Collection id: `google-pardig-nrt-analysis-virtual`
 - STAC collection: https://stac-staging.dynamical.org/google-pardig-nrt-analysis-virtual/collection.json
-- Dataset version: 0.1.0
+- Dataset version: 0.2.0
 
 ## Access
 
@@ -12,12 +12,12 @@ All data is public. No credentials are needed.
 
 | asset | href |
 |---|---|
-| `icechunk` | `https://google-pardig.r2.dynamical.org/google-pardig-nrt-analysis-virtual/v0.1.0.icechunk/` |
-| `icechunk-https` | `https://google-pardig.r2.dynamical.org/google-pardig-nrt-analysis-virtual/v0.1.0.icechunk` |
+| `icechunk` | `https://google-pardig.r2.dynamical.org/google-pardig-nrt-analysis-virtual/v0.2.0.icechunk/` |
+| `icechunk-https` | `https://google-pardig.r2.dynamical.org/google-pardig-nrt-analysis-virtual/v0.2.0.icechunk` |
 
 The repository references chunks in these upstream locations, which are read anonymously:
 
-- `https://storage.googleapis.com/pardig_1/NRT/zarr/2026_to_present/`
+- `gs://pardig_1/NRT/zarr/2026_to_present/`
 
 ## Examples
 
@@ -43,7 +43,7 @@ catalog = pystac.Catalog.from_file("https://stac.dynamical.org/catalog.json")
 collection = catalog.get_child("google-pardig-nrt-analysis-virtual")
 asset = collection.assets["icechunk-https"]
 
-authorize = icechunk.containers_credentials({"https://storage.googleapis.com/pardig_1/NRT/zarr/2026_to_present/": icechunk.Credentials.HttpAccess()})
+authorize = icechunk.containers_credentials({"gs://pardig_1/NRT/zarr/2026_to_present/": icechunk.gcs_credentials(anonymous=True)})
 repo = icechunk.Repository.open(
     icechunk.http_storage(asset.href),
     authorize_virtual_chunk_access=authorize,
