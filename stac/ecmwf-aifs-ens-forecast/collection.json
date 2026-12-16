@@ -765,7 +765,7 @@
           "href": "https://dynamical-ecmwf-aifs-ens.s3.us-west-2.amazonaws.com/ecmwf-aifs-ens-forecast/v0.1.0.icechunk"
         }
       },
-      "file:size": 84050915053594,
+      "file:size": 84209054122368,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

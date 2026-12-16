@@ -1970,8 +1970,8 @@ CATALOG_ITEMS: list[CatalogItem] = [
         model_id="ecmwf-ifs-ens",
         source=_ECMWF_DATA_STORE,
         description_summary=(
-            "**The last forecast published will be the 2026-12-31 00Z run. "
-            "No new forecasts will be initialized from 2027-01-01 onward.** Use the "
+            "**The last forecast published will be the 2027-01-15 00Z run. "
+            "No new forecasts will be initialized from 2027-01-16 onward.** Use the "
             "[ECMWF IFS SUBS daily forecast]"
             "(https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree/).\n\n"
             "This dataset is an archive of ECMWF IFS ENS sub-seasonal-range "
@@ -2015,8 +2015,8 @@ CATALOG_ITEMS: list[CatalogItem] = [
         model_id="ecmwf-ifs-ens",
         source=_ECMWF_DATA_STORE,
         description_summary=(
-            "**The last forecast published will be the 2026-12-31 00Z run. "
-            "No new forecasts will be initialized from 2027-01-01 onward.** Use the "
+            "**The last forecast published will be the 2027-01-15 00Z run. "
+            "No new forecasts will be initialized from 2027-01-16 onward.** Use the "
             "[ECMWF IFS SUBS 6-hourly forecast]"
             "(https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/).\n\n"
             "This dataset is an archive of ECMWF IFS ENS sub-seasonal-range "
