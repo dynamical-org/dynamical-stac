@@ -686,7 +686,7 @@
           "href": "https://dynamical-dwd-icon-eu.s3.us-west-2.amazonaws.com/dwd-icon-eu-forecast-5-day-icosahedral/v0.1.0.icechunk"
         }
       },
-      "file:size": 272821221896,
+      "file:size": 275754783421,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

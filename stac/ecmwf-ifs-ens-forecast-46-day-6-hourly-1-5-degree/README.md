@@ -2,7 +2,7 @@
 
 The Integrated Forecasting System (IFS) is a global forecast model developed by ECMWF. ENS is an ensemble configuration of IFS: 51 ensemble members in the medium range and 101 in the sub-seasonal (extended) range. IFS consists of a numerical model of the Earth system, which includes an atmospheric model at its heart, coupled with models of other Earth system components such as the ocean. The data assimilation system combines the latest weather observations with a recent forecast to obtain the best possible estimate of the current state of the Earth system.
 
-**The last forecast published will be the 2026-12-31 00Z run. No new forecasts will be initialized from 2027-01-01 onward.** Use the [ECMWF IFS SUBS 6-hourly forecast](https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/).
+**The last forecast published will be the 2027-01-15 00Z run. No new forecasts will be initialized from 2027-01-16 onward.** Use the [ECMWF IFS SUBS 6-hourly forecast](https://dynamical.org/catalog/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/).
 
 This dataset is an archive of ECMWF IFS ENS sub-seasonal-range forecasts. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run, as well as by the `ensemble_member`. Each forecast steps forward along the `lead_time` dimension from 0 to 1104 hours (0 to 46 days) at a 6 hourly step, and carries 101 ensemble members on a global 1.5 degree grid. This dataset contains the 00 UTC initialization times only.
 

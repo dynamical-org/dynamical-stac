@@ -844,7 +844,7 @@
           "href": "https://dynamical-noaa-gefs.s3.us-west-2.amazonaws.com/noaa-gefs-analysis/v0.1.2.icechunk"
         }
       },
-      "file:size": 1589724183398,
+      "file:size": 1589885650483,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
