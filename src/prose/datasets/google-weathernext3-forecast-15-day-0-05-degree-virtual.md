@@ -6,7 +6,7 @@ This data product is built from Google's [WeatherNext 3 statistics archive](http
 
 ### Data availability
 
-This data product starts with the 2026-01-01T00 UTC initialization and is updated four times a day. Forecasts include steps whose valid time is in the future. Forecasts are initialized at 00, 06, 12 and 18 UTC. Recent initializations may be incomplete while source data arrives; unpublished steps read as NaN.
+This data product starts with the 2024-01-01T00 UTC initialization and is updated four times a day. Forecasts include steps whose valid time is in the future. Forecasts are initialized at 00, 06, 12 and 18 UTC. Recent initializations may be incomplete while source data arrives; unpublished steps read as NaN.
 
 ### Chunks
 

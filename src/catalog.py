@@ -2465,7 +2465,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
         license_links=WEATHERNEXT_LICENSE_LINKS,
         icechunk_href=(
             "https://google-weathernext3.r2.dynamical.org/"
-            "google-weathernext3-forecast-15-day-0-1-degree-virtual/v0.1.0.icechunk/"
+            "google-weathernext3-forecast-15-day-0-1-degree-virtual/v0.2.0.icechunk/"
         ),
         virtual_chunk_container_prefixes=("https://wn.dynamical.org/chunks/",),
         model_id="google-weathernext3",
@@ -2491,7 +2491,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
         license_links=WEATHERNEXT_LICENSE_LINKS,
         icechunk_href=(
             "https://google-weathernext3.r2.dynamical.org/"
-            "google-weathernext3-forecast-15-day-0-05-degree-virtual/v0.1.0.icechunk/"
+            "google-weathernext3-forecast-15-day-0-05-degree-virtual/v0.2.0.icechunk/"
         ),
         virtual_chunk_container_prefixes=("https://wn.dynamical.org/chunks/",),
         model_id="google-weathernext3",

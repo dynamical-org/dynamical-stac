@@ -4,7 +4,7 @@ Read https://dynamical.org/prompt.md for context about working with dynamical.or
 
 - Collection id: `google-weathernext3-forecast-15-day-0-1-degree-virtual`
 - STAC collection: https://stac.dynamical.org/google-weathernext3-forecast-15-day-0-1-degree-virtual/collection.json
-- Dataset version: 0.1.0
+- Dataset version: 0.2.0
 
 ## Access
 
@@ -12,8 +12,8 @@ All data is public. No credentials are needed.
 
 | asset | href |
 |---|---|
-| `icechunk` | `https://google-weathernext3.r2.dynamical.org/google-weathernext3-forecast-15-day-0-1-degree-virtual/v0.1.0.icechunk/` |
-| `icechunk-https` | `https://google-weathernext3.r2.dynamical.org/google-weathernext3-forecast-15-day-0-1-degree-virtual/v0.1.0.icechunk` |
+| `icechunk` | `https://google-weathernext3.r2.dynamical.org/google-weathernext3-forecast-15-day-0-1-degree-virtual/v0.2.0.icechunk/` |
+| `icechunk-https` | `https://google-weathernext3.r2.dynamical.org/google-weathernext3-forecast-15-day-0-1-degree-virtual/v0.2.0.icechunk` |
 
 The repository references chunks in these upstream locations, which are read anonymously:
 
@@ -66,7 +66,7 @@ STAC collection: https://stac.dynamical.org/google-weathernext3-forecast-15-day-
 
 | name | type | extent | unit |
 |---|---|---|---|
-| `init_time` | temporal | 2026-01-01T00:00:00Z to open | seconds since 1970-01-01 |
+| `init_time` | temporal | 2024-01-01T00:00:00Z to open | seconds since 1970-01-01 |
 | `lead_time` | other | 3600 to 1296000 | seconds |
 | `statistic` | other |  | 1 |
 | `x` | spatial | 0.0 to 359.90000000000003 | degree_east |
