@@ -4,7 +4,7 @@ The Integrated Forecasting System (IFS) is a global forecast model developed by 
 
 This dataset is an archive of past and present ECMWF IFS ENS forecasts at 0.1 degree resolution, optimized for spatial (map) access patterns. Forecasts are identified by an initialization time (`init_time`) denoting the start time of the model run as well as by the `ensemble_member`, and step forward along the `lead_time` dimension out to 6 days.
 
-Use this dataset for all four daily runs (00, 06, 12 and 18 UTC). The first 6 days of the 00 and 12 UTC runs also appear in [ecmwf-ifs-ens-forecast-15-day-0-1-degree-virtual](https://dynamical.org/catalog/ecmwf-ifs-ens-forecast-15-day-0-1-degree-virtual/), which covers those two runs out to 15 days.
+This dataset contains the 6-day forecasts ENS produces at all four daily initializations (00, 06, 12, and 18 UTC). The full 15-day forecast is available for the 00 and 12 UTC initializations in [ecmwf-ifs-ens-forecast-15-day-0-1-degree-virtual](https://dynamical.org/catalog/ecmwf-ifs-ens-forecast-15-day-0-1-degree-virtual/).
 
 Variables on pressure levels live in the `pressure_level` group.
 
