@@ -6105,7 +6105,7 @@
           "href": "https://dynamical-noaa-gefs.s3.us-west-2.amazonaws.com/noaa-gefs-forecast-35-day-0-5-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 1588478524017638,
+      "file:size": 1592680848155251,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

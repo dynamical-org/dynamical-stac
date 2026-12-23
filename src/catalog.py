@@ -1799,6 +1799,42 @@ CATALOG_ITEMS: list[CatalogItem] = [
         notebooks=(_quickstart_notebook("noaa-mrms-conus-analysis-hourly"),),
     ),
     CatalogItem(
+        environments=["staging", "test"],
+        id="noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual",
+        icechunk_href=(
+            "s3://dynamical-noaa-mrms/"
+            "noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/v0.1.0.icechunk/"
+        ),
+        icechunk_region="us-west-2",
+        virtual_chunk_container_prefixes=("s3://noaa-mrms-pds/",),
+        model_id="noaa-mrms",
+        source=_NODD_MRMS,
+        description_summary=(
+            "This dataset provides instantaneous azimuthal shear and trailing "
+            "rotation tracks over the contiguous United States on the native "
+            "0.005-degree grid at two-minute intervals. The "
+            "[hourly MRMS dataset]"
+            "(https://dynamical.org/catalog/noaa-mrms-conus-analysis-hourly/) "
+            "focuses on precipitation analyses.\n\n"
+            "Note: `dynamical-catalog>=1.0.1` and `gribberish>=1.8.4` (or "
+            "`zarr>=3.2 icechunk>=2.0 gribberish>=1.8.4`) are required."
+        ),
+        reformatter_url=(
+            f"{REFORMATTERS_ROOT}/noaa/mrms/conus_analysis_2_minute_virtual/"
+            "grid_005/template_config.py"
+        ),
+        examples=(
+            _example(
+                "Low-level azimuthal shear at a place and time",
+                'ds = dynamical_catalog.open("noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual", chunks=None)\n'
+                'ds["azimuthal_shear_0_2000m"].sel(\n'
+                '    time="2024-04-28T02:00:00", latitude=35.2, longitude=-97.4, method="nearest"\n'
+                ").load()",
+                min_version="1.0.1",  # Older releases pin incompatible GRIB decoders.
+            ),
+        ),
+    ),
+    CatalogItem(
         environments=ALL_STAC_ENVIRONMENTS,
         id="ecmwf-aifs-single-forecast",
         icechunk_href="s3://dynamical-ecmwf-aifs-single/ecmwf-aifs-single-forecast/v0.1.0.icechunk/",
