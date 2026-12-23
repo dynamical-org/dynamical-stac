@@ -31,9 +31,7 @@ dynamical-catalog:
 import dynamical_catalog  # dynamical-catalog>=1.0.1
 
 ds = dynamical_catalog.open("noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual", chunks=None)
-ds["azimuthal_shear_0_2000m"].sel(
-    time="2024-04-28T02:00:00", latitude=35.2, longitude=-97.4, method="nearest"
-).load()
+ds["azimuthal_shear_0_2000m"].sel(time="2024-04-28T02:00:00", latitude=35.2, longitude=-97.4, method="nearest")
 ```
 
 pystac:
@@ -55,9 +53,7 @@ repo = icechunk.Repository.open(
 session = repo.readonly_session("main")
 
 ds = xr.open_zarr(session.store, chunks=None)
-ds["azimuthal_shear_0_2000m"].sel(
-    time="2024-04-28T02:00:00", latitude=35.2, longitude=-97.4, method="nearest"
-).load()
+ds["azimuthal_shear_0_2000m"].sel(time="2024-04-28T02:00:00", latitude=35.2, longitude=-97.4, method="nearest")
 ```
 
 prompt:
@@ -88,9 +84,6 @@ STAC collection: https://stac-staging.dynamical.org/noaa-mrms-conus-analysis-2-m
 | `rotation_track_3000_6000m_60min` | Maximum 60-minute azimuthal shear at 3-6 km above ground | s-1 | time, latitude, longitude |
 
 ## Chunks
-
-Each chunk is one full map of 98 million grid cells for a single variable and
-time step.
 
 This dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** — the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.
 

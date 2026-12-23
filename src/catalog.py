@@ -1812,10 +1812,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
         description_summary=(
             "This dataset provides instantaneous azimuthal shear and trailing "
             "rotation tracks over the contiguous United States on the native "
-            "0.005-degree grid at two-minute intervals. The "
-            "[hourly MRMS dataset]"
-            "(https://dynamical.org/catalog/noaa-mrms-conus-analysis-hourly/) "
-            "focuses on precipitation analyses.\n\n"
+            "0.005-degree grid at two-minute intervals.\n\n"
             "Note: `dynamical-catalog>=1.0.1` and `gribberish>=1.8.4` (or "
             "`zarr>=3.2 icechunk>=2.0 gribberish>=1.8.4`) are required."
         ),
@@ -1827,9 +1824,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
             _example(
                 "Low-level azimuthal shear at a place and time",
                 'ds = dynamical_catalog.open("noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual", chunks=None)\n'
-                'ds["azimuthal_shear_0_2000m"].sel(\n'
-                '    time="2024-04-28T02:00:00", latitude=35.2, longitude=-97.4, method="nearest"\n'
-                ").load()",
+                'ds["azimuthal_shear_0_2000m"].sel(time="2024-04-28T02:00:00", latitude=35.2, longitude=-97.4, method="nearest")',
                 min_version="1.0.1",  # Older releases pin incompatible GRIB decoders.
             ),
         ),

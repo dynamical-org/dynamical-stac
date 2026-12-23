@@ -5066,7 +5066,7 @@
           "href": "https://dynamical-noaa-refs.s3.us-west-2.amazonaws.com/noaa-refs-forecast-hourly-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 13601572800077,
+      "file:size": 13627333354622,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

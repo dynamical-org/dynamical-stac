@@ -244,7 +244,7 @@
           "href": "https://google-pardig.r2.dynamical.org/google-pardig-nrt-analysis-virtual/v0.2.0.icechunk"
         }
       },
-      "file:size": 159498116064,
+      "file:size": 159516788832,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
