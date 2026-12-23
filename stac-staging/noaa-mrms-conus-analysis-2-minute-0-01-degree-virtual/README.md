@@ -2,7 +2,7 @@
 
 The NOAA Multi-Radar/Multi-Sensor System (MRMS) integrates data from multiple radars and radar networks, surface observations, numerical weather prediction (NWP) models, and climatology to generate seamless, high spatio-temporal resolution mosaics at low latency focused on hail, wind, tornado, quantitative precipitation estimations, convection, icing, and turbulence.
 
-This dataset provides two-minute radar analyses over the contiguous United States on the native 0.01-degree grid, including reflectivity, precipitation, and hail products.
+This dataset provides two-minute radar analyses over the contiguous United States on the native 0.01-degree grid, including reflectivity, precipitation, and hail products. The [0.005° dataset](https://dynamical.org/catalog/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/) provides azimuthal shear and rotation tracks at higher resolution.
 
 Note: `dynamical-catalog>=1.0.1` and `gribberish>=1.8.4` (or `zarr>=3.2 icechunk>=2.0 gribberish>=1.8.4`) are required.
 
@@ -16,6 +16,12 @@ Produced by [NOAA NWS NCEP](https://www.weather.gov/ncep/). Processed and hosted
 Source: [NOAA MRMS on NOAA Open Data Dissemination](https://registry.opendata.aws/noaa-mrms-pds/).
 
 ## Details
+
+### Construction
+
+NOAA issues the MRMS products used here about every two minutes, on a schedule that differs by product. This dataset places every variable on a single `time` dimension with a step every two minutes. Each source file is assigned to the step nearest its observation time, at most one minute away. In rare cases where two files fall on the same step, only one is used. A step with no source file is NaN.
+
+Each variable has a `<variable>_precise_time` coordinate holding the exact observation time of that variable's data at each step. For the reflectivity, echo top, hail and vertically integrated variables it is typically about 40 seconds after `time`, and for `base_reflectivity` about 7 seconds after. For the other variables, including precipitation, FLASH, seamless hybrid scan reflectivity and the 30- and 60-minute hail maxima, it equals `time` exactly.
 
 ### Source
 
@@ -42,10 +48,10 @@ The element count and coordinate span of this dataset:
 
 ### Validation report
 
-Review the [validation report](https://dataset-validation-reports.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
+Review the [validation report](https://dynamical.org/catalog/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
 
 ## Links
 
 - STAC collection: https://stac-staging.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/collection.json
 - Dataset documentation: https://dynamical.org/catalog/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/
-- Validation report: https://dataset-validation-reports.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/latest/validation_report.html
+- Validation report: https://dynamical.org/catalog/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/validation/

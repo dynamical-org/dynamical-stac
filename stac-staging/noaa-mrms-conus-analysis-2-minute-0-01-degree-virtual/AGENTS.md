@@ -41,7 +41,7 @@ import icechunk
 import pystac
 import xarray as xr
 
-catalog = pystac.Catalog.from_file("https://stac-staging.dynamical.org/catalog.json")
+catalog = pystac.Catalog.from_file("https://stac.dynamical.org/catalog.json")
 collection = catalog.get_child("noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual")
 asset = collection.assets["icechunk-https"]
 
@@ -61,7 +61,7 @@ prompt:
 ```text
 Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.
 Data product: noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual
-STAC collection: https://stac-staging.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/collection.json
+STAC collection: https://stac.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/collection.json
 ```
 
 ## Dimensions
@@ -135,4 +135,4 @@ The element count and coordinate span of this dataset:
 
 ## Validation report
 
-Review the [validation report](https://dataset-validation-reports.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.
+Review the [validation report](https://dynamical.org/catalog/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/validation/) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.

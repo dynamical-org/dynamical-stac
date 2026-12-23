@@ -866,6 +866,12 @@ _RRFS_REFS_VIRTUAL_NOTEBOOK = DatasetNotebook(
     title="RRFS and REFS forecasts, virtual",
 )
 
+# Shared notebook for the MRMS 2-minute analyses.
+_MRMS_2_MINUTE_VIRTUAL_NOTEBOOK = DatasetNotebook(
+    slug="noaa-mrms-conus-analysis-2-minute-virtual",
+    title="MRMS CONUS 2-minute analyses, virtual",
+)
+
 # Both ENS 46-day collections link to the notebook for their SUBS replacements.
 _ECMWF_IFS_SUBS_46_DAY_NOTEBOOK = DatasetNotebook(
     slug="ecmwf-ifs-subs-forecast-46-day-1-5-degree",
@@ -1799,7 +1805,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
         notebooks=(_quickstart_notebook("noaa-mrms-conus-analysis-hourly"),),
     ),
     CatalogItem(
-        environments=["staging", "test"],
+        environments=["production", "staging", "test"],
         id="noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual",
         icechunk_href=(
             "s3://dynamical-noaa-mrms/"
@@ -1812,7 +1818,9 @@ CATALOG_ITEMS: list[CatalogItem] = [
         description_summary=(
             "This dataset provides instantaneous azimuthal shear and trailing "
             "rotation tracks over the contiguous United States on the native "
-            "0.005-degree grid at two-minute intervals.\n\n"
+            "0.005-degree grid at two-minute intervals. The "
+            "[0.01° dataset](https://dynamical.org/catalog/noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/) "
+            "provides reflectivity, precipitation, hail and other radar products.\n\n"
             "Note: `dynamical-catalog>=1.0.1` and `gribberish>=1.8.4` (or "
             "`zarr>=3.2 icechunk>=2.0 gribberish>=1.8.4`) are required."
         ),
@@ -1828,9 +1836,10 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 min_version="1.0.1",  # Older releases pin incompatible GRIB decoders.
             ),
         ),
+        notebooks=(_MRMS_2_MINUTE_VIRTUAL_NOTEBOOK,),
     ),
     CatalogItem(
-        environments=["staging", "test"],
+        environments=["production", "staging", "test"],
         id="noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual",
         icechunk_href=(
             "s3://dynamical-noaa-mrms/"
@@ -1843,7 +1852,9 @@ CATALOG_ITEMS: list[CatalogItem] = [
         description_summary=(
             "This dataset provides two-minute radar analyses over the contiguous "
             "United States on the native 0.01-degree grid, including reflectivity, "
-            "precipitation, and hail products.\n\n"
+            "precipitation, and hail products. The "
+            "[0.005° dataset](https://dynamical.org/catalog/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/) "
+            "provides azimuthal shear and rotation tracks at higher resolution.\n\n"
             "Note: `dynamical-catalog>=1.0.1` and `gribberish>=1.8.4` (or "
             "`zarr>=3.2 icechunk>=2.0 gribberish>=1.8.4`) are required."
         ),
@@ -1859,6 +1870,7 @@ CATALOG_ITEMS: list[CatalogItem] = [
                 min_version="1.0.1",  # Older releases pin incompatible GRIB decoders.
             ),
         ),
+        notebooks=(_MRMS_2_MINUTE_VIRTUAL_NOTEBOOK,),
     ),
     CatalogItem(
         environments=ALL_STAC_ENVIRONMENTS,
