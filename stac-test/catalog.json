@@ -180,6 +180,12 @@
     },
     {
       "rel": "child",
+      "href": "https://stac-test.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/collection.json",
+      "type": "application/json",
+      "title": "NOAA MRMS CONUS analysis, 2-minute, 0.005 degree, virtual"
+    },
+    {
+      "rel": "child",
       "href": "https://stac-test.dynamical.org/ecmwf-aifs-single-forecast/collection.json",
       "type": "application/json",
       "title": "ECMWF AIFS Single forecast"
@@ -380,6 +386,6 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "updated": "2026-12-19T22:11:37Z",
+  "updated": "2026-12-23T02:13:16Z",
   "title": "dynamical.org STAC Catalog"
 }

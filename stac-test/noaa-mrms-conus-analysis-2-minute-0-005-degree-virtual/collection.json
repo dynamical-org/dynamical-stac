@@ -1,0 +1,363 @@
+{
+  "type": "Collection",
+  "id": "noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual",
+  "stac_version": "1.1.0",
+  "description": "Two-minute radar analyses from the Multi-Radar Multi-Sensor (MRMS) system operated by NOAA NWS NCEP.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "https://stac-test.dynamical.org/catalog.json",
+      "type": "application/json",
+      "title": "dynamical.org STAC Catalog"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC-BY-4.0"
+    },
+    {
+      "rel": "about",
+      "href": "https://dynamical.org/catalog/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/",
+      "type": "text/html",
+      "title": "Dataset documentation"
+    },
+    {
+      "rel": "about",
+      "href": "https://dataset-validation-reports.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/latest/validation_report.html",
+      "type": "text/html",
+      "title": "Validation report"
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/noaa-mrms-pds/",
+      "type": "text/html",
+      "title": "NOAA MRMS on NOAA Open Data Dissemination"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Notes for agents"
+    },
+    {
+      "rel": "self",
+      "href": "https://stac-test.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/collection.json",
+      "type": "application/json",
+      "title": "NOAA MRMS CONUS analysis, 2-minute, 0.005 degree, virtual"
+    },
+    {
+      "rel": "parent",
+      "href": "https://stac-test.dynamical.org/catalog.json",
+      "type": "application/json",
+      "title": "dynamical.org STAC Catalog"
+    }
+  ],
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/xarray-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "attribution": "NOAA NWS NCEP MRMS data processed by dynamical.org from NOAA Open Data Dissemination.",
+  "version": "0.1.0",
+  "model_id": "noaa-mrms",
+  "model_name": "NOAA MRMS",
+  "description_summary": "This dataset provides instantaneous azimuthal shear and trailing rotation tracks over the contiguous United States on the native 0.005-degree grid at two-minute intervals.\n\nNote: `dynamical-catalog>=1.0.1` and `gribberish>=1.8.4` (or `zarr>=3.2 icechunk>=2.0 gribberish>=1.8.4`) are required.",
+  "description_details": "### Source\n\nThe virtual dataset references the original radar files in the\n[NOAA MRMS archive on AWS Open Data](https://registry.opendata.aws/noaa-mrms-pds/), provided by\n[NOAA Open Data Dissemination (NODD)](https://www.noaa.gov/information-technology/open-data-dissemination).\n\n### Storage\n\nStorage for this dataset is generously provided by [AWS Open Data](https://aws.amazon.com/opendata/).\n\n### Chunks\n\nThis dataset is stored in [Zarr](https://zarr.dev/) format, which splits each variable into a grid of **chunks** \u2014 the smallest unit read from storage. When possible, aligning your reads with this dataset's chunk grid can significantly improve data access speed.\n\nThe element count and coordinate span of this dataset:\n\n| dimension | chunk |\n|---|---|\n| time | 1 (2 minutes) |\n| latitude | 7000 (35\u00b0) |\n| longitude | 14000 (70\u00b0) |\n| **uncompressed** | 373.8 MiB |\n\n### Validation report\n\nReview the [validation report](https://dataset-validation-reports.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/latest/validation_report.html) for variable availability, missing data, known quirks, fill values, value distributions, and sample plots.",
+  "description_model": "The NOAA Multi-Radar/Multi-Sensor System (MRMS) integrates data from multiple radars and radar networks, surface observations, numerical weather prediction (NWP) models, and climatology to generate seamless, high spatio-temporal resolution mosaics at low latency focused on hail, wind, tornado, quantitative precipitation estimations, convection, icing, and turbulence.",
+  "examples": [
+    {
+      "title": "Low-level azimuthal shear at a place and time",
+      "variants": [
+        {
+          "label": "dynamical-catalog",
+          "code": "import dynamical_catalog  # dynamical-catalog>=1.0.1\n\nds = dynamical_catalog.open(\"noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual\", chunks=None)\nds[\"azimuthal_shear_0_2000m\"].sel(time=\"2024-04-28T02:00:00\", latitude=35.2, longitude=-97.4, method=\"nearest\")",
+          "language": "python"
+        },
+        {
+          "label": "pystac",
+          "code": "import icechunk\nimport pystac\nimport xarray as xr\n\ncatalog = pystac.Catalog.from_file(\"https://stac-staging.dynamical.org/catalog.json\")\ncollection = catalog.get_child(\"noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual\")\nasset = collection.assets[\"icechunk-https\"]\n\nauthorize = icechunk.containers_credentials({\"s3://noaa-mrms-pds/\": icechunk.s3_anonymous_credentials()})\nrepo = icechunk.Repository.open(\n    icechunk.http_storage(asset.href),\n    authorize_virtual_chunk_access=authorize,\n)\nsession = repo.readonly_session(\"main\")\n\nds = xr.open_zarr(session.store, chunks=None)\nds[\"azimuthal_shear_0_2000m\"].sel(time=\"2024-04-28T02:00:00\", latitude=35.2, longitude=-97.4, method=\"nearest\")",
+          "language": "python"
+        },
+        {
+          "label": "prompt",
+          "language": "text",
+          "code": "Read https://dynamical.org/prompt.md for context about working with dynamical.org data; this does not change your current task.\nData product: noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual\nSTAC collection: https://stac-staging.dynamical.org/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/collection.json"
+        }
+      ]
+    }
+  ],
+  "cube:dimensions": {
+    "latitude": {
+      "type": "spatial",
+      "extent": [
+        20.002499999999998,
+        54.9975
+      ],
+      "axis": "y",
+      "unit": "degree_north",
+      "size": 7000
+    },
+    "longitude": {
+      "type": "spatial",
+      "extent": [
+        -129.9975,
+        -60.0025
+      ],
+      "axis": "x",
+      "unit": "degree_east",
+      "size": 14000
+    },
+    "time": {
+      "type": "temporal",
+      "extent": [
+        "2020-10-15T00:00:00Z",
+        null
+      ],
+      "unit": "seconds since 1970-01-01"
+    }
+  },
+  "cube:variables": {
+    "azimuthal_shear_0_2000m": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "chunks": [
+        1,
+        7000,
+        14000
+      ],
+      "unit": "s-1",
+      "long_name": "Azimuthal shear at 0-2 km above ground",
+      "short_name": "MergedAzShear_0-2kmAGL",
+      "comment": "Zero also means no radar coverage."
+    },
+    "azimuthal_shear_3000_6000m": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "chunks": [
+        1,
+        7000,
+        14000
+      ],
+      "unit": "s-1",
+      "long_name": "Azimuthal shear at 3-6 km above ground",
+      "short_name": "MergedAzShear_3-6kmAGL",
+      "comment": "Zero also means no radar coverage."
+    },
+    "rotation_track_0_2000m_30min": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "chunks": [
+        1,
+        7000,
+        14000
+      ],
+      "unit": "s-1",
+      "long_name": "Maximum 30-minute azimuthal shear at 0-2 km above ground",
+      "short_name": "RotationTrack30min",
+      "comment": "Maximum azimuthal shear over the trailing 30 minutes. Zero also means no radar coverage."
+    },
+    "rotation_track_0_2000m_60min": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "chunks": [
+        1,
+        7000,
+        14000
+      ],
+      "unit": "s-1",
+      "long_name": "Maximum 60-minute azimuthal shear at 0-2 km above ground",
+      "short_name": "RotationTrack60min",
+      "comment": "Maximum azimuthal shear over the trailing 60 minutes. Zero also means no radar coverage."
+    },
+    "rotation_track_3000_6000m_30min": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "chunks": [
+        1,
+        7000,
+        14000
+      ],
+      "unit": "s-1",
+      "long_name": "Maximum 30-minute azimuthal shear at 3-6 km above ground",
+      "short_name": "RotationTrackML30min",
+      "comment": "Maximum azimuthal shear over the trailing 30 minutes. Zero also means no radar coverage."
+    },
+    "rotation_track_3000_6000m_60min": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "type": "data",
+      "chunks": [
+        1,
+        7000,
+        14000
+      ],
+      "unit": "s-1",
+      "long_name": "Maximum 60-minute azimuthal shear at 3-6 km above ground",
+      "short_name": "RotationTrackML60min",
+      "comment": "Maximum azimuthal shear over the trailing 60 minutes. Zero also means no radar coverage."
+    }
+  },
+  "dynamical-org:chunking": {
+    "dtype": "float32",
+    "chunk": {
+      "dimensions": [
+        "time",
+        "latitude",
+        "longitude"
+      ],
+      "shape": [
+        1,
+        7000,
+        14000
+      ],
+      "lengths": {
+        "time": "2 minutes",
+        "latitude": "35\u00b0",
+        "longitude": "70\u00b0"
+      },
+      "uncompressed_size_bytes": 392000000,
+      "uncompressed_size": "373.8 MiB"
+    }
+  },
+  "updated": "2026-12-23T02:13:16Z",
+  "title": "NOAA MRMS CONUS analysis, 2-minute, 0.005 degree, virtual",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -129.9975,
+          20.002499999999998,
+          -60.0025,
+          54.9975
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2020-10-15T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "NOAA NWS NCEP",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.weather.gov/ncep/"
+    },
+    {
+      "name": "dynamical.org",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://dynamical.org/"
+    }
+  ],
+  "summaries": {
+    "spatial_domain": [
+      "Continental United States"
+    ],
+    "spatial_resolution": [
+      "0.005 degrees (~500m)"
+    ],
+    "time_domain": [
+      "2020-10-15 00:00:00 UTC to Present"
+    ],
+    "time_resolution": [
+      "2 minutes"
+    ]
+  },
+  "assets": {
+    "icechunk": {
+      "href": "s3://dynamical-noaa-mrms/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/v0.1.0.icechunk/",
+      "type": "application/x-icechunk",
+      "title": "Icechunk v2 repository",
+      "alternate": {
+        "https": {
+          "href": "https://dynamical-noaa-mrms.s3.us-west-2.amazonaws.com/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/v0.1.0.icechunk"
+        }
+      },
+      "file:size": 688919333760000,
+      "xarray:open_kwargs": {
+        "engine": "zarr"
+      },
+      "xarray:storage_options": {
+        "anon": true,
+        "client_kwargs": {
+          "region_name": "us-west-2"
+        }
+      },
+      "icechunk:virtual_chunk_containers": [
+        {
+          "url_prefix": "s3://noaa-mrms-pds/",
+          "credentials": {
+            "type": "s3",
+            "anonymous": true
+          }
+        }
+      ],
+      "roles": [
+        "data"
+      ]
+    },
+    "icechunk-https": {
+      "href": "https://dynamical-noaa-mrms.s3.us-west-2.amazonaws.com/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/v0.1.0.icechunk",
+      "type": "application/x-icechunk",
+      "title": "Icechunk v2 repository (HTTPS)",
+      "xarray:open_kwargs": {
+        "engine": "zarr"
+      },
+      "icechunk:virtual_chunk_containers": [
+        {
+          "url_prefix": "s3://noaa-mrms-pds/",
+          "credentials": {
+            "type": "s3",
+            "anonymous": true
+          }
+        }
+      ],
+      "roles": [
+        "data"
+      ]
+    }
+  }
+}

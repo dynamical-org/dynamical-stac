@@ -820,7 +820,7 @@
           "href": "https://dynamical-ecmwf-ifs-ens.s3.us-west-2.amazonaws.com/ecmwf-ifs-ens-forecast-15-day-0-25-degree/v0.1.0.icechunk"
         }
       },
-      "file:size": 138779995068288,
+      "file:size": 139149418302720,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

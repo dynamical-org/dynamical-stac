@@ -428,7 +428,7 @@
           "href": "https://dynamical-ecmwf-ifs-subs.s3.us-west-2.amazonaws.com/ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree/v0.1.0.icechunk"
         }
       },
-      "file:size": 2473010274240,
+      "file:size": 2484730702080,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
