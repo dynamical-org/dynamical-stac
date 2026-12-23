@@ -1830,6 +1830,37 @@ CATALOG_ITEMS: list[CatalogItem] = [
         ),
     ),
     CatalogItem(
+        environments=["staging", "test"],
+        id="noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual",
+        icechunk_href=(
+            "s3://dynamical-noaa-mrms/"
+            "noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual/v0.1.0.icechunk/"
+        ),
+        icechunk_region="us-west-2",
+        virtual_chunk_container_prefixes=("s3://noaa-mrms-pds/",),
+        model_id="noaa-mrms",
+        source=_NODD_MRMS,
+        description_summary=(
+            "This dataset provides two-minute radar analyses over the contiguous "
+            "United States on the native 0.01-degree grid, including reflectivity, "
+            "precipitation, and hail products.\n\n"
+            "Note: `dynamical-catalog>=1.0.1` and `gribberish>=1.8.4` (or "
+            "`zarr>=3.2 icechunk>=2.0 gribberish>=1.8.4`) are required."
+        ),
+        reformatter_url=(
+            f"{REFORMATTERS_ROOT}/noaa/mrms/conus_analysis_2_minute_virtual/"
+            "grid_01/template_config.py"
+        ),
+        examples=(
+            _example(
+                "Low-level reflectivity near Sulphur, Oklahoma",
+                'ds = dynamical_catalog.open("noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual", chunks=None)\n'
+                'ds["reflectivity_at_lowest_altitude"].sel(time="2024-04-28T03:28:00", latitude=34.5, longitude=-96.97, method="nearest")',
+                min_version="1.0.1",  # Older releases pin incompatible GRIB decoders.
+            ),
+        ),
+    ),
+    CatalogItem(
         environments=ALL_STAC_ENVIRONMENTS,
         id="ecmwf-aifs-single-forecast",
         icechunk_href="s3://dynamical-ecmwf-aifs-single/ecmwf-aifs-single-forecast/v0.1.0.icechunk/",

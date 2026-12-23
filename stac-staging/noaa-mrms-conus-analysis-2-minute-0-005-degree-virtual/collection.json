@@ -316,7 +316,7 @@
           "href": "https://dynamical-noaa-mrms.s3.us-west-2.amazonaws.com/noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 688919333760000,
+      "file:size": 689064546240000,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

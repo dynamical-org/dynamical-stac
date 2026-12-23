@@ -307,7 +307,7 @@
           "href": "https://google-weathernext3.r2.dynamical.org/google-weathernext3-forecast-15-day-0-05-degree-virtual/v0.2.0.icechunk"
         }
       },
-      "file:size": 350639950602240,
+      "file:size": 350801238528000,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },

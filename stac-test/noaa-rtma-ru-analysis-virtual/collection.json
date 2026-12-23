@@ -449,7 +449,7 @@
           "href": "https://dynamical-noaa-rtma.s3.us-west-2.amazonaws.com/noaa-rtma-ru-analysis-virtual/v0.1.0.icechunk"
         }
       },
-      "file:size": 11094935172048,
+      "file:size": 11096547604178,
       "xarray:open_kwargs": {
         "engine": "zarr"
       },
